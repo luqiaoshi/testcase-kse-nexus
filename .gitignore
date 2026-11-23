@@ -1,0 +1,15 @@
+# 外部规范仓库（单独 clone：git@github.com:luqiaoshi/kubesphere-test-skills）
+/repo/
+
+# 临时探测脚本与产出（不入库）
+/.probe/
+
+# 会话临时目录
+/.workbuddy/tmp/
+
+# 杂项
+spec/err.txt
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

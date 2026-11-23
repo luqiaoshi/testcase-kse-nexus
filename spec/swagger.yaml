@@ -1,0 +1,5997 @@
+definitions:
+  api.ListResult:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/runtime.Object'
+        type: array
+      totalItems:
+        format: int32
+        type: integer
+    required:
+    - items
+    - totalItems
+  backend.SearchResultItem:
+    properties:
+      cluster:
+        type: string
+      fleet:
+        type: string
+      resource:
+        type: object
+      score:
+        format: double
+        type: number
+      timestamp:
+        type: string
+    required:
+    - fleet
+    - cluster
+    - timestamp
+    - resource
+    - score
+  big.Int:
+    properties:
+      abs:
+        items:
+          format: integer
+          type: integer
+        type: array
+      neg:
+        type: boolean
+    required:
+    - neg
+    - abs
+  errors.Error:
+    properties:
+      message:
+        description: error message
+        type: string
+    required:
+    - message
+  helm.ChartFile:
+    properties:
+      Data:
+        type: string
+      Name:
+        type: string
+    required:
+    - Name
+    - Data
+  identityprovider.Configuration:
+    properties:
+      disabled:
+        type: boolean
+      displayName:
+        type: string
+      hidden:
+        type: boolean
+      mappingMethod:
+        type: string
+      name:
+        type: string
+      provider:
+        type: object
+      type:
+        type: string
+    required:
+    - name
+    - mappingMethod
+    - type
+    - hidden
+    - disabled
+    - displayName
+    - provider
+  inf.Dec:
+    properties:
+      scale:
+        format: int32
+        type: integer
+      unscaled:
+        $ref: '#/definitions/big.Int'
+    required:
+    - unscaled
+    - scale
+  jose.JSONWebKey:
+    properties:
+      Algorithm:
+        type: string
+      CertificateThumbprintSHA1:
+        type: string
+      CertificateThumbprintSHA256:
+        type: string
+      Certificates:
+        items:
+          $ref: '#/definitions/x509.Certificate'
+        type: array
+      CertificatesURL:
+        $ref: '#/definitions/url.URL'
+      Key:
+        $ref: '#/definitions/jose.JSONWebKey.Key'
+      KeyID:
+        type: string
+      Use:
+        type: string
+    required:
+    - Key
+    - KeyID
+    - Algorithm
+    - Use
+    - Certificates
+    - CertificatesURL
+    - CertificateThumbprintSHA1
+    - CertificateThumbprintSHA256
+  jose.JSONWebKey.Key: {}
+  jose.JSONWebKeySet:
+    properties:
+      keys:
+        items:
+          $ref: '#/definitions/jose.JSONWebKey'
+        type: array
+    required:
+    - keys
+  jwt.NumericDate:
+    properties:
+      Time:
+        format: date-time
+        type: string
+    required:
+    - Time
+  map[string]interface {}:
+    type: object
+  map[string]string:
+    additionalProperties:
+      type: string
+    type: object
+  net.IPNet:
+    properties:
+      IP:
+        type: string
+      Mask:
+        type: string
+    required:
+    - IP
+    - Mask
+  oauth.Client:
+    properties:
+      accessTokenInactivityTimeoutSeconds:
+        format: int64
+        type: integer
+      accessTokenMaxAgeSeconds:
+        format: int64
+        type: integer
+      grantMethod:
+        type: string
+      name:
+        type: string
+      redirectURIs:
+        items:
+          type: string
+        type: array
+      respondWithChallenges:
+        type: boolean
+      scopeRestrictions:
+        items:
+          type: string
+        type: array
+      trusted:
+        type: boolean
+    required:
+    - name
+    - trusted
+    - grantMethod
+  oauth.IssuerOptions:
+    properties:
+      accessTokenInactivityTimeout:
+        format: int64
+        type: integer
+      accessTokenMaxAge:
+        format: int64
+        type: integer
+      maximumClockSkew:
+        format: int64
+        type: integer
+      signKey:
+        type: string
+      url:
+        type: string
+    required:
+    - accessTokenMaxAge
+    - accessTokenInactivityTimeout
+    - maximumClockSkew
+  oauth.ProviderMetadata:
+    properties:
+      authorization_endpoint:
+        type: string
+      claims_supported:
+        items:
+          type: string
+        type: array
+      code_challenge_methods_supported:
+        items:
+          type: string
+        type: array
+      grant_types_supported:
+        items:
+          type: string
+        type: array
+      id_token_signing_alg_values_supported:
+        items:
+          type: string
+        type: array
+      issuer:
+        type: string
+      jwks_uri:
+        type: string
+      response_types_supported:
+        items:
+          type: string
+        type: array
+      scopes_supported:
+        items:
+          type: string
+        type: array
+      subject_types_supported:
+        items:
+          type: string
+        type: array
+      token_endpoint:
+        type: string
+      token_endpoint_auth_methods_supported:
+        items:
+          type: string
+        type: array
+      userinfo_endpoint:
+        type: string
+    required:
+    - issuer
+    - authorization_endpoint
+    - token_endpoint
+    - userinfo_endpoint
+    - jwks_uri
+    - grant_types_supported
+    - response_types_supported
+    - subject_types_supported
+    - id_token_signing_alg_values_supported
+    - code_challenge_methods_supported
+    - scopes_supported
+    - token_endpoint_auth_methods_supported
+    - claims_supported
+  oauth.Spec:
+    properties:
+      token:
+        description: access token
+        type: string
+    required:
+    - token
+  oauth.Status:
+    properties:
+      authenticated:
+        description: is authenticated
+        type: boolean
+      user:
+        description: user info
+        type: object
+    required:
+    - authenticated
+  oauth.Token:
+    properties:
+      access_token:
+        type: string
+      expires_in:
+        format: int32
+        type: integer
+      id_token:
+        type: string
+      refresh_token:
+        type: string
+      token_type:
+        type: string
+    required:
+    - access_token
+  oauth.TokenReview:
+    properties:
+      apiVersion:
+        description: Kubernetes API version
+        type: string
+      kind:
+        description: kind of the API object
+        type: string
+      spec:
+        $ref: '#/definitions/oauth.Spec'
+      status:
+        $ref: '#/definitions/oauth.Status'
+        description: token review status
+    required:
+    - apiVersion
+    - kind
+  options.Options: {}
+  pkix.AttributeTypeAndValue:
+    properties:
+      Type:
+        items:
+          format: int32
+          type: integer
+        type: array
+      Value:
+        $ref: '#/definitions/pkix.AttributeTypeAndValue.Value'
+    required:
+    - Type
+    - Value
+  pkix.AttributeTypeAndValue.Value: {}
+  pkix.Extension:
+    properties:
+      Critical:
+        type: boolean
+      Id:
+        items:
+          format: int32
+          type: integer
+        type: array
+      Value:
+        type: string
+    required:
+    - Id
+    - Critical
+    - Value
+  pkix.Name:
+    properties:
+      CommonName:
+        type: string
+      Country:
+        items:
+          type: string
+        type: array
+      ExtraNames:
+        items:
+          $ref: '#/definitions/pkix.AttributeTypeAndValue'
+        type: array
+      Locality:
+        items:
+          type: string
+        type: array
+      Names:
+        items:
+          $ref: '#/definitions/pkix.AttributeTypeAndValue'
+        type: array
+      Organization:
+        items:
+          type: string
+        type: array
+      OrganizationalUnit:
+        items:
+          type: string
+        type: array
+      PostalCode:
+        items:
+          type: string
+        type: array
+      Province:
+        items:
+          type: string
+        type: array
+      SerialNumber:
+        type: string
+      StreetAddress:
+        items:
+          type: string
+        type: array
+    required:
+    - Country
+    - Organization
+    - OrganizationalUnit
+    - Locality
+    - Province
+    - StreetAddress
+    - PostalCode
+    - SerialNumber
+    - CommonName
+    - Names
+    - ExtraNames
+  resource.Quantity:
+    properties:
+      Format:
+        type: string
+      d:
+        $ref: '#/definitions/resource.infDecAmount'
+      i:
+        $ref: '#/definitions/resource.int64Amount'
+      s:
+        type: string
+    required:
+    - i
+    - d
+    - s
+    - Format
+  resource.infDecAmount:
+    properties:
+      Dec:
+        $ref: '#/definitions/inf.Dec'
+    required:
+    - Dec
+  resource.int64Amount:
+    properties:
+      scale:
+        format: int32
+        type: integer
+      value:
+        format: int64
+        type: integer
+    required:
+    - value
+    - scale
+  resources.MetricData:
+    properties:
+      result:
+        items:
+          $ref: '#/definitions/resources.MetricSample'
+        type: array
+      resultType:
+        type: string
+    required:
+    - resultType
+    - result
+  resources.MetricResponse:
+    properties:
+      data:
+        $ref: '#/definitions/resources.MetricData'
+      status:
+        type: string
+    required:
+    - status
+    - data
+  resources.MetricSample:
+    properties:
+      metric:
+        additionalProperties:
+          type: string
+        type: object
+      value:
+        items:
+          $ref: '#/definitions/resources.MetricSample.value'
+        type: array
+    required:
+    - metric
+    - value
+  resources.MetricSample.value: {}
+  resources.Topology:
+    properties:
+      resources:
+        items:
+          $ref: '#/definitions/topology.Resource'
+        type: array
+    required:
+    - resources
+  restfulspec.SchemaType:
+    properties:
+      Format:
+        type: string
+      RawType:
+        type: string
+    required:
+    - RawType
+    - Format
+  runtime.Object: {}
+  runtime.RawExtension: {}
+  tenant.ProjectTopology:
+    properties:
+      project:
+        type: string
+      resources:
+        items:
+          $ref: '#/definitions/topology.Resource'
+        type: array
+      tenant:
+        type: string
+    required:
+    - tenant
+    - resources
+  tenant.ResourceTree:
+    properties:
+      serviceResourceTree:
+        items:
+          $ref: '#/definitions/tenant.ServiceResourceTree'
+        type: array
+    required:
+    - serviceResourceTree
+  tenant.ServiceResourceTree:
+    properties:
+      resources:
+        items:
+          $ref: '#/definitions/topology.Resource'
+        type: array
+      service:
+        type: string
+    required:
+    - service
+    - resources
+  token.Claims:
+    properties:
+      aud:
+        items:
+          type: string
+        type: array
+      email:
+        type: string
+      exp:
+        $ref: '#/definitions/jwt.NumericDate'
+      extra:
+        additionalProperties:
+          items:
+            type: string
+          type: array
+        type: object
+      iat:
+        $ref: '#/definitions/jwt.NumericDate'
+      iss:
+        type: string
+      jti:
+        type: string
+      locale:
+        type: string
+      name:
+        type: string
+      nbf:
+        $ref: '#/definitions/jwt.NumericDate'
+      nonce:
+        type: string
+      preferred_username:
+        type: string
+      scopes:
+        items:
+          type: string
+        type: array
+      sub:
+        type: string
+      token_type:
+        type: string
+      username:
+        type: string
+  topology.Resource:
+    properties:
+      annotations:
+        additionalProperties:
+          type: string
+        type: object
+      apiGroup:
+        type: string
+      kind:
+        type: string
+      labels:
+        additionalProperties:
+          type: string
+        type: object
+      name:
+        type: string
+      namespace:
+        type: string
+      resources:
+        items:
+          $ref: '#/definitions/topology.Resource'
+        type: array
+    required:
+    - apiGroup
+    - kind
+    - name
+  types.Feature:
+    properties:
+      disabled:
+        type: boolean
+      notAfter:
+        format: date-time
+        type: string
+    required:
+    - disabled
+  types.FeatureGates:
+    properties:
+      cluster:
+        additionalProperties:
+          $ref: '#/definitions/types.Feature'
+        type: object
+      global:
+        additionalProperties:
+          $ref: '#/definitions/types.Feature'
+        type: object
+      namespace:
+        additionalProperties:
+          $ref: '#/definitions/types.Feature'
+        type: object
+      workspace:
+        additionalProperties:
+          $ref: '#/definitions/types.Feature'
+        type: object
+  types.License:
+    properties:
+      clusterId:
+        type: string
+      componentName:
+        type: string
+      customParameters:
+        type: string
+      featureGates:
+        $ref: '#/definitions/types.FeatureGates'
+      id:
+        type: string
+      issueAt:
+        format: date-time
+        type: string
+      issuer:
+        $ref: '#/definitions/types.User'
+      notAfter:
+        format: date-time
+        type: string
+      notBefore:
+        format: date-time
+        type: string
+      resourceLimit:
+        $ref: '#/definitions/types.ResourceLimit'
+      subject:
+        $ref: '#/definitions/types.User'
+    required:
+    - id
+    - componentName
+  types.LicenseBundle:
+    properties:
+      licenses:
+        items:
+          $ref: '#/definitions/types.LicenseData'
+        type: array
+      metadata:
+        $ref: '#/definitions/types.LicenseMetaData'
+    required:
+    - licenses
+  types.LicenseData:
+    properties:
+      license:
+        $ref: '#/definitions/types.License'
+      raw:
+        type: string
+  types.LicenseMetaData:
+    properties:
+      customParameters:
+        type: object
+      plan:
+        $ref: '#/definitions/types.Plan'
+      signature:
+        type: string
+      type:
+        type: string
+  types.Plan:
+    properties:
+      displayName:
+        additionalProperties:
+          type: string
+        type: object
+      name:
+        type: string
+  types.ResourceLimit:
+    properties:
+      cluster:
+        additionalProperties:
+          $ref: '#/definitions/resource.Quantity'
+        type: object
+      global:
+        additionalProperties:
+          $ref: '#/definitions/resource.Quantity'
+        type: object
+      namespace:
+        additionalProperties:
+          $ref: '#/definitions/resource.Quantity'
+        type: object
+      workspace:
+        additionalProperties:
+          $ref: '#/definitions/resource.Quantity'
+        type: object
+  types.User:
+    properties:
+      co:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+  url.URL:
+    properties:
+      ForceQuery:
+        type: boolean
+      Fragment:
+        type: string
+      Host:
+        type: string
+      OmitHost:
+        type: boolean
+      Opaque:
+        type: string
+      Path:
+        type: string
+      RawFragment:
+        type: string
+      RawPath:
+        type: string
+      RawQuery:
+        type: string
+      Scheme:
+        type: string
+      User:
+        $ref: '#/definitions/url.Userinfo'
+    required:
+    - Scheme
+    - Opaque
+    - User
+    - Host
+    - Path
+    - Fragment
+    - RawQuery
+    - RawPath
+    - RawFragment
+    - ForceQuery
+    - OmitHost
+  url.Userinfo:
+    properties:
+      password:
+        type: string
+      passwordSet:
+        type: boolean
+      username:
+        type: string
+    required:
+    - username
+    - password
+    - passwordSet
+  v1.Condition:
+    description: Condition contains details for one aspect of the current state of
+      this API Resource.
+    properties:
+      lastTransitionTime:
+        $ref: '#/definitions/v1.Time'
+        description: lastTransitionTime is the last time the condition transitioned
+          from one status to another. This should be when the underlying condition
+          changed.  If that is not known, then using the time when the API field changed
+          is acceptable.
+      message:
+        description: message is a human readable message indicating details about
+          the transition. This may be an empty string.
+        type: string
+      observedGeneration:
+        description: observedGeneration represents the .metadata.generation that the
+          condition was set based upon. For instance, if .metadata.generation is currently
+          12, but the .status.conditions[x].observedGeneration is 9, the condition
+          is out of date with respect to the current state of the instance.
+        format: int64
+        type: integer
+      reason:
+        description: reason contains a programmatic identifier indicating the reason
+          for the condition's last transition. Producers of specific condition types
+          may define expected values and meanings for this field, and whether the
+          values are considered a guaranteed API. The value should be a CamelCase
+          string. This field may not be empty.
+        type: string
+      status:
+        description: status of the condition, one of True, False, Unknown.
+        type: string
+      type:
+        description: type of condition in CamelCase or in foo.example.com/CamelCase.
+        type: string
+    required:
+    - type
+    - status
+    - lastTransitionTime
+    - reason
+    - message
+  v1.FieldsV1:
+    description: |-
+      FieldsV1 stores a set of fields in a data structure like a Trie, in JSON format.
+
+      Each key is either a '.' representing the field itself, and will always map to an empty set, or a string representing a sub-field or item. The string will follow one of these four formats: 'f:<name>', where <name> is the name of a field in a struct, or key in a map 'v:<value>', where <value> is the exact json formatted value of a list item 'i:<index>', where <index> is position of a item in a list 'k:<keys>', where <keys> is a map of  a list item's key fields to their unique values If a key maps to an empty Fields value, the field that key represents is part of the set.
+
+      The exact format is defined in sigs.k8s.io/structured-merge-diff
+  v1.LabelSelector:
+    description: A label selector is a label query over a set of resources. The result
+      of matchLabels and matchExpressions are ANDed. An empty label selector matches
+      all objects. A null label selector matches no objects.
+    properties:
+      matchExpressions:
+        description: matchExpressions is a list of label selector requirements. The
+          requirements are ANDed.
+        items:
+          $ref: '#/definitions/v1.LabelSelectorRequirement'
+        type: array
+      matchLabels:
+        additionalProperties:
+          type: string
+        description: matchLabels is a map of {key,value} pairs. A single {key,value}
+          in the matchLabels map is equivalent to an element of matchExpressions,
+          whose key field is "key", the operator is "In", and the values array contains
+          only "value". The requirements are ANDed.
+        type: object
+  v1.LabelSelectorRequirement:
+    description: A label selector requirement is a selector that contains values,
+      a key, and an operator that relates the key and values.
+    properties:
+      key:
+        description: key is the label key that the selector applies to.
+        type: string
+      operator:
+        description: operator represents a key's relationship to a set of values.
+          Valid operators are In, NotIn, Exists and DoesNotExist.
+        type: string
+      values:
+        description: values is an array of string values. If the operator is In or
+          NotIn, the values array must be non-empty. If the operator is Exists or
+          DoesNotExist, the values array must be empty. This array is replaced during
+          a strategic merge patch.
+        items:
+          type: string
+        type: array
+    required:
+    - key
+    - operator
+  v1.ManagedFieldsEntry:
+    description: ManagedFieldsEntry is a workflow-id, a FieldSet and the group version
+      of the resource that the fieldset applies to.
+    properties:
+      apiVersion:
+        description: APIVersion defines the version of this resource that this field
+          set applies to. The format is "group/version" just like the top-level APIVersion
+          field. It is necessary to track the version of a field set because it cannot
+          be automatically converted.
+        type: string
+      fieldsType:
+        description: 'FieldsType is the discriminator for the different fields format
+          and version. There is currently only one possible value: "FieldsV1"'
+        type: string
+      fieldsV1:
+        $ref: '#/definitions/v1.FieldsV1'
+        description: FieldsV1 holds the first JSON version format as described in
+          the "FieldsV1" type.
+      manager:
+        description: Manager is an identifier of the workflow managing these fields.
+        type: string
+      operation:
+        description: Operation is the type of operation which lead to this ManagedFieldsEntry
+          being created. The only valid values for this field are 'Apply' and 'Update'.
+        type: string
+      subresource:
+        description: Subresource is the name of the subresource used to update that
+          object, or empty string if the object was updated through the main resource.
+          The value of this field is used to distinguish between managers, even if
+          they share the same name. For example, a status update will be distinct
+          from a regular update using the same manager name. Note that the APIVersion
+          field is not related to the Subresource field and it always corresponds
+          to the version of the main resource.
+        type: string
+      time:
+        $ref: '#/definitions/v1.Time'
+        description: Time is the timestamp of when the ManagedFields entry was added.
+          The timestamp will also be updated if a field is added, the manager changes
+          any of the owned fields value or removes a field. The timestamp does not
+          update when a field is removed from the entry because another manager took
+          it over.
+  v1.ObjectMeta:
+    description: ObjectMeta is metadata that all persisted resources must have, which
+      includes all objects users must create.
+    properties:
+      annotations:
+        additionalProperties:
+          type: string
+        description: 'Annotations is an unstructured key value map stored with a resource
+          that may be set by external tools to store and retrieve arbitrary metadata.
+          They are not queryable and should be preserved when modifying objects. More
+          info: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations'
+        type: object
+      creationTimestamp:
+        $ref: '#/definitions/v1.Time'
+        description: |-
+          CreationTimestamp is a timestamp representing the server time when this object was created. It is not guaranteed to be set in happens-before order across separate operations. Clients may not set this value. It is represented in RFC3339 form and is in UTC.
+
+          Populated by the system. Read-only. Null for lists. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+      deletionGracePeriodSeconds:
+        description: Number of seconds allowed for this object to gracefully terminate
+          before it will be removed from the system. Only set when deletionTimestamp
+          is also set. May only be shortened. Read-only.
+        format: int64
+        type: integer
+      deletionTimestamp:
+        $ref: '#/definitions/v1.Time'
+        description: |-
+          DeletionTimestamp is RFC 3339 date and time at which this resource will be deleted. This field is set by the server when a graceful deletion is requested by the user, and is not directly settable by a client. The resource is expected to be deleted (no longer visible from resource lists, and not reachable by name) after the time in this field, once the finalizers list is empty. As long as the finalizers list contains items, deletion is blocked. Once the deletionTimestamp is set, this value may not be unset or be set further into the future, although it may be shortened or the resource may be deleted prior to this time. For example, a user may request that a pod is deleted in 30 seconds. The Kubelet will react by sending a graceful termination signal to the containers in the pod. After that 30 seconds, the Kubelet will send a hard termination signal (SIGKILL) to the container and after cleanup, remove the pod from the API. In the presence of network partitions, this object may still exist after this timestamp, until an administrator or automated process can determine the resource is fully terminated. If not set, graceful deletion of the object has not been requested.
+
+          Populated by the system when a graceful deletion is requested. Read-only. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
+      finalizers:
+        description: Must be empty before the object is deleted from the registry.
+          Each entry is an identifier for the responsible component that will remove
+          the entry from the list. If the deletionTimestamp of the object is non-nil,
+          entries in this list can only be removed. Finalizers may be processed and
+          removed in any order.  Order is NOT enforced because it introduces significant
+          risk of stuck finalizers. finalizers is a shared field, any actor with permission
+          can reorder it. If the finalizer list is processed in order, then this can
+          lead to a situation in which the component responsible for the first finalizer
+          in the list is waiting for a signal (field value, external system, or other)
+          produced by a component responsible for a finalizer later in the list, resulting
+          in a deadlock. Without enforced ordering finalizers are free to order amongst
+          themselves and are not vulnerable to ordering changes in the list.
+        items:
+          type: string
+        type: array
+      generateName:
+        description: |-
+          GenerateName is an optional prefix, used by the server, to generate a unique name ONLY IF the Name field has not been provided. If this field is used, the name returned to the client will be different than the name passed. This value will also be combined with a unique suffix. The provided value has the same validation rules as the Name field, and may be truncated by the length of the suffix required to make the value unique on the server.
+
+          If this field is specified and the generated name exists, the server will return a 409.
+
+          Applied only if Name is not specified. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#idempotency
+        type: string
+      generation:
+        description: A sequence number representing a specific generation of the desired
+          state. Populated by the system. Read-only.
+        format: int64
+        type: integer
+      labels:
+        additionalProperties:
+          type: string
+        description: 'Map of string keys and values that can be used to organize and
+          categorize (scope and select) objects. May match selectors of replication
+          controllers and services. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/labels'
+        type: object
+      managedFields:
+        description: ManagedFields maps workflow-id and version to the set of fields
+          that are managed by that workflow. This is mostly for internal housekeeping,
+          and users typically shouldn't need to set or understand this field. A workflow
+          can be the user's name, a controller's name, or the name of a specific apply
+          path like "ci-cd". The set of fields is always in the version that the workflow
+          used when modifying the object.
+        items:
+          $ref: '#/definitions/v1.ManagedFieldsEntry'
+        type: array
+      name:
+        description: 'Name must be unique within a namespace. Is required when creating
+          resources, although some resources may allow a client to request the generation
+          of an appropriate name automatically. Name is primarily intended for creation
+          idempotence and configuration definition. Cannot be updated. More info:
+          https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names'
+        type: string
+      namespace:
+        description: |-
+          Namespace defines the space within which each name must be unique. An empty namespace is equivalent to the "default" namespace, but "default" is the canonical representation. Not all objects are required to be scoped to a namespace - the value of this field for those objects will be empty.
+
+          Must be a DNS_LABEL. Cannot be updated. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces
+        type: string
+      ownerReferences:
+        description: List of objects depended by this object. If ALL objects in the
+          list have been deleted, this object will be garbage collected. If this object
+          is managed by a controller, then an entry in this list will point to this
+          controller, with the controller field set to true. There cannot be more
+          than one managing controller.
+        items:
+          $ref: '#/definitions/v1.OwnerReference'
+        type: array
+      resourceVersion:
+        description: |-
+          An opaque value that represents the internal version of this object that can be used by clients to determine when objects have changed. May be used for optimistic concurrency, change detection, and the watch operation on a resource or set of resources. Clients must treat these values as opaque and passed unmodified back to the server. They may only be valid for a particular resource or set of resources.
+
+          Populated by the system. Read-only. Value must be treated as opaque by clients and . More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#concurrency-control-and-consistency
+        type: string
+      selfLink:
+        description: 'Deprecated: selfLink is a legacy read-only field that is no
+          longer populated by the system.'
+        type: string
+      uid:
+        description: |-
+          UID is the unique in time and space value for this object. It is typically generated by the server on successful creation of a resource and is not allowed to change on PUT operations.
+
+          Populated by the system. Read-only. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids
+        type: string
+  v1.OwnerReference:
+    description: OwnerReference contains enough information to let you identify an
+      owning object. An owning object must be in the same namespace as the dependent,
+      or be cluster-scoped, so there is no namespace field.
+    properties:
+      apiVersion:
+        description: API version of the referent.
+        type: string
+      blockOwnerDeletion:
+        description: If true, AND if the owner has the "foregroundDeletion" finalizer,
+          then the owner cannot be deleted from the key-value store until this reference
+          is removed. See https://kubernetes.io/docs/concepts/architecture/garbage-collection/#foreground-deletion
+          for how the garbage collector interacts with this field and enforces the
+          foreground deletion. Defaults to false. To set this field, a user needs
+          "delete" permission of the owner, otherwise 422 (Unprocessable Entity) will
+          be returned.
+        type: boolean
+      controller:
+        description: If true, this reference points to the managing controller.
+        type: boolean
+      kind:
+        description: 'Kind of the referent. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      name:
+        description: 'Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#names'
+        type: string
+      uid:
+        description: 'UID of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names#uids'
+        type: string
+    required:
+    - apiVersion
+    - kind
+    - name
+    - uid
+  v1.PolicyRule:
+    description: PolicyRule holds information that describes a policy rule, but does
+      not contain information about who the rule applies to or which namespace the
+      rule applies to.
+    properties:
+      apiGroups:
+        description: apiGroups is the name of the APIGroup that contains the resources.  If
+          multiple API groups are specified, any action requested against one of the
+          enumerated resources in any API group will be allowed. "" represents the
+          core API group and "*" represents all API groups.
+        items:
+          type: string
+        type: array
+      nonResourceURLs:
+        description: nonResourceURLs is a set of partial urls that a user should have
+          access to.  *s are allowed, but only as the full, final step in the path
+          Since non-resource URLs are not namespaced, this field is only applicable
+          for ClusterRoles referenced from a ClusterRoleBinding. Rules can either
+          apply to API resources (such as "pods" or "secrets") or non-resource URL
+          paths (such as "/api"),  but not both.
+        items:
+          type: string
+        type: array
+      resourceNames:
+        description: resourceNames is an optional white list of names that the rule
+          applies to.  An empty set means that everything is allowed.
+        items:
+          type: string
+        type: array
+      resources:
+        description: resources is a list of resources this rule applies to. '*' represents
+          all resources.
+        items:
+          type: string
+        type: array
+      verbs:
+        description: verbs is a list of Verbs that apply to ALL the ResourceKinds
+          contained in this rule. '*' represents all verbs.
+        items:
+          type: string
+        type: array
+    required:
+    - verbs
+  v1.RoleRef:
+    description: RoleRef contains information that points to the role being used
+    properties:
+      apiGroup:
+        description: apiGroup is the group for the resource being referenced
+        type: string
+      kind:
+        description: kind is the type of resource being referenced
+        type: string
+      name:
+        description: name is the name of resource being referenced
+        type: string
+    required:
+    - apiGroup
+    - kind
+    - name
+  v1.Subject:
+    description: Subject contains a reference to the object or user identities a role
+      binding applies to.  This can either hold a direct API object reference, or
+      a value for non-objects such as user and group names.
+    properties:
+      apiGroup:
+        description: apiGroup holds the API group of the referenced subject. Defaults
+          to "" for ServiceAccount subjects. Defaults to "rbac.authorization.k8s.io"
+          for User and Group subjects.
+        type: string
+      kind:
+        description: kind of object being referenced. Values defined by this API group
+          are "User", "Group", and "ServiceAccount". If the Authorizer does not recognized
+          the kind value, the Authorizer should report an error.
+        type: string
+      name:
+        description: name of the object being referenced.
+        type: string
+      namespace:
+        description: namespace of the referenced object.  If the object kind is non-namespace,
+          such as "User" or "Group", and this value is not empty the Authorizer should
+          report an error.
+        type: string
+    required:
+    - kind
+    - name
+  v1.Time:
+    properties:
+      Time:
+        format: date-time
+        type: string
+    required:
+    - Time
+  v1alpha1.AggregationRoleTemplates:
+    properties:
+      roleSelector:
+        $ref: '#/definitions/v1.LabelSelector'
+      templateNames:
+        items:
+          type: string
+        type: array
+  v1alpha1.BuiltinRole:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      role:
+        $ref: '#/definitions/runtime.RawExtension'
+      targetSelector:
+        $ref: '#/definitions/v1.LabelSelector'
+    required:
+    - role
+  v1alpha1.Category:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.CategorySpec'
+  v1alpha1.CategorySpec:
+    properties:
+      description:
+        additionalProperties:
+          type: string
+        type: object
+      displayName:
+        additionalProperties:
+          type: string
+        type: object
+      icon:
+        type: string
+  v1alpha1.ClusterStatus:
+    properties:
+      clusterId:
+        type: string
+    required:
+    - clusterId
+  v1alpha1.Connection:
+    properties:
+      kubeSphereRestConfig:
+        $ref: '#/definitions/v1alpha1.KubeSphereRestConfig'
+      kubeconfig:
+        type: string
+      kubernetesAPIEndpoint:
+        type: string
+      kubesphereAPIEndpoint:
+        type: string
+      kubesphereConsoleEndpoint:
+        type: string
+      token:
+        type: string
+      type:
+        type: string
+  v1alpha1.Fleet:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.FleetSpec'
+      status:
+        $ref: '#/definitions/v1alpha1.FleetStatus'
+  v1alpha1.FleetSpec:
+    properties:
+      connection:
+        $ref: '#/definitions/v1alpha1.Connection'
+      enabled:
+        type: boolean
+      externalKubeAPIEnabled:
+        type: boolean
+      manager:
+        type: string
+  v1alpha1.FleetStatus:
+    properties:
+      clusterCount:
+        format: int32
+        type: integer
+      clusterUID:
+        type: string
+      conditions:
+        items:
+          $ref: '#/definitions/v1.Condition'
+        type: array
+      kubeSphereVersion:
+        type: string
+      kubernetesVersion:
+        type: string
+      lastProbeTime:
+        $ref: '#/definitions/v1.Time'
+      observedGeneration:
+        format: int64
+        type: integer
+      ready:
+        type: boolean
+    required:
+    - ready
+  v1alpha1.FleetUsageItem:
+    properties:
+      clusterId:
+        type: string
+      fleetName:
+        type: string
+      limit:
+        format: int64
+        type: integer
+      requestedAt:
+        type: string
+    required:
+    - fleetName
+    - clusterId
+    - limit
+    - requestedAt
+  v1alpha1.GenericPlatformConfiguration:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      data:
+        $ref: '#/definitions/runtime.RawExtension'
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+  v1alpha1.GlobalRole:
+    properties:
+      aggregationRoleTemplates:
+        $ref: '#/definitions/v1alpha1.AggregationRoleTemplates'
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      rules:
+        items:
+          $ref: '#/definitions/v1.PolicyRule'
+        type: array
+  v1alpha1.GlobalRoleBinding:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      roleRef:
+        $ref: '#/definitions/v1.RoleRef'
+      subjects:
+        items:
+          $ref: '#/definitions/v1.Subject'
+        type: array
+    required:
+    - roleRef
+  v1alpha1.Group:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.GroupSpec'
+      status:
+        $ref: '#/definitions/v1alpha1.GroupStatus'
+  v1alpha1.GroupMember:
+    properties:
+      groupName:
+        type: string
+      userName:
+        type: string
+    required:
+    - userName
+    - groupName
+  v1alpha1.GroupSpec: {}
+  v1alpha1.GroupStatus:
+    properties:
+      members:
+        format: int32
+        type: integer
+  v1alpha1.KubeSphereRestConfig:
+    properties:
+      burst:
+        format: int32
+        type: integer
+      qps:
+        format: float
+        type: number
+      tlsClientConfig:
+        $ref: '#/definitions/v1alpha1.TLSClientConfig'
+  v1alpha1.LicenseInput:
+    properties:
+      raw:
+        type: string
+    required:
+    - raw
+  v1alpha1.LicenseItem:
+    properties:
+      bundle:
+        $ref: '#/definitions/types.LicenseBundle'
+      state:
+        type: string
+  v1alpha1.LicenseList:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/v1alpha1.LicenseItem'
+        type: array
+      total:
+        format: int32
+        type: integer
+    required:
+    - items
+    - total
+  v1alpha1.Member:
+    properties:
+      roleRef:
+        type: string
+      username:
+        type: string
+    required:
+    - username
+    - roleRef
+  v1alpha1.NonResourceAttributes:
+    properties:
+      path:
+        type: string
+      verb:
+        type: string
+  v1alpha1.OAuthConfiguration:
+    properties:
+      clients:
+        items:
+          $ref: '#/definitions/oauth.Client'
+        type: array
+      identityProviders:
+        items:
+          $ref: '#/definitions/identityprovider.Configuration'
+        type: array
+      issuer:
+        $ref: '#/definitions/oauth.IssuerOptions'
+    required:
+    - issuer
+    - identityProviders
+    - clients
+  v1alpha1.PasswordReset:
+    properties:
+      currentPassword:
+        type: string
+      password:
+        type: string
+    required:
+    - password
+  v1alpha1.Policy:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.PolicySpec'
+      status:
+        $ref: '#/definitions/v1alpha1.PolicyStatus'
+  v1alpha1.PolicyBinding:
+    properties:
+      name:
+        type: string
+      resources:
+        items:
+          $ref: '#/definitions/v1alpha1.ResourceRef'
+        type: array
+      roleRef:
+        $ref: '#/definitions/v1.RoleRef'
+      serviceRef:
+        type: string
+    required:
+    - serviceRef
+    - roleRef
+    - resources
+  v1alpha1.PolicySpec:
+    properties:
+      bindings:
+        items:
+          $ref: '#/definitions/v1alpha1.PolicyBinding'
+        type: array
+      subjects:
+        items:
+          $ref: '#/definitions/v1.Subject'
+        type: array
+      tenantRef:
+        type: string
+    required:
+    - subjects
+    - bindings
+    - tenantRef
+  v1alpha1.PolicyStatus:
+    properties:
+      conditions:
+        items:
+          $ref: '#/definitions/v1.Condition'
+        type: array
+      observedGeneration:
+        format: int64
+        type: integer
+  v1alpha1.Project:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.ProjectSpec'
+  v1alpha1.ProjectResourceNodeRef:
+    properties:
+      name:
+        type: string
+    required:
+    - name
+  v1alpha1.ProjectSpec:
+    properties:
+      managers:
+        items:
+          type: string
+        type: array
+      members:
+        items:
+          type: string
+        type: array
+      parentProject:
+        type: string
+      resourceNodeRef:
+        $ref: '#/definitions/v1alpha1.ProjectResourceNodeRef'
+      tenantRef:
+        type: string
+    required:
+    - tenantRef
+    - resourceNodeRef
+    - managers
+  v1alpha1.QuotaItem:
+    properties:
+      extension:
+        type: string
+      fleetUsages:
+        items:
+          $ref: '#/definitions/v1alpha1.FleetUsageItem'
+        type: array
+      limit:
+        format: int64
+        type: integer
+      name:
+        type: string
+      value:
+        format: int64
+        type: integer
+    required:
+    - name
+    - value
+    - limit
+    - extension
+    - fleetUsages
+  v1alpha1.QuotaList:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/v1alpha1.QuotaItem'
+        type: array
+      total:
+        format: int32
+        type: integer
+    required:
+    - items
+    - total
+  v1alpha1.ResourceAttributes:
+    properties:
+      cicdNamespace:
+        type: string
+      cluster:
+        type: string
+      fleet:
+        type: string
+      group:
+        type: string
+      harborCluster:
+        type: string
+      harborProject:
+        type: string
+      name:
+        type: string
+      namespace:
+        type: string
+      project:
+        type: string
+      resource:
+        type: string
+      resourceScope:
+        type: string
+      service:
+        type: string
+      subresource:
+        type: string
+      tenant:
+        type: string
+      verb:
+        type: string
+      version:
+        type: string
+  v1alpha1.ResourceNode:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.ResourceNodeSpec'
+      status:
+        $ref: '#/definitions/v1alpha1.ResourceNodeStatus'
+  v1alpha1.ResourceNodeRef:
+    properties:
+      name:
+        type: string
+    required:
+    - name
+  v1alpha1.ResourceNodeSpec:
+    properties:
+      parentRef:
+        $ref: '#/definitions/v1alpha1.ResourceNodeRef'
+      serviceResources:
+        items:
+          $ref: '#/definitions/v1alpha1.ServiceResources'
+        type: array
+      tenantRef:
+        type: string
+    required:
+    - tenantRef
+  v1alpha1.ResourceNodeStatus:
+    properties:
+      children:
+        items:
+          $ref: '#/definitions/v1alpha1.ResourceNodeRef'
+        type: array
+      conditions:
+        items:
+          $ref: '#/definitions/v1.Condition'
+        type: array
+      observedGeneration:
+        format: int64
+        type: integer
+      resourceCount:
+        format: int32
+        type: integer
+  v1alpha1.ResourcePlacement:
+    properties:
+      apiGroup:
+        type: string
+      kind:
+        type: string
+      name:
+        type: string
+      selector:
+        $ref: '#/definitions/v1.LabelSelector'
+    required:
+    - apiGroup
+    - kind
+  v1alpha1.ResourceRef:
+    properties:
+      apiGroup:
+        type: string
+      kind:
+        type: string
+      name:
+        type: string
+      namespace:
+        type: string
+    required:
+    - apiGroup
+    - kind
+    - name
+  v1alpha1.ResourceTopology:
+    properties:
+      resources:
+        items:
+          $ref: '#/definitions/v1alpha1.ResourceTopologyNode'
+        type: array
+  v1alpha1.ResourceTopologyNode:
+    properties:
+      apiGroup:
+        type: string
+      kind:
+        type: string
+      name:
+        type: string
+      namespace:
+        type: string
+      resources:
+        items:
+          $ref: '#/definitions/v1alpha1.ResourceRef'
+        type: array
+    required:
+    - kind
+    - name
+    - apiGroup
+  v1alpha1.ServiceResources:
+    properties:
+      resourceRefs:
+        items:
+          $ref: '#/definitions/v1alpha1.ResourceRef'
+        type: array
+      service:
+        type: string
+    required:
+    - service
+  v1alpha1.SubjectAccessReview:
+    description: TypeMeta describes an individual object in an API response or request
+      with strings representing the type of the object and its API schema version.
+      Structures that are versioned or persisted should inline TypeMeta.
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      spec:
+        $ref: '#/definitions/v1alpha1.SubjectAccessReviewSpec'
+      status:
+        $ref: '#/definitions/v1alpha1.SubjectAccessReviewStatus'
+  v1alpha1.SubjectAccessReviewSpec:
+    properties:
+      groups:
+        items:
+          type: string
+        type: array
+      nonResourceAttributes:
+        $ref: '#/definitions/v1alpha1.NonResourceAttributes'
+      resourceAttributes:
+        $ref: '#/definitions/v1alpha1.ResourceAttributes'
+      uid:
+        type: string
+      user:
+        type: string
+  v1alpha1.SubjectAccessReviewStatus:
+    properties:
+      allowed:
+        type: boolean
+      denied:
+        type: boolean
+      reason:
+        type: string
+    required:
+    - allowed
+  v1alpha1.TLSClientConfig:
+    properties:
+      caData:
+        type: string
+      caFile:
+        type: string
+      certData:
+        type: string
+      certFile:
+        type: string
+      insecure:
+        type: boolean
+      keyData:
+        type: string
+      keyFile:
+        type: string
+      nextProtos:
+        items:
+          type: string
+        type: array
+      serverName:
+        type: string
+  v1alpha1.TOTPAuthKey:
+    properties:
+      authKey:
+        type: string
+    required:
+    - authKey
+  v1alpha1.TOTPAuthKeyBind:
+    properties:
+      authKey:
+        type: string
+      otp:
+        type: string
+    required:
+    - authKey
+    - otp
+  v1alpha1.Tenant:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.TenantSpec'
+      status:
+        $ref: '#/definitions/v1alpha1.TenantStatus'
+  v1alpha1.TenantRole:
+    properties:
+      aggregationRoleTemplates:
+        $ref: '#/definitions/v1alpha1.AggregationRoleTemplates'
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      rules:
+        items:
+          $ref: '#/definitions/v1.PolicyRule'
+        type: array
+  v1alpha1.TenantServicePlacement:
+    properties:
+      enabled:
+        type: boolean
+      resourcePlacements:
+        items:
+          $ref: '#/definitions/v1alpha1.ResourcePlacement'
+        type: array
+      service:
+        type: string
+    required:
+    - service
+  v1alpha1.TenantServiceResourceTopology:
+    properties:
+      service:
+        type: string
+      topology:
+        $ref: '#/definitions/v1alpha1.ResourceTopology'
+    required:
+    - service
+  v1alpha1.TenantSpec:
+    properties:
+      managers:
+        items:
+          type: string
+        type: array
+      servicePlacement:
+        items:
+          $ref: '#/definitions/v1alpha1.TenantServicePlacement'
+        type: array
+    required:
+    - managers
+    - servicePlacement
+  v1alpha1.TenantStatus:
+    properties:
+      clusterCount:
+        format: int32
+        type: integer
+      conditions:
+        items:
+          $ref: '#/definitions/v1.Condition'
+        type: array
+      fleetCount:
+        format: int32
+        type: integer
+      observedGeneration:
+        format: int64
+        type: integer
+      serviceCount:
+        format: int32
+        type: integer
+      serviceResourceTopology:
+        items:
+          $ref: '#/definitions/v1alpha1.TenantServiceResourceTopology'
+        type: array
+  v1alpha1.ThemeConfiguration:
+    additionalProperties:
+      type: string
+    type: object
+  v1alpha1.User:
+    properties:
+      apiVersion:
+        description: 'APIVersion defines the versioned schema of this representation
+          of an object. Servers should convert recognized schemas to the latest internal
+          value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources'
+        type: string
+      kind:
+        description: 'Kind is a string value representing the REST resource this object
+          represents. Servers may infer this from the endpoint the client submits
+          requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds'
+        type: string
+      metadata:
+        $ref: '#/definitions/v1.ObjectMeta'
+      spec:
+        $ref: '#/definitions/v1alpha1.UserSpec'
+      status:
+        $ref: '#/definitions/v1alpha1.UserStatus'
+  v1alpha1.UserSpec:
+    properties:
+      description:
+        type: string
+      displayName:
+        type: string
+      email:
+        type: string
+      groups:
+        items:
+          type: string
+        type: array
+      lang:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+  v1alpha1.UserStatus:
+    properties:
+      lastLoginTime:
+        $ref: '#/definitions/v1.Time'
+      lastTransitionTime:
+        $ref: '#/definitions/v1.Time'
+      reason:
+        type: string
+      state:
+        type: string
+  v1alpha1.queryResult:
+    properties:
+      records:
+        items:
+          $ref: '#/definitions/backend.SearchResultItem'
+        type: array
+      total:
+        format: int64
+        type: integer
+    required:
+    - total
+    - records
+  v1alpha1.searchResponse:
+    properties:
+      query:
+        $ref: '#/definitions/v1alpha1.queryResult'
+    required:
+    - query
+  version.Info:
+    properties:
+      buildDate:
+        type: string
+      compiler:
+        type: string
+      gitCommit:
+        type: string
+      gitMajor:
+        type: string
+      gitMinor:
+        type: string
+      gitTreeState:
+        type: string
+      gitVersion:
+        type: string
+      goVersion:
+        type: string
+      kubernetes:
+        $ref: '#/definitions/version.Info'
+      platform:
+        type: string
+    required:
+    - gitVersion
+    - gitMajor
+    - gitMinor
+    - gitCommit
+    - gitTreeState
+    - buildDate
+    - goVersion
+    - compiler
+    - platform
+  x509.Certificate:
+    properties:
+      AuthorityKeyId:
+        type: string
+      BasicConstraintsValid:
+        type: boolean
+      CRLDistributionPoints:
+        items:
+          type: string
+        type: array
+      DNSNames:
+        items:
+          type: string
+        type: array
+      EmailAddresses:
+        items:
+          type: string
+        type: array
+      ExcludedDNSDomains:
+        items:
+          type: string
+        type: array
+      ExcludedEmailAddresses:
+        items:
+          type: string
+        type: array
+      ExcludedIPRanges:
+        items:
+          $ref: '#/definitions/net.IPNet'
+        type: array
+      ExcludedURIDomains:
+        items:
+          type: string
+        type: array
+      ExtKeyUsage:
+        items:
+          format: int32
+          type: integer
+        type: array
+      Extensions:
+        items:
+          $ref: '#/definitions/pkix.Extension'
+        type: array
+      ExtraExtensions:
+        items:
+          $ref: '#/definitions/pkix.Extension'
+        type: array
+      IPAddresses:
+        format: binary
+        items:
+          type: string
+        type: array
+      InhibitAnyPolicy:
+        format: int32
+        type: integer
+      InhibitAnyPolicyZero:
+        type: boolean
+      InhibitPolicyMapping:
+        format: int32
+        type: integer
+      InhibitPolicyMappingZero:
+        type: boolean
+      IsCA:
+        type: boolean
+      Issuer:
+        $ref: '#/definitions/pkix.Name'
+      IssuingCertificateURL:
+        items:
+          type: string
+        type: array
+      KeyUsage:
+        format: int32
+        type: integer
+      MaxPathLen:
+        format: int32
+        type: integer
+      MaxPathLenZero:
+        type: boolean
+      NotAfter:
+        format: date-time
+        type: string
+      NotBefore:
+        format: date-time
+        type: string
+      OCSPServer:
+        items:
+          type: string
+        type: array
+      PermittedDNSDomains:
+        items:
+          type: string
+        type: array
+      PermittedDNSDomainsCritical:
+        type: boolean
+      PermittedEmailAddresses:
+        items:
+          type: string
+        type: array
+      PermittedIPRanges:
+        items:
+          $ref: '#/definitions/net.IPNet'
+        type: array
+      PermittedURIDomains:
+        items:
+          type: string
+        type: array
+      Policies:
+        items:
+          $ref: '#/definitions/x509.OID'
+        type: array
+      PolicyIdentifiers:
+        items:
+          items:
+            format: int32
+            type: integer
+          type: array
+        type: array
+      PolicyMappings:
+        items:
+          $ref: '#/definitions/x509.PolicyMapping'
+        type: array
+      PublicKey:
+        $ref: '#/definitions/x509.Certificate.PublicKey'
+      PublicKeyAlgorithm:
+        format: int32
+        type: integer
+      Raw:
+        type: string
+      RawIssuer:
+        type: string
+      RawSignatureAlgorithm:
+        type: string
+      RawSubject:
+        type: string
+      RawSubjectPublicKeyInfo:
+        type: string
+      RawTBSCertificate:
+        type: string
+      RequireExplicitPolicy:
+        format: int32
+        type: integer
+      RequireExplicitPolicyZero:
+        type: boolean
+      SerialNumber:
+        $ref: '#/definitions/big.Int'
+      Signature:
+        type: string
+      SignatureAlgorithm:
+        format: int32
+        type: integer
+      Subject:
+        $ref: '#/definitions/pkix.Name'
+      SubjectKeyId:
+        type: string
+      URIs:
+        items:
+          $ref: '#/definitions/url.URL'
+        type: array
+      UnhandledCriticalExtensions:
+        items:
+          items:
+            format: int32
+            type: integer
+          type: array
+        type: array
+      UnknownExtKeyUsage:
+        items:
+          items:
+            format: int32
+            type: integer
+          type: array
+        type: array
+      Version:
+        format: int32
+        type: integer
+    required:
+    - Raw
+    - RawTBSCertificate
+    - RawSubjectPublicKeyInfo
+    - RawSubject
+    - RawIssuer
+    - RawSignatureAlgorithm
+    - Signature
+    - SignatureAlgorithm
+    - PublicKeyAlgorithm
+    - PublicKey
+    - Version
+    - SerialNumber
+    - Issuer
+    - Subject
+    - NotBefore
+    - NotAfter
+    - KeyUsage
+    - Extensions
+    - ExtraExtensions
+    - UnhandledCriticalExtensions
+    - ExtKeyUsage
+    - UnknownExtKeyUsage
+    - BasicConstraintsValid
+    - IsCA
+    - MaxPathLen
+    - MaxPathLenZero
+    - SubjectKeyId
+    - AuthorityKeyId
+    - OCSPServer
+    - IssuingCertificateURL
+    - DNSNames
+    - EmailAddresses
+    - IPAddresses
+    - URIs
+    - PermittedDNSDomainsCritical
+    - PermittedDNSDomains
+    - ExcludedDNSDomains
+    - PermittedIPRanges
+    - ExcludedIPRanges
+    - PermittedEmailAddresses
+    - ExcludedEmailAddresses
+    - PermittedURIDomains
+    - ExcludedURIDomains
+    - CRLDistributionPoints
+    - PolicyIdentifiers
+    - Policies
+    - InhibitAnyPolicy
+    - InhibitAnyPolicyZero
+    - InhibitPolicyMapping
+    - InhibitPolicyMappingZero
+    - RequireExplicitPolicy
+    - RequireExplicitPolicyZero
+    - PolicyMappings
+  x509.Certificate.PublicKey: {}
+  x509.OID:
+    properties:
+      der:
+        type: string
+    required:
+    - der
+  x509.PolicyMapping:
+    properties:
+      IssuerDomainPolicy:
+        $ref: '#/definitions/x509.OID'
+      SubjectDomainPolicy:
+        $ref: '#/definitions/x509.OID'
+    required:
+    - IssuerDomainPolicy
+    - SubjectDomainPolicy
+info:
+  contact:
+    email: support@kubesphere.cloud
+    name: KubeSphere
+    url: https://kubesphere.com.cn
+  description: KubeSphere Nexus OpenAPI
+  title: KubeSphere Nexus API
+  version: v1.0.0-alpha.0
+paths:
+  /.well-known/openid-configuration:
+    get:
+      consumes:
+      - application/json
+      description: The OpenID Provider's configuration information can be retrieved.
+      operationId: openid-configuration
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/oauth.ProviderMetadata'
+      summary: OpenID provider configuration information
+      tags:
+      - Authentication
+  /kapis/config.nexus.kubesphere.io/v1alpha1/configs/configz:
+    get:
+      deprecated: true
+      description: Provides information about the server configuration.
+      operationId: get-server-configuration
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/options.Options'
+      summary: Retrieve server configuration
+      tags:
+      - Platform Configurations
+  /kapis/config.nexus.kubesphere.io/v1alpha1/configs/oauth:
+    get:
+      description: Provides information about the authorization server.
+      operationId: get-oauth-configuration
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.OAuthConfiguration'
+      summary: Retrieve OAuth configuration
+      tags:
+      - Platform Configurations
+  /kapis/config.nexus.kubesphere.io/v1alpha1/configs/theme:
+    get:
+      description: Provides the current theme configuration details.
+      operationId: get-theme-configuration
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ThemeConfiguration'
+      summary: Retrieve the current theme configuration
+      tags:
+      - Platform Configurations
+    put:
+      description: Allows the user to update the theme configuration settings.
+      operationId: update-theme-configuration
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.ThemeConfiguration'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ThemeConfiguration'
+      summary: Update the theme configuration settings
+      tags:
+      - Platform Configurations
+  /kapis/config.nexus.kubesphere.io/v1alpha1/platformconfigs:
+    post:
+      operationId: create-platform-configuration
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.GenericPlatformConfiguration'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.GenericPlatformConfiguration'
+      summary: Create platform configuration
+      tags:
+      - Platform Configurations
+  /kapis/config.nexus.kubesphere.io/v1alpha1/platformconfigs/{config}:
+    delete:
+      operationId: delete-platform-configuration
+      parameters:
+      - description: configuration name
+        in: path
+        name: config
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/map%5Bstring%5Dstring'
+      summary: Delete platform configuration
+      tags:
+      - Platform Configurations
+    get:
+      operationId: get-platform-configuration
+      parameters:
+      - description: configuration name
+        in: path
+        name: config
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.GenericPlatformConfiguration'
+      summary: Get platform configuration
+      tags:
+      - Platform Configurations
+    patch:
+      consumes:
+      - application/json
+      - application/merge-patch+json
+      operationId: patch-platform-configuration
+      parameters:
+      - description: configuration name
+        in: path
+        name: config
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/map%5Bstring%5Dinterface%20%7B%7D'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.GenericPlatformConfiguration'
+      summary: Patch platform configuration
+      tags:
+      - Platform Configurations
+    put:
+      operationId: update-platform-configuration
+      parameters:
+      - description: configuration name
+        in: path
+        name: config
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.GenericPlatformConfiguration'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.GenericPlatformConfiguration'
+      summary: Update platform configuration
+      tags:
+      - Platform Configurations
+  /kapis/fleet.nexus.kubesphere.io/v1alpha1/fleets/{fleet}:
+    delete:
+      operationId: delete-fleet
+      parameters:
+      - description: Fleet name
+        in: path
+        name: fleet
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+      summary: Delete a Fleet
+      tags:
+      - Fleet Management
+    get:
+      operationId: get-fleet
+      parameters:
+      - description: Fleet name
+        in: path
+        name: fleet
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Fleet'
+      summary: Retrieve a Fleet for editing
+      tags:
+      - Fleet Management
+    put:
+      operationId: update-fleet
+      parameters:
+      - description: Fleet name
+        in: path
+        name: fleet
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Fleet'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Fleet'
+      summary: Update a Fleet
+      tags:
+      - Fleet Management
+  /kapis/fleet.nexus.kubesphere.io/v1alpha1/fleets/validation:
+    post:
+      operationId: validate-fleet
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Fleet'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+      summary: Validate Fleet connection
+      tags:
+      - Fleet Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/builtinroles:
+    get:
+      operationId: list-builtin-roles
+      parameters:
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List builtin roles
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/builtinroles/{builtinrole}:
+    get:
+      operationId: get-builtin-role
+      parameters:
+      - description: builtin role name
+        in: path
+        name: builtinrole
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.BuiltinRole'
+      summary: Get builtin role
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/categories:
+    get:
+      operationId: list-categories
+      parameters:
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List role template categories
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/categories/{category}:
+    get:
+      operationId: get-category
+      parameters:
+      - description: role template category name
+        in: path
+        name: category
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Category'
+      summary: Get role template category
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/globalrolebindings:
+    get:
+      operationId: list-global-role-bindings
+      parameters:
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List global role bindings
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/globalrolebindings/{binding}:
+    get:
+      operationId: get-global-role-binding
+      parameters:
+      - description: global role binding name
+        in: path
+        name: binding
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.GlobalRoleBinding'
+      summary: Get global role binding
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/globalroles:
+    get:
+      operationId: list-global-roles
+      parameters:
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List global roles
+      tags:
+      - Access Management
+    post:
+      operationId: create-global-role
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.GlobalRole'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.GlobalRole'
+      summary: Create global role
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/globalroles/{role}:
+    delete:
+      operationId: delete-global-role
+      parameters:
+      - description: global role name
+        in: path
+        name: role
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete global role
+      tags:
+      - Access Management
+    get:
+      operationId: get-global-role
+      parameters:
+      - description: global role name
+        in: path
+        name: role
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.GlobalRole'
+      summary: Get global role
+      tags:
+      - Access Management
+    patch:
+      consumes:
+      - application/json
+      - application/merge-patch+json
+      description: 'JSON merge patch: omitted fields are preserved and null removes
+        a field; existing writable-field restrictions apply.'
+      operationId: patch-global-role
+      parameters:
+      - description: global role name
+        in: path
+        name: role
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.GlobalRole'
+      summary: Patch global role
+      tags:
+      - Access Management
+    put:
+      operationId: update-global-role
+      parameters:
+      - description: global role name
+        in: path
+        name: role
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.GlobalRole'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.GlobalRole'
+      summary: Update global role
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/selfsubjectaccessreviews:
+    post:
+      operationId: create-self-subject-access-review
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.SubjectAccessReview'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.SubjectAccessReview'
+      summary: Create self subject access review
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/subjectaccessreviews:
+    post:
+      operationId: create-subject-access-review
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.SubjectAccessReview'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.SubjectAccessReview'
+      summary: Create subject access review
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/groups:
+    get:
+      operationId: list-groups
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Exclude candidates related to a source object
+        in: query
+        name: excludeRelation
+        type: string
+      - description: Restore selected candidate names
+        in: query
+        name: includeNames
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List groups
+      tags:
+      - Identity Management
+    post:
+      operationId: create-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Group'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Group'
+      summary: Create group
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/groups/{group}:
+    delete:
+      operationId: delete-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete group
+      tags:
+      - Identity Management
+    get:
+      operationId: get-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Group'
+      summary: Get group
+      tags:
+      - Identity Management
+    put:
+      operationId: update-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Group'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Group'
+      summary: Update group
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/groups/{group}/members:
+    get:
+      operationId: list-group-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - description: Name filter
+        in: query
+        name: name
+        type: string
+      - description: Label selector
+        in: query
+        name: labelSelector
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: string
+      - description: Sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List group members
+      tags:
+      - Identity Management
+    post:
+      operationId: create-group-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/v1alpha1.GroupMember'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/v1alpha1.GroupMember'
+            type: array
+      summary: Add group members
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/groups/{group}/members/{user}:
+    delete:
+      operationId: delete-group-member
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete group member
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/policies:
+    get:
+      operationId: list-tenant-policies
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: 'direct subject filter: User:<name> or Group:<name>; no group
+          inheritance'
+        in: query
+        name: subject
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Exclude candidates related to a source object
+        in: query
+        name: excludeRelation
+        type: string
+      - description: Restore selected candidate names
+        in: query
+        name: includeNames
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List tenant policies
+      tags:
+      - Access Management
+    post:
+      operationId: create-tenant-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Policy'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Create tenant policy
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/policies/{policy}:
+    delete:
+      operationId: delete-tenant-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete tenant policy
+      tags:
+      - Access Management
+    get:
+      operationId: get-tenant-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Get tenant policy
+      tags:
+      - Access Management
+    patch:
+      consumes:
+      - application/json
+      - application/merge-patch+json
+      description: 'JSON merge patch: omitted fields are preserved and null removes
+        a field; existing writable-field restrictions apply.'
+      operationId: patch-tenant-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Patch tenant policy
+      tags:
+      - Access Management
+    put:
+      operationId: update-tenant-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Policy'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Update tenant policy
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/groups:
+    get:
+      operationId: list-project-groups
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Exclude candidates related to a source object
+        in: query
+        name: excludeRelation
+        type: string
+      - description: Restore selected candidate names
+        in: query
+        name: includeNames
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: 'Project: List groups'
+      tags:
+      - Identity Management
+    post:
+      operationId: create-project-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Group'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Group'
+      summary: Create a group owned by this project
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/groups/{group}:
+    delete:
+      operationId: delete-project-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete a group owned by this project
+      tags:
+      - Identity Management
+    get:
+      operationId: get-project-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Group'
+      summary: 'Project: Get group'
+      tags:
+      - Identity Management
+    put:
+      operationId: update-project-group
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Group'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Group'
+      summary: 'Project: Update group'
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/groups/{group}/members:
+    get:
+      operationId: list-project-group-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - description: Name filter
+        in: query
+        name: name
+        type: string
+      - description: Label selector
+        in: query
+        name: labelSelector
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: string
+      - description: Sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: 'Project: List group members'
+      tags:
+      - Identity Management
+    post:
+      operationId: create-project-group-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/v1alpha1.GroupMember'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/v1alpha1.GroupMember'
+            type: array
+      summary: 'Project: Add group members'
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/groups/{group}/members/{user}:
+    delete:
+      operationId: delete-project-group-member
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: group name
+        in: path
+        name: group
+        required: true
+        type: string
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: 'Project: Delete group member'
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/policies:
+    get:
+      operationId: list-project-policies
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: 'direct subject filter: User:<name> or Group:<name>; no group
+          inheritance'
+        in: query
+        name: subject
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Exclude candidates related to a source object
+        in: query
+        name: excludeRelation
+        type: string
+      - description: Restore selected candidate names
+        in: query
+        name: includeNames
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List project policies
+      tags:
+      - Access Management
+    post:
+      operationId: create-project-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Policy'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Create project policy
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/policies/{policy}:
+    delete:
+      operationId: delete-project-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete project policy
+      tags:
+      - Access Management
+    get:
+      operationId: get-project-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Get project policy
+      tags:
+      - Access Management
+    patch:
+      consumes:
+      - application/json
+      - application/merge-patch+json
+      description: 'JSON merge patch: omitted fields are preserved and null removes
+        a field; existing writable-field restrictions apply.'
+      operationId: patch-project-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Patch project policy
+      tags:
+      - Access Management
+    put:
+      operationId: update-project-policy
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: policy name
+        in: path
+        name: policy
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Policy'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.Policy'
+      summary: Update project policy
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/projectmembercandidates:
+    get:
+      operationId: list-project-member-candidates
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: Name filter
+        in: query
+        name: name
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: string
+      - description: Sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List users eligible for invitation to this project
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/projectmembers:
+    get:
+      operationId: list-project-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: 'sort field: name or createTime'
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: Exclude users already in Group:<name>:members
+        in: query
+        name: excludeRelation
+        type: string
+      - description: Restore selected eligible names
+        in: query
+        name: includeNames
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List project members
+      tags:
+      - Identity Management
+    post:
+      operationId: create-project-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          items:
+            type: string
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              type: string
+            type: array
+      summary: Add project members
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/projectmembers/{name}:
+    delete:
+      operationId: delete-project-member
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: project member name
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete project member
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/tenantmembercandidates:
+    get:
+      operationId: list-tenant-member-candidates
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Name filter
+        in: query
+        name: name
+        type: string
+      - description: Label selector
+        in: query
+        name: labelSelector
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: string
+      - description: Sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List users eligible for tenant membership
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/tenantmembers:
+    get:
+      operationId: list-tenant-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Tenant role name used to filter members.
+        in: query
+        name: tenantrole
+        type: string
+      - description: Name filter
+        in: query
+        name: name
+        type: string
+      - description: Label selector
+        in: query
+        name: labelSelector
+        type: string
+      - description: Page
+        in: query
+        name: page
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: string
+      - description: Sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: Exclude candidates related to a source object
+        in: query
+        name: excludeRelation
+        type: string
+      - description: Restore selected candidate names
+        in: query
+        name: includeNames
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List all tenant members
+      tags:
+      - Identity Management
+    post:
+      operationId: create-tenant-members
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/v1alpha1.Member'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/v1alpha1.Member'
+            type: array
+      summary: Add tenant members
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/tenantmembers/{tenantmember}:
+    delete:
+      operationId: delete-tenant-member
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: tenant member username
+        in: path
+        name: tenantmember
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete tenant member
+      tags:
+      - Identity Management
+    put:
+      operationId: update-tenant-member
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: tenant member username
+        in: path
+        name: tenantmember
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Member'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Update tenant member
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/tenantroles:
+    get:
+      operationId: list-tenant-roles
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List tenant roles in tenant
+      tags:
+      - Access Management
+    post:
+      operationId: create-tenant-role
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.TenantRole'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.TenantRole'
+      summary: Create tenant role in tenant
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/tenantroles/{role}:
+    delete:
+      operationId: delete-tenant-role
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: tenant role name
+        in: path
+        name: role
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete tenant role in tenant
+      tags:
+      - Access Management
+    get:
+      operationId: get-tenant-role
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: tenant role name
+        in: path
+        name: role
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.TenantRole'
+      summary: Get tenant role in tenant
+      tags:
+      - Access Management
+    patch:
+      consumes:
+      - application/json
+      - application/merge-patch+json
+      description: 'JSON merge patch: omitted fields are preserved and null removes
+        a field; existing writable-field restrictions apply.'
+      operationId: patch-tenant-role
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: tenant role name
+        in: path
+        name: role
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.TenantRole'
+      summary: Patch tenant role in tenant
+      tags:
+      - Access Management
+    put:
+      operationId: update-tenant-role
+      parameters:
+      - description: tenant
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: tenant role name
+        in: path
+        name: role
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.TenantRole'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.TenantRole'
+      summary: Update tenant role in tenant
+      tags:
+      - Access Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/users:
+    get:
+      operationId: list-users
+      parameters:
+      - description: specific globalrole name
+        in: query
+        name: globalrole
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List users
+      tags:
+      - Identity Management
+    post:
+      operationId: create-user
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.User'
+      summary: Create user
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/users/{user}:
+    delete:
+      operationId: delete-user
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete user
+      tags:
+      - Identity Management
+    get:
+      operationId: get-user
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.User'
+      summary: Get user
+      tags:
+      - Identity Management
+    put:
+      operationId: update-user
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.User'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.User'
+      summary: Update user
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/users/{user}/authkey:
+    delete:
+      operationId: unbind-user-totp-authkey
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      - description: one-time password
+        in: query
+        name: otp
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Unbinds a Time-Based One-Time Password (TOTP) authentication key from
+        the user.
+      tags:
+      - Identity Management
+    get:
+      operationId: generate-user-totp-authkey
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.TOTPAuthKey'
+      summary: Generates a Time-Based One-Time Password (TOTP) authentication key.
+      tags:
+      - Identity Management
+    post:
+      operationId: bind-user-totp-authkey
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.TOTPAuthKeyBind'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Binds a Time-Based One-Time Password (TOTP) authentication key to the
+        user.
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/users/{user}/loginrecords:
+    get:
+      operationId: list-user-login-records
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: Label selector
+        in: query
+        name: labelSelector
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List user login records
+      tags:
+      - Identity Management
+  /kapis/iam.nexus.kubesphere.io/v1alpha1/users/{user}/password:
+    put:
+      operationId: reset-user-password
+      parameters:
+      - description: username
+        in: path
+        name: user
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.PasswordReset'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Reset password
+      tags:
+      - Identity Management
+  /kapis/license.nexus.kubesphere.io/v1alpha1/clusterstatus:
+    get:
+      operationId: get-cluster-status
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ClusterStatus'
+      summary: Get cluster status
+      tags:
+      - License
+  /kapis/license.nexus.kubesphere.io/v1alpha1/licenses:
+    get:
+      operationId: list-licenses
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.LicenseList'
+      summary: List license status
+      tags:
+      - License
+    post:
+      operationId: activate-license
+      parameters:
+      - description: Validate license only (dry run)
+        format: validate=true
+        in: query
+        name: validate
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.LicenseInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.LicenseItem'
+      summary: Activate a license
+      tags:
+      - License
+  /kapis/license.nexus.kubesphere.io/v1alpha1/quotas:
+    get:
+      operationId: list-quotas
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.QuotaList'
+      summary: List license quota and usage
+      tags:
+      - License
+  /kapis/package.nexus.kubesphere.io/v1alpha1/servicemetadata/{name}/files:
+    get:
+      operationId: list-service-metadata-files
+      parameters:
+      - description: The ServiceMetadata name, <service>-<version>.
+        in: path
+        name: name
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            items:
+              $ref: '#/definitions/helm.ChartFile'
+            type: array
+      summary: List files in a service chart package
+      tags:
+      - Service Catalog
+  /kapis/resources.nexus.kubesphere.io/v1alpha1/fleetmetrics:
+    get:
+      operationId: get-fleet-metrics
+      parameters:
+      - description: Fleet name; empty returns all fleets
+        in: query
+        name: fleet
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/resources.MetricResponse'
+      summary: Get fleet metrics
+      tags:
+      - Resource Views
+  /kapis/resources.nexus.kubesphere.io/v1alpha1/servicemetrics:
+    get:
+      operationId: list-service-metrics
+      parameters:
+      - description: Service name; empty returns all services
+        in: query
+        name: service
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/resources.MetricResponse'
+      summary: List service metrics
+      tags:
+      - Resource Views
+  /kapis/resources.nexus.kubesphere.io/v1alpha1/topology:
+    get:
+      operationId: list-resource-topology
+      parameters:
+      - description: Tenant name; when set, narrows the topology to the tenant's resolved
+          resources
+        in: query
+        name: tenant
+        type: string
+      - description: Service name; empty returns all services
+        in: query
+        name: service
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/resources.Topology'
+      summary: List service resource topology
+      tags:
+      - Resource Views
+  /kapis/search.nexus.kubesphere.io/v1alpha1/search:
+    get:
+      operationId: search
+      parameters:
+      - description: Operation type, must be 'query'
+        in: query
+        name: operation
+        required: true
+        type: string
+      - description: Filter by fleet name
+        in: query
+        name: fleet
+        type: string
+      - description: Filter by cluster name
+        in: query
+        name: cluster
+        type: string
+      - description: Filter by resource kind
+        in: query
+        name: kind
+        type: string
+      - description: Filter by API version
+        in: query
+        name: apiVersion
+        type: string
+      - description: Filter by namespace
+        in: query
+        name: namespace
+        type: string
+      - description: Filter by resource name
+        in: query
+        name: name
+        type: string
+      - description: Full-text search keyword
+        in: query
+        name: q
+        type: string
+      - description: Result offset (0-based)
+        in: query
+        name: from
+        type: string
+      - description: Maximum number of results to return
+        in: query
+        name: size
+        type: string
+      - description: Start of time range (Unix seconds or RFC3339)
+        in: query
+        name: start_time
+        type: string
+      - description: End of time range (Unix seconds or RFC3339)
+        in: query
+        name: end_time
+        type: string
+      - description: Field to sort by
+        in: query
+        name: sort
+        type: string
+      - description: Sort in ascending order (default descending)
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/v1alpha1.searchResponse'
+      summary: Search resources across fleets and clusters
+      tags:
+      - Resource Search
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants:
+    get:
+      operationId: list-tenants
+      parameters:
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List tenants
+      tags:
+      - Tenant Management
+    post:
+      operationId: create-tenant
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Tenant'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Tenant'
+      summary: Create a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}:
+    delete:
+      operationId: delete-tenant
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete a tenant
+      tags:
+      - Tenant Management
+    get:
+      operationId: get-tenant
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Tenant'
+      summary: Get a tenant
+      tags:
+      - Tenant Management
+    put:
+      operationId: update-tenant
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Tenant'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Tenant'
+      summary: Update a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/clusters:
+    get:
+      operationId: list-tenant-clusters
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Filter resources by service
+        in: query
+        name: service
+        type: string
+      - description: Filter resources by fleet
+        in: query
+        name: fleet
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List clusters placed for a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/fleets:
+    get:
+      operationId: list-tenant-fleets
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Filter resources by service
+        in: query
+        name: service
+        type: string
+      - description: Filter resources by fleet
+        in: query
+        name: fleet
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List fleets placed for a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects:
+    get:
+      operationId: list-tenant-projects
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List projects of a tenant
+      tags:
+      - Tenant Management
+    post:
+      operationId: create-tenant-project
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Project'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Project'
+      summary: Create a project in a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}:
+    delete:
+      operationId: delete-tenant-project
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: Whether to delete child projects recursively
+        in: query
+        name: cascade
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete a project of a tenant
+      tags:
+      - Tenant Management
+    get:
+      operationId: get-tenant-project
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Project'
+      summary: Get a project of a tenant
+      tags:
+      - Tenant Management
+    put:
+      operationId: update-tenant-project
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.Project'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.Project'
+      summary: Update a project of a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/resourcenodes:
+    get:
+      operationId: list-project-resourcenodes
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List resource nodes of a project
+      tags:
+      - Tenant Management
+    post:
+      operationId: create-project-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.ResourceNode'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ResourceNode'
+      summary: Create a resource node in a project
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/resourcenodes/{resourcenode}:
+    delete:
+      operationId: delete-project-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: Resource node name
+        in: path
+        name: resourcenode
+        required: true
+        type: string
+      - description: Whether to delete child resource nodes recursively
+        in: query
+        name: cascade
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete a resource node of a project
+      tags:
+      - Tenant Management
+    get:
+      operationId: get-project-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: Resource node name
+        in: path
+        name: resourcenode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ResourceNode'
+      summary: Get a resource node of a project
+      tags:
+      - Tenant Management
+    put:
+      operationId: update-project-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: Resource node name
+        in: path
+        name: resourcenode
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.ResourceNode'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ResourceNode'
+      summary: Update a resource node of a project
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projects/{project}/resourcetree:
+    get:
+      operationId: get-project-resource-tree
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name
+        in: path
+        name: project
+        required: true
+        type: string
+      - description: ResourceNode within the project subtree
+        in: query
+        name: resourceNode
+        type: string
+      - description: Filter the tree by Service name
+        in: query
+        name: service
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/tenant.ResourceTree'
+      summary: Get the resource tree of a project
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/projecttopology:
+    get:
+      operationId: get-tenant-project-topology
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Project name used to scope the topology
+        in: query
+        name: project
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/tenant.ProjectTopology'
+      summary: Get the project topology of a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/resourcenodes:
+    get:
+      operationId: list-tenant-resourcenodes
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List resource nodes of a tenant
+      tags:
+      - Tenant Management
+    post:
+      operationId: create-tenant-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.ResourceNode'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ResourceNode'
+      summary: Create a resource node in a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/resourcenodes/{resourcenode}:
+    delete:
+      operationId: delete-tenant-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Resource node name
+        in: path
+        name: resourcenode
+        required: true
+        type: string
+      - description: Whether to delete child resource nodes recursively
+        in: query
+        name: cascade
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/errors.Error'
+      summary: Delete a resource node of a tenant
+      tags:
+      - Tenant Management
+    get:
+      operationId: get-tenant-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Resource node name
+        in: path
+        name: resourcenode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ResourceNode'
+      summary: Get a resource node of a tenant
+      tags:
+      - Tenant Management
+    put:
+      operationId: update-tenant-resourcenode
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Resource node name
+        in: path
+        name: resourcenode
+        required: true
+        type: string
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/v1alpha1.ResourceNode'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/v1alpha1.ResourceNode'
+      summary: Update a resource node of a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/resourcetree:
+    get:
+      operationId: get-tenant-resource-tree
+      parameters:
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: ResourceNode name used to scope the tree
+        in: query
+        name: resourceNode
+        type: string
+      - description: Filter the tree by Service name
+        in: query
+        name: service
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/tenant.ResourceTree'
+      summary: Get the resource tree of a tenant
+      tags:
+      - Tenant Management
+  /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/services:
+    get:
+      operationId: list-tenant-services
+      parameters:
+      - description: name used to do filtering
+        in: query
+        name: name
+        type: string
+      - description: label selector used to do filtering
+        in: query
+        name: labelSelector
+        type: string
+      - description: page
+        in: query
+        name: page
+        type: string
+      - description: limit
+        in: query
+        name: limit
+        type: string
+      - description: sort field
+        in: query
+        name: sortBy
+        type: string
+      - description: sort direction
+        in: query
+        name: ascending
+        type: string
+      - description: Tenant name
+        in: path
+        name: tenant
+        required: true
+        type: string
+      - description: Filter resources by service
+        in: query
+        name: service
+        type: string
+      - description: Filter resources by fleet
+        in: query
+        name: fleet
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/api.ListResult'
+      summary: List services granted to a tenant
+      tags:
+      - Tenant Management
+  /oauth/authenticate:
+    post:
+      consumes:
+      - application/json
+      deprecated: true
+      description: 'Token Review attempts to authenticate a token to a known user.
+        Note: TokenReview requests may be cached by the webhook token authenticator
+        plugin in the kube-apiserver.'
+      operationId: token-review
+      parameters:
+      - in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/oauth.TokenReview'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/oauth.TokenReview'
+      summary: Token review
+      tags:
+      - Authentication
+  /oauth/authorize:
+    get:
+      consumes:
+      - application/json
+      description: The authorization endpoint is used to interact with the resource
+        owner and obtain an authorization grant.
+      operationId: openid-authorize-get
+      parameters:
+      - description: The value MUST be one of "code" for requesting an authorization
+          code as described by [RFC6749] Section 4.1.1, "token" for requesting an
+          access token (implicit grant) as described by [RFC6749] Section 4.2.2.
+        in: query
+        name: response_type
+        required: true
+        type: string
+      - description: OAuth 2.0 Client Identifier valid at the Authorization Server.
+        in: query
+        name: client_id
+        required: true
+        type: string
+      - description: Redirection URI to which the response will be sent. This URI
+          MUST exactly match one of the Redirection URI values for the Client pre-registered
+          at the OpenID Provider.
+        in: query
+        name: redirect_uri
+        required: true
+        type: string
+      - description: OpenID Connect requests MUST contain the openid scope value.
+          If the openid scope value is not present, the behavior is entirely unspecified.
+        in: query
+        name: scope
+        type: string
+      - description: Opaque value used to maintain state between the request and the
+          callback.
+        in: query
+        name: state
+        type: string
+      - description: Required for response_type=id_token; binds the ID token to the
+          request.
+        in: query
+        name: nonce
+        type: string
+      - description: Interaction mode; none requires an authenticated, pre-approved
+          session.
+        in: query
+        name: prompt
+        type: string
+      produces:
+      - application/json
+      responses:
+        "302":
+          description: Found
+          schema:
+            type: string
+      summary: Authorization endpoint
+      tags:
+      - Authentication
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      description: The authorization endpoint is used to interact with the resource
+        owner and obtain an authorization grant.
+      operationId: openid-authorize-post
+      parameters:
+      - description: The value MUST be one of "code" for requesting an authorization
+          code as described by [RFC6749] Section 4.1.1, "token" for requesting an
+          access token (implicit grant) as described by [RFC6749] Section 4.2.2.
+        in: formData
+        name: response_type
+        type: string
+      - description: OAuth 2.0 Client Identifier valid at the Authorization Server.
+        in: formData
+        name: client_id
+        required: true
+        type: string
+      - description: Redirection URI to which the response will be sent. This URI
+          MUST exactly match one of the Redirection URI values for the Client pre-registered
+          at the OpenID Provider.
+        in: formData
+        name: redirect_uri
+        required: true
+        type: string
+      - description: OpenID Connect requests MUST contain the openid scope value.
+          If the openid scope value is not present, the behavior is entirely unspecified.
+        in: formData
+        name: scope
+        type: string
+      - description: Opaque value used to maintain state between the request and the
+          callback.
+        in: formData
+        name: state
+        type: string
+      - description: Required for response_type=id_token; binds the ID token to the
+          request.
+        in: formData
+        name: nonce
+        type: string
+      - description: Interaction mode; none requires an authenticated, pre-approved
+          session.
+        in: formData
+        name: prompt
+        type: string
+      produces:
+      - application/json
+      responses:
+        "302":
+          description: Found
+          schema:
+            type: string
+      summary: Authorization endpoint
+      tags:
+      - Authentication
+  /oauth/callback/{callback}:
+    get:
+      consumes:
+      - application/json
+      operationId: oauth-callback
+      parameters:
+      - description: The identity provider name.
+        in: path
+        name: callback
+        required: true
+        type: string
+      - description: The access token issued by the authorization server.
+        in: query
+        name: access_token
+        required: true
+        type: string
+      - description: The type of the token issued as described in [RFC6479] Section
+          7.1. Value is case insensitive.
+        in: query
+        name: token_type
+        required: true
+        type: string
+      - description: The lifetime in seconds of the access token.  For example, the
+          value "3600" denotes that the access token will expire in one hour from
+          the time the response was generated.If omitted, the authorization server
+          SHOULD provide the expiration time via other means or document the default
+          value.
+        in: query
+        name: expires_in
+        type: string
+      - description: if identical to the scope requested by the client;otherwise,
+          REQUIRED.  The scope of the access token as described by [RFC6479] Section
+          3.3.
+        in: query
+        name: scope
+        type: string
+      - description: if the "state" parameter was present in the client authorization
+          request.The exact value received from the client.
+        in: query
+        name: state
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/oauth.Token'
+      summary: OAuth2 callback
+      tags:
+      - Authentication
+  /oauth/keys:
+    get:
+      consumes:
+      - application/json
+      description: 'This contains the signing key(s) the RP uses to validate signatures
+        from the OP. '
+      operationId: openid-keys
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/jose.JSONWebKeySet'
+      summary: JSON Web Key Set
+      tags:
+      - Authentication
+  /oauth/logout:
+    get:
+      consumes:
+      - application/json
+      description: This endpoint takes an ID token and logs the user out of KubeSphere
+        if the subject matches the current session.
+      operationId: logout
+      parameters:
+      - description: ID Token previously issued by the OP to the RP passed to the
+          Logout Endpoint as a hint about the End-User's current authenticated session
+          with the Client. This is used as an indication of the identity of the End-User
+          that the RP is requesting be logged out by the OP.
+        in: query
+        name: id_token_hint
+        type: string
+      - description: 'URL to which the RP is requesting that the End-User''s User
+          Agent be redirected after a logout has been performed. '
+        in: query
+        name: post_logout_redirect_uri
+        type: string
+      - description: Opaque value used by the RP to maintain state between the logout
+          request and the callback to the endpoint specified by the post_logout_redirect_uri
+          parameter.
+        in: query
+        name: state
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: string
+      summary: Logout
+      tags:
+      - Authentication
+  /oauth/token:
+    post:
+      consumes:
+      - application/x-www-form-urlencoded
+      description: |-
+        The resource owner password credentials grant type is suitable in
+        cases where the resource owner has a trust relationship with the
+        client, such as the device operating system or a highly privileged application.
+      operationId: openid-token
+      parameters:
+      - description: 'OAuth defines four grant types: authorization code, implicit,
+          resource owner password credentials, and client credentials.'
+        in: formData
+        name: grant_type
+        required: true
+        type: string
+      - description: Valid client credential.
+        in: formData
+        name: client_id
+        required: true
+        type: string
+      - description: Valid client credential.
+        in: formData
+        name: client_secret
+        required: true
+        type: string
+      - description: The resource owner username.
+        in: formData
+        name: username
+        type: string
+      - description: The resource owner password.
+        in: formData
+        name: password
+        type: string
+      - description: Valid authorization code.
+        in: formData
+        name: code
+        type: string
+      - description: Redirect URI for an authorization code grant.
+        in: formData
+        name: redirect_uri
+        type: string
+      - description: Refresh token for a refresh_token grant.
+        in: formData
+        name: refresh_token
+        type: string
+      - description: Identity provider for a password grant.
+        in: formData
+        name: provider
+        type: string
+      - description: One-time password for an OTP grant.
+        in: formData
+        name: otp
+        type: string
+      - description: Pre-authentication token for an OTP grant.
+        in: formData
+        name: token
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/oauth.Token'
+      summary: Token endpoint
+      tags:
+      - Authentication
+  /oauth/userinfo:
+    get:
+      consumes:
+      - application/json
+      description: UserInfo Endpoint is an OAuth 2.0 Protected Resource that returns
+        Claims about the authenticated End-User.
+      operationId: openid-userinfo
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/token.Claims'
+      summary: User info endpoint
+      tags:
+      - Authentication
+  /static/images:
+    post:
+      consumes:
+      - multipart/form-data
+      operationId: upload-image
+      parameters:
+      - description: Image content, support JPG, PNG, SVG, ICO; size limit is 2MB.
+        in: formData
+        name: image
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/map%5Bstring%5Dstring'
+      summary: Upload image
+      tags:
+      - NonResource APIs
+  /static/images/{file}:
+    get:
+      operationId: get-image
+      parameters:
+      - description: File name of the image.
+        in: path
+        name: file
+        required: true
+        type: string
+      produces:
+      - image/png
+      - image/jpeg
+      - image/svg+xml
+      - image/x-icon
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+      summary: Get image file
+      tags:
+      - NonResource APIs
+  /version:
+    get:
+      operationId: version
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: ok
+          schema:
+            $ref: '#/definitions/version.Info'
+      summary: KubeSphere version info
+      tags:
+      - NonResource APIs
+security:
+- BearerToken: []
+securityDefinitions:
+  BearerToken:
+    description: Bearer Token Authentication
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
+tags:
+- description: OAuth authentication, tokens and provider discovery.
+  name: Authentication
+- description: Users, groups, memberships and account credentials.
+  name: Identity Management
+- description: Roles, bindings, role categories and access reviews.
+  name: Access Management
+- description: Fleet connection validation and management.
+  name: Fleet Management
+- description: Tenants, projects, resource nodes and placed resource views.
+  name: Tenant Management
+- description: Aggregated resource metrics and topology.
+  name: Resource Views
+- description: Resource search across fleets and clusters.
+  name: Resource Search
+- description: Service catalog metadata and chart package contents.
+  name: Service Catalog
+- description: Platform, theme and authentication configuration.
+  name: Platform Configurations
+- description: Static images and server version information.
+  name: NonResource APIs
