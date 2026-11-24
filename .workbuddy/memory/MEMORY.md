@@ -11,7 +11,7 @@
 
 ## 规范与工具
 
-- 唯一权威：`repo/testcase-guide/1.0.0/references/case-standard.md`（`repo/` 是外部仓库 kubesphere-test-skills，不纳入本仓库）。
+- 唯一权威：`repo/testcase-guide/1.0.0/references/case-standard.md`（`repo/` 是外部仓库 kubesphere-test-skills，不纳入本仓库）。**覆盖基线两份都要过**：`crud-matrix.md`（按能力域）+ `page-checks.md`（按页面形态：列表搜索区/分页/行菜单、新增截断与冲突、编辑名称只读、删除确认与级联、独立页 vs 抽屉、二级页面归属），后者 2026-11-24 新增并已推送 `f0084c1`。
 - **用例正文不写 Q 编号**（2026-11-23 用户要求）：`Qn` 只出现在规划文档登记表与批次记录，用例直接写结论本身。
 - 校验 `python repo/testcase-guide/1.0.0/scripts/lint_cases.py <目录>`，要求 0 错 0 警；索引 CSV 只是 `--emit-index` 派生产物，不归档（平台导入走 XMind）。
 - 导入包 `gen_xmind.py --file ... -o ... --verify`：XMind 8、`tc` 前缀、首子节点 `pc：`、每步骤唯一子节点为预期、≤500 条、≤8 层。流程 md → review → lint → XMind → 导入。
