@@ -2,6 +2,7 @@
 let seq = 0;
 let ws;
 const pending = new Map();
+const handlers = new Map();
 
 export async function connect(port = 9222) {
   const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
@@ -15,9 +16,20 @@ export async function connect(port = 9222) {
       const { res, rej } = pending.get(m.id);
       pending.delete(m.id);
       m.error ? rej(new Error(JSON.stringify(m.error))) : res(m.result);
+      return;
+    }
+    if (m.method) {
+      const list = handlers.get(m.method) || handlers.get('*');
+      if (list) list.forEach((cb) => { try { cb(m.params); } catch (e) {} });
     }
   };
   return target;
+}
+
+export function on(method, cb) {
+  const list = handlers.get(method) || [];
+  list.push(cb);
+  handlers.set(method, list);
 }
 
 export function send(method, params = {}) {
