@@ -31,6 +31,15 @@ Windows（Git Bash）：
 确认端口：`curl -s http://127.0.0.1:9335/json/version`
 
 > 端口默认 9335，可用 `KSE_CDP_PORT` 改。`--user-data-dir` 就是登录态的落盘位置，删掉即退出登录。
+>
+> **取证结束必须关掉这个无头实例**——它不随对话或 IDE 退出而结束，会一直占内存并占用调试端口：
+>
+> ```bash
+> pwsh tools/kse_probe/stop-chrome.ps1              # 关掉所有 kse 无头实例
+> pwsh tools/kse_probe/stop-chrome.ps1 -Port 9350   # 只关指定端口
+> ```
+>
+> 脚本按 `--user-data-dir` 里的 `kse` 关键字精确匹配进程，**不会动用户自己开的 Chrome**。
 
 ## 二、登录
 
