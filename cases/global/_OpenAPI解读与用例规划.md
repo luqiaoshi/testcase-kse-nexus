@@ -1,7 +1,7 @@
 # KubeSphere Nexus 全局层 — 接口解读与用例规划
 
 > 本文件是全局层用例的**总口径与登记表**。起始时只有 OpenAPI，故先以接口测试为主；设计稿到位后功能用例已补齐，现为**接口 + 功能双轨**：
-> 接口用例 160 条（11 个 swagger tag 全覆盖，含 13 条项目层路径）；功能用例**平台管理已定稿冻结**（14 个文件在 `功能用例/平台管理/`，不再统计条数），当前阶段只写**容器服务**（`功能用例/容器服务/`，37 条，进行中）。
+> 接口用例 161 条（11 个 swagger tag 全覆盖，含 13 条项目层路径）；功能用例**平台管理已定稿冻结**（14 个文件在 `功能用例/平台管理/`），4.2 的统计只覆盖平台管理；容器服务 / CICD / 镜像服务 / 巡检服务的规划与统计见各自专项文档。
 > 接口用例依据 `spec/swagger.yaml` 的契约；功能用例依据 `cases/global/设计稿/`（含产品批注）。本文档只保留三件事：**材料边界、分层与分类口径、待确认项登记**。Q 编号仅供本表内部追溯，**用例正文不写 Q 编号**。
 
 ## 一、材料与现状
@@ -38,7 +38,7 @@ Nexus 的 scope 直接写在 URL 里，不靠猜：
 
 两种粒度并行，范围口径不同：
 
-- **接口用例按 tag 分类，不按层切分**——tag 本身跨层（如 Identity Management 同时含全局用户与租户成员 / 用户组），160 条实际覆盖三层：全局层 42 个路径全覆盖；租户层覆盖租户 CRUD、成员、角色、策略、项目、资源节点、资源树、拓扑、集群、Fleet、服务；项目层 13 条路径全覆盖（项目 CRUD、项目成员与候选、项目用户组及成员、项目策略、项目资源节点、项目资源树）。分类以 `spec/swagger.yaml` 的 11 个 tag 为唯一口径，与 Swagger UI 一一对应：Authentication、Identity Management、Access Management、Fleet Management、Tenant Management、Resource Views、Resource Search、Service Catalog、Platform Configurations、NonResource APIs、License。中文对照、条数与等级见 4.1。
+- **接口用例按 tag 分类，不按层切分**——tag 本身跨层（如 Identity Management 同时含全局用户与租户成员 / 用户组），161 条实际覆盖三层：全局层 42 个路径全覆盖；租户层覆盖租户 CRUD、成员、角色、策略、项目、资源节点、资源树、拓扑、集群、Fleet、服务；项目层 13 条路径全覆盖（项目 CRUD、项目成员与候选、项目用户组及成员、项目策略、项目资源节点、项目资源树）。分类以 `spec/swagger.yaml` 的 11 个 tag 为唯一口径，与 Swagger UI 一一对应：Authentication、Identity Management、Access Management、Fleet Management、Tenant Management、Resource Views、Resource Search、Service Catalog、Platform Configurations、NonResource APIs、License。中文对照、条数与等级见 4.1。
 - **功能用例不受 URL 分层限制**，按控制台角色切分（全局管理员 / 租户管理员 / 普通用户）再按模块分文件，覆盖三个控制台的 UI，见 4.2；导航写作【全局】/【租户管理】-【菜单】-【页面】，已按设计稿落地。
 
 > **判层的唯一依据是路径里有没有 `{tenant}` 段，与 `/kapis/<service>` 前缀无关**。例如租户管理员实际访问的 `/kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/codex-tenant-001/resourcenodes` 属**租户层**，不是全局层。
@@ -74,13 +74,13 @@ Nexus 的 scope 直接写在 URL 里，不靠猜：
 
 原「待测场景清单」（按用户管理 / 企业空间模块切分）已废弃：场景全部落成用例文件后，再维护一份规划表只会与实际用例分叉。每条用例判什么、依赖哪个 Q，都写在它自己的「预期结果」里。
 
-### 4.1 接口用例 · 160 条（P0 1 / P1 70 / P2 62 / P3 27）
+### 4.1 接口用例 · 161 条（P0 1 / P1 70 / P2 63 / P3 27）
 
 | # | tag | 中文 | 文件（`接口用例/`） | 条数 | 等级分布 |
 |---|---|---|---|---|---|
 | 1 | Authentication | 认证 | `_认证-测试用例.md` | 17 | 1 / 7 / 6 / 3 |
 | 2 | Identity Management | 身份管理 | `_身份管理-测试用例.md` | 37 | 0 / 14 / 16 / 7 |
-| 3 | Access Management | 访问管理 | `_访问管理-测试用例.md` | 25 | 0 / 14 / 9 / 2 |
+| 3 | Access Management | 访问管理 | `_访问管理-测试用例.md` | 26 | 0 / 14 / 10 / 2 |
 | 4 | Fleet Management | 地域管理 | `_地域管理-测试用例.md` | 11 | 0 / 4 / 5 / 2 |
 | 5 | Tenant Management | 租户管理 | `_租户管理-测试用例.md` | 25 | 0 / 16 / 7 / 2 |
 | 6 | Resource Views | 资源视图 | `_资源视图-测试用例.md` | 8 | 0 / 2 / 5 / 1 |
@@ -91,7 +91,7 @@ Nexus 的 scope 直接写在 URL 里，不靠猜：
 | 11 | License | 许可证 | `_许可证-测试用例.md` | 7 | 0 / 3 / 2 / 2 |
 
 > 全篇仅 1 条 P0（登录获取 token，所有用例的前置）。接口用例的 P0 门槛高：单接口失败不会「导致多处核心功能不可用」；冒烟集按 `P0 + P1` 在平台直接筛出，不靠抬等级。
-> **覆盖面不是「只有全局层」**：159 条按 tag 组织后覆盖三层，其中 13 条项目层路径（项目成员 / 候选 / 用户组 / 策略 / 资源节点 / 资源树）已全量补入身份管理、访问管理、租户管理三个文件；项目层按 tag 归入对应文件，不另起「项目层」分类。
+> **覆盖面不是「只有全局层」**：161 条按 tag 组织后覆盖三层，其中 13 条项目层路径（项目成员 / 候选 / 用户组 / 策略 / 资源节点 / 资源树）已全量补入身份管理、访问管理、租户管理三个文件；项目层按 tag 归入对应文件，不另起「项目层」分类。
 > 导入包 `接口用例/xmind/kse-global-接口测试.xmind`（XMind 8 协议、`tc` 前缀、≤500 条）。
 
 ### 4.2 功能用例
@@ -170,7 +170,7 @@ Nexus 的 scope 直接写在 URL 里，不靠猜：
 | 项目管理 | — | ✓ 租户视图 30 个项目 | △ 仅本人 15 个项目、无「创建」 | ✗ 无入口、拒绝访问 | `_租户-项目管理` 主模块末尾 |
 | 项目详情 | — | ✓ 任意项目 | △ 仅本人管理项目（仅成员身份不可用） | ✗ 所选的项目不可用 | `_租户-项目管理` 测试集「项目详情页」末尾 |
 
-**容器服务角色（按子资源类型，2026-11-24 用户确认）**：子资源类型「集群」→ `cluster-admin`（可操作集群所有资源）/ `cluster-viewer`（可查看集群所有资源）；子资源类型「命名空间」→ `admin`（项目管理员，管理项目中的所有资源）/ `operator`（管理项目中的资源，无项目管理权限）/ `viewer`（查看项目中的所有资源）。五者与 KSE 的集群角色 / 项目角色一一对应，能力语义以 KSE（`http://139.198.112.87:20885/`，账号 `cluster-admin`、`cluster-viewer`、`pro-admin`、`pro-operator`、`pro-viewer`）为准。容器服务用例的「前置条件」一律写明所需角色，权限用例排在主模块末尾、不单开 H2。
+**容器服务角色（按子资源类型，2026-11-24 用户确认）**：子资源类型「集群」→ `cluster-admin`（可操作集群所有资源）/ `cluster-viewer`（可查看集群所有资源）；子资源类型「命名空间」→ `admin`（命名空间管理员，`builtinroles` 为 `apiGroups * / resources * / verbs *` 单条通配）/ `operator`（命名空间操作者，细化规则集；与 `admin` 在 nexus 界面层**无差异**，差异仅在用户与角色相关 apiGroups，见下注）/ `viewer`（命名空间观察员，只读）。五者与 KSE 的集群角色 / 项目角色一一对应，能力语义以 KSE（`http://139.198.112.87:20885/`，账号 `cluster-admin`、`cluster-viewer`、`pro-admin`、`pro-operator`、`pro-viewer`）为准。容器服务用例的「前置条件」一律写明所需角色，权限用例排在主模块末尾、不单开 H2。
 
 **入口与落点（2026-11-24 用户确认 + 实机）**：与 KSE 不同，nexus 取消「企业空间 / 项目管理」这类集群外入口，**集群角色与项目角色都从【服务目录】-【容器服务】-【集群管理】的集群列表进入**；仅持项目角色的用户顶部导航只有「总览」「服务目录」。集群列表只显示用户**可访问**的集群（持有集群角色，或该集群下有其可操作项目）。进入集群后按角色分流：集群角色 → 集群概览 + 9 个集群级菜单；仅项目角色 → 直接进入第一个可操作项目的「部署」列表，左栏只有命名空间级菜单，顶部命名空间选择器只列可操作项目，粘贴集群级地址（`/overview`）显示「拒绝访问」。
 
@@ -178,7 +178,7 @@ Nexus 的 scope 直接写在 URL 里，不靠猜：
 |---|---|---|---|---|
 | 集群管理（列表） | ✓ 列表可读、可进入集群，两角色列表表现一致 | ✓ 列表可读，只出现其可操作项目所在的集群；进入集群落命名空间级视图 | ✗ 列表为空态、总数 0（不展示未授权集群） | `容器服务/_容器服务-集群管理` 主模块末尾 5 条（cluster-viewer / cluster-admin 与 viewer 一致 / 未授权为空 / 项目角色列表范围 / 项目角色落点） |
 
-> 命名空间角色（admin / operator / viewer）在项目内的读写差异（admin 全量、operator 无项目管理、viewer 只读）由后续「容器服务 · 命名空间」「容器服务 · 工作负载」等批次按同一矩阵补用例。
+> 命名空间角色（admin / operator / viewer）的读写差异：`viewer` 只读；**`admin` 与 `operator` 在 nexus 界面层无差异**（2026-12-03 实测 `kubectl get builtinroles admin operator`：`admin` 为 `apiGroups * / resources * / verbs *` 单条通配，`operator` 为「全局 get-list-watch + core 与工作负载等 apiGroups 全动词 + 具体资源清单全动词」的细化集合，差异只在 `rbac.authorization.k8s.io` / `iam.*` 这类用户与角色 apiGroups；KSE console 时代 `admin` 的项目成员管理入口在 nexus 已提到 global 层，命名空间内无该入口）；后续新增权限若未列入 `operator` 的细化清单，`admin` 因通配自动具备、`operator` 不具备，届时才分化。三者具体用例由「容器服务 · 命名空间」「容器服务 · 工作负载」等批次按同一矩阵覆盖。
 
 **接口层实测（2026-11-23，只读，四账号）**：平台侧 `fleets` / `globalroles` 对非全局管理员 403；租户侧 `tenantmembers` / `policies` / `resourcenodes` 对项目管理员与普通用户 403；项目侧 `projectmembers` / `groups` / `policies` 对无项目身份的普通用户 403，`codex-project-003`（仅成员）对项目管理员 403；`tenants` 列表对四角色均 200 但**按可见范围裁剪**（32 / 28 / 4 / 3），不属越权。唯一异常是 `users` 列表对四角色均返回全量 58 条，见 Q89。
 
@@ -317,6 +317,7 @@ Nexus 的 scope 直接写在 URL 里，不靠猜：
 | Q92 | 容器服务的角色口径按「子资源类型」区分：集群 → `cluster-admin` / `cluster-viewer`；命名空间 → `admin` / `operator` / `viewer`，与 KSE 的集群角色 / 项目角色一一对应 | 容器服务全部功能用例的权限用例 | 用户 | ✅ 已确认（2026-11-24，用户 + 截图）：能力语义——cluster-admin 可操作集群所有资源、cluster-viewer 可查看集群所有资源；admin 为项目管理员可管理项目全部资源、operator 管理项目内资源但无项目管理权限、viewer 只读项目内资源。角色能力细节可参考 KSE `http://139.198.112.87:20885/`（`cluster-admin`、`cluster-viewer`、`pro-admin`、`pro-operator`、`pro-viewer`，密码 `P@88w0rd`）。自本批起，容器服务用例前置条件必须写明所需角色，每个模块带角色权限用例 |
 | Q93 | 集群列表的可见范围：是按租户整包展示，还是按「集群角色 + 项目角色」的可访问范围过滤 | 集群列表权限用例 | 用户 | ✅ 已确认（2026-11-24，用户 + 实机）：列表只显示用户**可访问**的集群——持有该集群的集群角色，或该集群下存在其可操作项目。实测 `ns-viewer`（仅 `default-tenant/test` 的 viewer）在该租户见 1 个集群、在 `codex-tenant-001` 见 0 个，而同租户 `cluster-viewer` 用户见 3 个。用例按此定性断言；研发环境「未绑定角色仍见集群」的样本判定为授权数据不完整，不再作为口径依据 |
 | Q94 | 项目角色（admin / operator / viewer）的入口与落点：KSE 由企业空间进入，nexus 无该入口；进入集群后可见范围如何裁剪 | 集群列表权限用例、后续集群内菜单页 | 用户 + 实机 | ✅ 已确认（2026-11-24，用户 + 实机）：两类角色统一从【服务目录】-【容器服务】-【集群管理】的集群列表进入，仅项目角色用户顶部导航只有「总览」「服务目录」。进入集群后**只展示可操作项目**：落点为 `/clusters/{cluster}/namespaces/{namespace}/deployments`，左栏只有命名空间级菜单（无概览 / 节点 / 命名空间），命名空间选择器只列可操作项目（`ns-viewer` 仅 `test` 一项），粘贴集群级地址 `/overview` 显示「拒绝访问」。菜单内的读写差异由后续批次覆盖；KubeConfig 作为独立功能另议（见 Q95） |
+| Q95 | 命名空间级 `admin` 与 `operator` 是否真的存在差异（此前按 KSE 3.x 口径写「`admin` 可增删改命名空间本身与用户角色、`operator` 不可」） | 容器服务 6 个文件的「角色口径」段、`执行环境参数.md` 2.4 两个账号定义、命名空间与工作负载权限用例 | 用户 + 实机（2026-12-03） | ✅ 已修正：二者**在 nexus 界面层无差异**。`kubectl get builtinroles admin operator`（`host` 集群）显示 `admin` 为 `apiGroups * / resources * / verbs *` 单条通配、`operator` 为细化集合（全局 get-list-watch + core 与工作负载等 apiGroups 全动词 + 具体资源清单全动词），差异只在 `rbac.authorization.k8s.io` / `iam.*` 等用户与角色 apiGroups；namespace 本身属 core apiGroup 且 `operator` 已有全动词，故「operator 不能增删改命名空间本身」不成立。KSE console 时代 `admin` 能管用户和角色源于项目内成员管理入口，nexus 已把该能力提到 global 层，命名空间内无入口。后续新增权限若不在 `operator` 细化清单内，`admin` 因通配自动具备、`operator` 不具备，届时才分化。用例侧已同步：6 个容器服务文件头「角色口径」段 + 工作负载权限用例 + `执行环境参数.md` 2.4 + 接口用例 `_访问管理` 新增 1 条规则差异回归 |
 
 > **容器服务待确认项已迁出**：Q95 起的容器服务待确认 / 待定项（Q95–Q108）统一登记在 `cases/global/容器服务-用例规划确认.md`，本表不再收录、也不再更新；引用时按该文件的 Q 编号。Q91–Q94 为已确认口径，仍在本表。
 
