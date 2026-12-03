@@ -17,7 +17,7 @@ cases/global/功能用例/平台管理/     ← 已冻结（只追溯）
 cases/global/接口用例/              ← 接口用例，按 swagger tag 分 11 类（已交付，只追溯）
 cases/global/执行环境参数.md        ← 占位符公共表
 tools/kse_probe/                    ← headless 浏览器取证（登录 / 截图 / 结构 dump）
-issues/index.md                     ← 缺陷台账（正文权威在 kubesphere/project，本仓库只存索引）
+issues/index.md                     ← 缺陷索引（正文与状态都在 kubesphere/project，本仓库不跟状态）
 issues/pending.md                   ← 待审批 issue 草稿，推完即删
 runs/YYYY-MM-DD-rN.md               ← 每轮用例执行记录，字段见 runs/README.md
 spec/swagger.yaml                   ← 接口定义
