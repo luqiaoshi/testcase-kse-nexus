@@ -1,18 +1,18 @@
 # issue 索引
 
-正文和状态以 GitHub 为准，本表只做索引与用例关联，不存副本。
+正文、状态、处理过程都在 GitHub，本表只做索引与用例关联。
 
 提交地址：`https://github.com/kubesphere/project/issues` · 待审批草稿在 `pending.md`
 
-| 编号 | Issue | 标题 | 优先级 | 区域 | Assignee | 状态 | 关联用例 |
-|---|---|---|---|---|---|---|---|
-| issue-1 | [#8003](https://github.com/kubesphere/project/issues/8003) | 租户管理员进入容器服务的集群后无权限，页面不提示任何错误，只显示空数据 | medium | `area/nexus` | donniean | Todo | — |
-| issue-2 | [#8004](https://github.com/kubesphere/project/issues/8004) | 创建租户时「资源范围 → 按地域」显示 0 个地域，同一弹窗「按资源」能列出 2 个地域、4 个集群 | high | `area/nexus` | frezes | Todo | — |
-| issue-3 | [#8005](https://github.com/kubesphere/project/issues/8005) | 容器服务集群概览页不显示监控数据 | medium | `area/nexus` | donniean | Todo | — |
-| issue-4 | [#8006](https://github.com/kubesphere/project/issues/8006) | 普通用户进入服务目录，容器服务显示为英文 container-service | low | `area/nexus` | donniean | Todo | — |
-| issue-5 | [#8007](https://github.com/kubesphere/project/issues/8007) | 租户管理员创建访问策略选择命名空间后保存失败，报 builtinroles "cluster-authenticated" not found | high | `area/nexus` | frezes | Todo | — |
-| issue-6 | [#8008](https://github.com/kubesphere/project/issues/8008) | 容器服务「已纳管集群」列表供应商显示为空，平台侧集群管理同一集群有供应商 | low | `area/container-service` | frezes | Todo | — |
-| issue-7 | [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | Todo | — |
+| 编号 | Issue | 标题 | 优先级 | 区域 | Assignee | 关联用例 |
+|---|---|---|---|---|---|---|
+| issue-1 | [#8003](https://github.com/kubesphere/project/issues/8003) | 租户管理员进入容器服务的集群后无权限，页面不提示任何错误，只显示空数据 | medium | `area/nexus` | donniean | — |
+| issue-2 | [#8004](https://github.com/kubesphere/project/issues/8004) | 创建租户时「资源范围 → 按地域」显示 0 个地域，同一弹窗「按资源」能列出 2 个地域、4 个集群 | high | `area/nexus` | frezes | — |
+| issue-3 | [#8005](https://github.com/kubesphere/project/issues/8005) | 容器服务集群概览页不显示监控数据 | medium | `area/nexus` | donniean | — |
+| issue-4 | [#8006](https://github.com/kubesphere/project/issues/8006) | 普通用户进入服务目录，容器服务显示为英文 container-service | low | `area/nexus` | donniean | — |
+| issue-5 | [#8007](https://github.com/kubesphere/project/issues/8007) | 租户管理员创建访问策略选择命名空间后保存失败，报 builtinroles "cluster-authenticated" not found | high | `area/nexus` | frezes | — |
+| issue-6 | [#8008](https://github.com/kubesphere/project/issues/8008) | 容器服务「已纳管集群」列表供应商显示为空，平台侧集群管理同一集群有供应商 | low | `area/container-service` | frezes | — |
+| issue-7 | [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | — |
 
 共 7 条：high 2、medium 2、low 3。
 
@@ -20,7 +20,7 @@
 
 - 推一条 issue 就在表尾加一行，「关联用例」先写 `—`。
 - 用例定稿后回填：填用例文件名或 `tc-p1-xxx` 编号，用例文件里同步写 `关联缺陷：#80xx`，两头能对上。
-- 状态跟着 GitHub 走，关闭或 Fix 后回来改这个字段，不在这里写处理过程。
+- 本表不跟状态、不写处理过程。回归跟进和关闭情况直接去 `kubesphere/project` 看对应的 issue。
 
 ## 关联写法
 
