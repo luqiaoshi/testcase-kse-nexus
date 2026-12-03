@@ -17,6 +17,9 @@ cases/global/功能用例/平台管理/     ← 已冻结（只追溯）
 cases/global/接口用例/              ← 接口用例，按 swagger tag 分 11 类（已交付，只追溯）
 cases/global/执行环境参数.md        ← 占位符公共表
 tools/kse_probe/                    ← headless 浏览器取证（登录 / 截图 / 结构 dump）
+issues/index.md                     ← 缺陷台账（正文权威在 kubesphere/project，本仓库只存索引）
+issues/pending.md                   ← 待审批 issue 草稿，推完即删
+runs/YYYY-MM-DD-rN.md               ← 每轮用例执行记录，字段见 runs/README.md
 spec/swagger.yaml                   ← 接口定义
 repo/                               ← 外部 skill 仓库（.gitignore 排除，需单独 clone）
 ```
@@ -42,6 +45,7 @@ git clone git@github.com:luqiaoshi/kubesphere-test-skills.git repo
 - 同名同组件的操作只写一次：详情页「操作」菜单里与行菜单 / 快捷操作卡同源的项（编辑信息、编辑设置、编辑 YAML、删除）**复用**既有用例，不重写字段与校验。
 - 扩展组件提供的菜单（网络 / Gateway API）按扩展单开文件，环境前提取「已安装并启用该扩展」；**存储例外**：`storage-utils` 的卷快照 / 卷快照类与存储内置菜单并入 `_容器服务-存储-功能用例.md`，同一文件 5 个 H2。
 - 术语：统一「租户」（禁「企业空间」）、「命名空间」（路由仍 `/projects`）、「地域管理」（禁「集群组」）；平台称 **nexus**（「4.x」只在 KSE 版本语境出现）。
+- `issues/`、`runs/` 不受上面用例规约约束：issue 正文必须写具体 URL / 账号 / 镜像 tag，执行记录写当轮实际结果；两目录不进 `lint_cases.py` 路径。
 
 ## 校验与导出（提交前必跑）
 
@@ -66,7 +70,7 @@ node tools/kse_probe/dump.mjs "/clusters/<集群>/deployments"
 
 1. 跑 lint 到 0 错 0 警。
 2. 实质性工作（新建 / 调整用例、定口径、实测结论）**追加**到 `.workbuddy/memory/YYYY-MM-DD.md`；长期约定变更同步 `.workbuddy/memory/MEMORY.md`。
-3. 提交：中文单行 `类型: 描述`（`用例新增` / `用例调整` / `memory` / `chore`）。`.probe/`、`.tmp_*`、`repo/` 已在 `.gitignore`，不要强加。
+3. 提交：中文单行 `类型: 描述`（`用例新增` / `用例调整` / `缺陷归档` / `执行记录` / `memory` / `chore`）。`.probe/`、`.tmp_*`、`repo/` 已在 `.gitignore`，不要强加。
 
 ## 不要做
 
