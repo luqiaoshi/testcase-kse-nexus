@@ -47,7 +47,7 @@
 
 **硬性要求**：待推的 J 条目一律用下面的结构与文字，`###` 三级标题、`前置条件 / 操作步骤 / 期望结果 / 实际结果` 四个行内标注一个都不能省；**禁止**用加粗小标题（`**发生了什么**`）代替，也禁止把版本写成一句「镜像 nightly-xxxx」。基准样板是 J-31（2026-12-05 用户确认）。
 
-```md
+````md
 ## J-xx <一句话标题>
 
 - **类型 / 严重度**：缺陷 / P1|P2|P3
@@ -95,7 +95,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
           image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-<YYYYMMDD>
         - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-<YYYYMMDD>
 ```
-```
+````
 
 补充规则：
 
