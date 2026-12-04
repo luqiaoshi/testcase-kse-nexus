@@ -16,7 +16,7 @@
 
 | 编号 | 标题 | 优先级 | 区域 | Assignees |
 |---|---|---|---|---|
-| issue-12 | 容器服务详情「资源分布」列表恒空，与统计卡的集群数矛盾 | high | `area/nexus` | `donniean` |
+（暂无待审批 issue，下一个编号从 issue-13 开始。）
 
 ## 正文格式
 
@@ -120,52 +120,3 @@
 - 取数方式（本机没有 kubectl / SSH，走已登录的 admin token）：
   `curl -H "Authorization: Bearer $TOKEN" http://172.31.18.4:31880/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments`，
   镜像取 `spec.template.spec.containers[].image`；节点版本取 `/api/v1/nodes` 的 `status.nodeInfo.kubeletVersion`
-
-
----
-
-## issue-12
-
-- **标题**：容器服务详情「资源分布」列表恒空，与统计卡的集群数矛盾
-- **状态**：待确认
-- **标签**：`kind/bug`、`priority/high`、`area/nexus`
-- **Assignees**：`donniean`（前端：该页只请求了服务详情和 servicemetrics，没有发起集群列表请求，数据在后端有）
-- **截图**：暂缺（需要补统计卡与空列表对照）
-
-### 发生了什么
-
-前置条件：
-全局管理员 `admin` 登录，容器服务已启用。
-
-操作步骤：
-1.进入【平台管理】-【服务管理】-【容器服务】
-2.切到【资源分布】页签
-
-### 您期望发生什么
-
-期望结果：
-下方列表按统计卡口径列出集群，总数与统计卡的集群数一致。
-
-实际结果：
-统计卡显示启用地域 2、关联租户 4、集群 4、节点 12，下方列表却是「暂无集群」，总数 0。
-
-同样的数据在【地域管理】-【region-wuhan】详情里是正常的，能列出 2 个集群、6 个节点。
-
-### 我们如何复现问题
-
-`admin` 登录后打开：
-`http://172.31.18.4:31880/platform/services?name=container-service&page=1&limit=10`
-
-点【容器服务】进详情，再切到【资源分布】。
-
-### KubeSphere版本
-
-Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
-
-```
-root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
-```
