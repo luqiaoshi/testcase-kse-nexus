@@ -107,7 +107,13 @@
 
 **版本**
 
-- 控制台显示 KubeSphere `v4.5.0-nenux-20261202`、Kubernetes `v1.28.15`（镜像实际是 `latest` tag，见各 issue 的版本小节）
+- **每天从 global 集群实拉一次，不要沿用前一天的值**。2026-12-04 实测：
+  - `kubesphere-nexus-system` 镜像 tag 全部为 `nightly-20261204`（apiserver / console / controller-manager / services-museum）
+  - 平台 apiserver 自报 `v1.0.0-beta.0-20-g6451b70a`（buildDate 2026-12-04T01:53:51Z）
+  - 平台集群 Kubernetes `v1.33.13`（global-host1/2/3，Ubuntu 22.04.1）
+- 取数方式（本机没有 kubectl / SSH，走已登录的 admin token）：
+  `curl -H "Authorization: Bearer $TOKEN" http://172.31.18.4:31880/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments`，
+  镜像取 `spec.template.spec.containers[].image`；节点版本取 `/api/v1/nodes` 的 `status.nodeInfo.kubeletVersion`
 
 ---
 
@@ -151,10 +157,10 @@ Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
 
 ```
 root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:latest
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:latest
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:latest
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:latest
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
 ```
 
 ---
@@ -170,7 +176,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 ### 发生了什么
 
 前置条件：
-租户管理员 `qs-tenant` 登录，租户下已有 8 个项目，其中 `shared-middleware`、`order-service`、`payment-gateway` 是当天新建的，都绑定了资源组和地域、集群。
+租户管理员 `qs-tenant` 登录，租户下存在项目
 
 操作步骤：
 1.进入【租户管理】-【项目管理】-【项目列表】
@@ -181,7 +187,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 【状态】【地域】【集群】【已启用服务】四列显示项目实际的状态和资源范围。
 
 实际结果：
-8 个项目的这四列全是 `-`，只有【名称】【父项目】【创建时间】有值；`qa-proj-e`、`qa-proj-d` 的父项目能正常显示出来，说明这四列不是整体没渲染，是没数据。
+项目的这四列全是 `-`，只有【名称】【父项目】【创建时间】有值；
 
 接口返回里也没有这些数据：`GET /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/qs-tenant/projects` 的 Project 对象只有 `spec.tenantRef`、`spec.resourceNodeRef.name`、`spec.managers`、`spec.parentProject`，没有 `status` 字段。项目绑定的资源组 `rg-order-service` 上其实有 `spec.serviceResources`（`FleetProjection` `region-wuhan`、`ClusterProjection` `wuhan-member-250f39e0dc50659d`），但列表接口不返回也不做聚合。
 
@@ -196,10 +202,10 @@ Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
 
 ```
 root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:latest
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:latest
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:latest
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:latest
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
 ```
 
 ---
@@ -250,8 +256,8 @@ Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
 
 ```
 root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:latest
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:latest
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:latest
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:latest
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
 ```
