@@ -43,19 +43,22 @@
 - **推送后正文删除**，该条只留「编号 / 类型 / 严重度 / 影响用例 / `已推 #80xx` 一行」，避免文件越滚越长；被删的正文以 GitHub 为准。
 - 先本地记档，用户核对后才推 GitHub，不自动提交。
 
-## issue 正文规约（写在 J 条目下，四段固定）
+## issue 正文格式（写在 J 条目下，四段固定）
+
+三个小标题固定，内容按下面三段填，不写长编号流程、不写推测性结论：
 
 ```
 ### 发生了什么
 前置条件：<账号 / 环境状态>
 操作步骤：
 1. ...
+2. ...
 
 ### 您期望发生什么
 期望结果：<一两句>
 实际结果：<看到的现象，可引用界面原文>
 
-![](<截图，实际结果之后>)
+![<截图说明>](<user-attachments 地址，用户给了截图才有>)
 
 ### 我们如何复现问题
 <console URL + 一句登录账号>
@@ -64,13 +67,84 @@
 <问题所在层服务器的镜像输出>
 ```
 
-- 有独立 URL 的只给 URL；弹窗类没有独立 URL 的，补入口地址和走到哪一步。不写「其他信息」小节。
-- 标题不加 `【Bug】` 前缀，类型用 GitHub Type 字段（`PATCH /repos/kubesphere/project/issues/{n}` 带 `{"type":"Bug"}`）。
-- 标签：`kind/bug` + `priority/low|medium|high` + `area/<服务>`（全局 / 平台管理 `area/nexus`，其余按服务名新建，灰色 `ededed`）。
-- Assignees 只挂一人，判断依据写在该行括号里：权限类（403 / RBAC / 权限被吞成空数据）前端 `Leioy`、后端 `frezes`；其他前端 `donniean`、后端 `frezes`。
-- 账号密码不写进正文，只写账号名。
-- 版本按问题所在层贴镜像命令输出，global 层查 `kubesphere-nexus-system` 的 deploy；**每次推送前实拉一次，不沿用前一天的值**。
-- 截图：用户在 review 时给图，放到 `attachments/{轮次}/`；GitHub API 传不了附件，创建 issue 后用浏览器在已保存的正文编辑框里粘贴，再把生成的 `<img>` 挪到「实际结果」段后。只在草稿里粘贴的地址会作废。
+有独立 URL 的 issue，复现只给 URL；弹窗类没有独立 URL 的，补一句入口地址和走到哪一步。**不写「其他信息」小节**。
+
+## 标签约定
+
+- 类型：`kind/bug`
+- 优先级：`priority/low` / `priority/medium` / `priority/high`
+- 区域：按下表选，可多选
+
+| 服务 | Label |
+|---|---|
+| 全局 / 平台管理 | `area/nexus` |
+| 可观测性 | `area/observability` |
+| 巡检 | `area/inspection` |
+| 容器服务 | `area/container-service` |
+| 持续集成与持续交付 | `area/cicd` |
+| 镜像仓库 | `area/registry` |
+
+新服务按 `area/<英文短名>` 命名，颜色用 `ededed`，与现有 `area/*` 保持一致。
+
+## Assignees 约定
+
+- 一个 issue 只挂一个人：先判断前端还是后端，再决定挂谁。
+- 判断依据写在该 issue 元数据的 `Assignees` 行括号里，方便核对。
+- global 层：
+  - 权限相关（403 / RBAC / 无权访问 / 权限被吞成空数据）：前端 `Leioy`，后端 `frezes`
+  - 其他功能与渲染问题：前端 `donniean`，后端 `frezes`
+- 判断顺序：先看是不是权限问题，是就按权限那组找人；不是再看是前端渲染还是后端数据。
+
+## 提交与截图（技术约定）
+
+- 「标题」→ issue 标题，正文 → issue body；标题不加 `【Bug】` 前缀，类型用 Type 字段表达（`PATCH /repos/kubesphere/project/issues/{n}` 带 `{"type":"Bug"}`）。
+- 标签和 Assignees 随创建一次性带上，用 PAT 通道（内置 GitHub 连接对该仓库 404，走 `github-pat` 系列）。
+- 账号密码不写进正文，只写账号名，需要时单独给研发。
+- **截图由我插入，用户不用手动传。** GitHub API 不能上传附件，走「已登录 GitHub 的浏览器 + Markdown 编辑器粘贴」：
+  1. `Set-Clipboard -Path <png>`（PowerShell，文件形式入剪贴板，不需要 Add-Type）
+  2. 打开 issue 正文编辑框（正文右上 `⋯` → Edit），`Ctrl+V`，编辑器自动上传并插入 `<img src="https://github.com/user-attachments/assets/...">`
+  3. 保存后接口取回 body，确认 `<img>` 在「实际结果」最后一段之后、`### 我们如何复现问题` 之前
+  4. 注意：只在草稿里粘贴、草稿最终没提交的话，这个 `user-attachments` 地址会被作废（访问 404），必须贴在真正要保存的正文/评论里
+- 图片位置固定：**「实际结果」最后一段之后**，不放在版本小节后面。
+- Projects 看板走页面 `Edit Projects`，PAT 缺 project scope，不写进文件。
+- 版本按问题所在层贴镜像命令输出，global 层查 `kubesphere-nexus-system`；**每次推送前实拉一次，不沿用前一天的值**。
+
+## 共用环境信息
+
+**控制台**
+
+- `http://172.31.18.4:31880`：nexus global，平台管理 + 租户视图
+- `http://172.31.18.7:30880`：wuhan-host 控制台（平台视图，集群列表里集群名为 `host`）
+
+**部署架构**
+
+| 层 / 集群 | 节点 |
+|---|---|
+| nexus global | 172.31.18.4 / 172.31.18.5 / 172.31.18.6 |
+| wuhan-host | 172.31.18.7 / 172.31.18.8 / 172.31.18.9 |
+| beijing-host | 172.31.18.10 / 172.31.18.11 / 172.31.18.13 |
+| wuhan-member | 172.31.18.14 / 172.31.18.15 / 172.31.18.16 |
+| beijing-member | 172.31.18.17 / 172.31.18.18 / 172.31.18.19 |
+
+**账号**（不写入 issue 正文）
+
+- 全局管理员：`admin / P@88w0rd`
+- 租户管理员：`qs-tenant / P@88w0rd`（租户 `qs-tenant`）
+
+**地域 / 集群命名**
+
+- 地域：`region-wuhan`（武汉区域）、`region-beijing`
+- 容器服务侧集群：`wuhan-host` / `wuhan-member`；平台侧 Cluster 对象名为 `host`
+
+**版本**
+
+- **每天从 global 集群实拉一次，不要沿用前一天的值。** 最近一次实测（2026-12-04）：
+  - `kubesphere-nexus-system` 镜像 tag 全部为 `nightly-20261204`（apiserver / console / controller-manager / services-museum）
+  - 平台 apiserver 自报 `v1.0.0-beta.0-20-g6451b70a`（buildDate 2026-12-04T01:53:51Z）
+  - 平台集群 Kubernetes `v1.33.13`（global-host1/2/3，Ubuntu 22.04.1）
+- 取数方式（本机没有 kubectl / SSH，走已登录的 admin token）：
+  `curl -H "Authorization: Bearer $TOKEN" http://172.31.18.4:31880/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments`，
+  镜像取 `spec.template.spec.containers[].image`；节点版本取 `/api/v1/nodes` 的 `status.nodeInfo.kubeletVersion`
 
 ## 与 issues/ 的分工
 
