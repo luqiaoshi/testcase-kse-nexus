@@ -16,7 +16,7 @@
 
 | 编号 | 标题 | 优先级 | 区域 | Assignees |
 |---|---|---|---|---|
-| issue-10 | 创建项目选已被占用的资源组，接口 409 说资源组冲突，前端提示「项目已被其他操作更新」 | medium | `area/nexus` | `frezes` |
+（暂无待审批 issue，下一个编号从 issue-11 开始。）
 
 ## 正文格式
 
@@ -120,53 +120,3 @@
 - 取数方式（本机没有 kubectl / SSH，走已登录的 admin token）：
   `curl -H "Authorization: Bearer $TOKEN" http://172.31.18.4:31880/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments`，
   镜像取 `spec.template.spec.containers[].image`；节点版本取 `/api/v1/nodes` 的 `status.nodeInfo.kubeletVersion`
-
----
-
-## issue-10
-
-- **标题**：创建项目选已被占用的资源组，接口返回 409 提示资源组冲突
-- **状态**：待确认
-- **标签**：`kind/bug`、`priority/medium`、`area/nexus`
-- **Assignees**：`frezes`（后端：错误原因和校验都在后端，先由后端判断是否在资源组列表里过滤掉已被占用的，再给前端结论）
-- **截图**：有（创建弹窗报「项目已被其他操作更新」）
-
-### 发生了什么
-
-前置条件：
-租户管理员 `qs-tenant` 登录，资源组 `rg-order-service`（订单服务）已经被项目 `order-service` 占用。
-
-操作步骤：
-1.进入【租户管理】-【项目管理】，点右上角【创建】
-2.资源组选 `rg-order-service`，填一个不同的项目名，点【创建】
-
-### 您期望发生什么
-
-期望结果：
-创建弹窗的资源组下拉里最好直接不出现已被占用的资源组。
-
-实际结果：
-接口返回 409，`message` 原文是：
-
-```
-projects "order-service" and "probe-rg-conflict-1" reference the same resource node "rg-order-service"
-```
-
-### 我们如何复现问题
-
-`qs-tenant` 登录后打开：
-`http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
-
-点右上角【创建】，资源组选已被 `order-service` 占用的 `rg-order-service`，填别的项目名后点【创建】。
-
-### KubeSphere版本
-
-Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
-
-```
-root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
-```
