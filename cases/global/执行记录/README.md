@@ -43,31 +43,66 @@
 - **推送后正文删除**，该条只留「编号 / 类型 / 严重度 / 影响用例 / `已推 #80xx` 一行」，避免文件越滚越长；被删的正文以 GitHub 为准。
 - 先本地记档，用户核对后才推 GitHub，不自动提交。
 
-## issue 正文格式（写在 J 条目下，四段固定）
+## issue 正文格式（写在 J 条目下，**必须照抄**）
 
-三个小标题固定，内容按下面三段填，不写长编号流程、不写推测性结论：
+**硬性要求**：待推的 J 条目一律用下面的结构与文字，`###` 三级标题、`前置条件 / 操作步骤 / 期望结果 / 实际结果` 四个行内标注一个都不能省；**禁止**用加粗小标题（`**发生了什么**`）代替，也禁止把版本写成一句「镜像 nightly-xxxx」。基准样板是 J-31（2026-12-05 用户确认）。
 
-```
+```md
+## J-xx <一句话标题>
+
+- **类型 / 严重度**：缺陷 / P1|P2|P3
+- **关联用例**：`_模块-用例集` N 条（用例名，失败原因）
+- **标签**：`kind/bug` `area/<服务>` `priority/low|medium|high`
+- **Assignee**：`<人>`（判断依据写括号里）
+- **附件**：`attachments/<轮次>/<文件名>.png`
+- **状态**：待推
+
 ### 发生了什么
-前置条件：<账号 / 环境状态>
+
+前置条件：
+<账号 + 环境/数据状态，一两句，不写密码>
+
 操作步骤：
-1. ...
-2. ...
+1. <入口路径>
+2. <操作>
+3. <观察点>
 
 ### 您期望发生什么
-期望结果：<一两句>
-实际结果：<看到的现象，可引用界面原文>
 
-![<截图说明>](<user-attachments 地址，用户给了截图才有>)
+期望结果：
+<一两句，与用例断言口径一致>
+
+实际结果：
+<界面原文 / 读数，可贴接口返回>
+
+![](attachments/<轮次>/<文件名>.png)
 
 ### 我们如何复现问题
-<console URL + 一句登录账号>
+
+<账号> 登录后打开：
+`<console URL>`
+
+<一句话说明从哪一步看结果>；必要接口证据用代码块附在这里。
 
 ### KubeSphere版本
-<问题所在层服务器的镜像输出>
+
+Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
+
+```
+root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-<YYYYMMDD>
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-<YYYYMMDD>
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-<YYYYMMDD>
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-<YYYYMMDD>
+```
 ```
 
-有独立 URL 的 issue，复现只给 URL；弹窗类没有独立 URL 的，补一句入口地址和走到哪一步。**不写「其他信息」小节**。
+补充规则：
+
+- **复现小节**：有独立 URL 的只给 URL + 账号；弹窗类没有独立 URL 的，补入口地址和走到哪一步。**不写「其他信息」小节**。
+- **截图**：放在「实际结果」最后一段之后、`### 我们如何复现问题` 之前；用户给了图才有，路径写清单相对路径，推送时替换为 `user-attachments` 地址。
+- **版本**：按问题所在层贴镜像命令输出；global 层查 `kubesphere-nexus-system`；**每次推送前实拉一次，不沿用前一天的值**。
+- **段落细节**：`前置条件` 与 `操作步骤` 各起一行后接内容；`期望结果` / `实际结果` 同上，两者之间空一行；不写推测性结论、不做 1/2/3 排比总结。
 
 ## 标签约定
 
