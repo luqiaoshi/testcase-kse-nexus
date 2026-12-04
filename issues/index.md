@@ -13,8 +13,10 @@
 | issue-5 | [#8007](https://github.com/kubesphere/project/issues/8007) | 租户管理员创建访问策略选择命名空间后保存失败，报 builtinroles "cluster-authenticated" not found | high | `area/nexus` | frezes | — |
 | issue-6 | [#8008](https://github.com/kubesphere/project/issues/8008) | 容器服务「已纳管集群」列表供应商显示为空，平台侧集群管理同一集群有供应商 | low | `area/container-service` | frezes | — |
 | issue-7 | [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | — |
+| issue-8 | [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | donniean | — |
+| issue-9 | [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | — |
 
-共 7 条：high 2、medium 2、low 3。
+共 9 条：high 2、medium 4、low 3。
 
 ## 维护方式
 

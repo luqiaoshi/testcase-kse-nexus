@@ -16,8 +16,6 @@
 
 | 编号 | 标题 | 优先级 | 区域 | Assignees |
 |---|---|---|---|---|
-| issue-8 | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | `donniean` |
-| issue-9 | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | `frezes` |
 | issue-10 | 创建项目选已被占用的资源组，接口 409 说资源组冲突，前端提示「项目已被其他操作更新」 | medium | `area/nexus` | `frezes` |
 
 ## 正文格式
@@ -114,99 +112,6 @@
 - 取数方式（本机没有 kubectl / SSH，走已登录的 admin token）：
   `curl -H "Authorization: Bearer $TOKEN" http://172.31.18.4:31880/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments`，
   镜像取 `spec.template.spec.containers[].image`；节点版本取 `/api/v1/nodes` 的 `status.nodeInfo.kubeletVersion`
-
----
-
-## issue-8
-
-- **标题**：租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功
-- **状态**：待确认
-- **标签**：`kind/bug`、`priority/medium`、`area/nexus`
-- **Assignees**：`donniean`（前端：409 被统一映射成「项目已被其他操作更新」，创建成功后仍把错误提示留在弹窗里）
-- **截图**：有（创建项目弹窗底部红字 + 列表里 order-service 已存在）
-
-### 发生了什么
-
-前置条件：
-租户管理员 `qs-tenant` 登录，租户下已有资源组 `rg-order-service`（订单服务），此前没有项目占用。
-
-操作步骤：
-1.进入【项目管理】，点右上角【创建】
-2.名称填 `order-service`，别名「订单服务项目」，资源组选 `rg-order-service`（订单服务），项目管理员选 `qs-tenant`，点【创建】
-
-### 您期望发生什么
-
-期望结果：
-项目创建成功后弹窗关闭并提示成功。
-
-实际结果：
-弹窗没有关闭，底部红字提示「项目已被其他操作更新，请关闭弹窗重新打开后编辑。」。不关弹窗再点一次【创建】，提示变成「已存在同名项目，请使用其他名称。」。
-
-关掉弹窗刷新列表，`order-service` 已经创建成功。
-
-### 我们如何复现问题
-
-`qs-tenant` 登录后打开：
-`http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
-
-点右上角【创建】，按上面的字段填完点【创建】。等弹窗报错后关掉，看列表里的 `order-service`。
-
-### KubeSphere版本
-
-Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
-
-```
-root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
-```
-
----
-
-## issue-9
-
-- **标题**：租户项目管理列表的状态、地域、集群、已启用服务四列全部为空
-- **状态**：待确认
-- **标签**：`kind/bug`、`priority/medium`、`area/nexus`
-- **Assignees**：`frezes`（后端：`projects` 接口返回的 Project 对象没有 `status`，也不返回地域、集群、已启用服务的聚合信息，前端拿不到东西可渲染）
-- **截图**：有（项目列表 8 条记录，四列为 `-`）
-
-### 发生了什么
-
-前置条件：
-租户管理员 `qs-tenant` 登录，租户下存在项目
-
-操作步骤：
-1.进入【租户管理】-【项目管理】-【项目列表】
-
-### 您期望发生什么
-
-期望结果：
-【状态】【地域】【集群】【已启用服务】四列显示项目实际的状态和资源范围。
-
-实际结果：
-这四列全是 `-`，只有【名称】【父项目】【创建时间】有值。
-
-`projects` 接口返回的 Project 对象里没有 `status` 字段，也不带地域、集群、已启用服务；项目绑定的资源组上其实有这些信息，但列表接口不做聚合。
-
-### 我们如何复现问题
-
-`qs-tenant` 登录后打开：
-`http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
-
-### KubeSphere版本
-
-Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
-
-```
-root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
-          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
-        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
-```
 
 ---
 
