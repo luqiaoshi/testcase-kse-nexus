@@ -2,28 +2,28 @@
 
 正文、状态、处理过程都在 GitHub，本表只做索引与用例关联。
 
-提交地址：`https://github.com/kubesphere/project/issues` · 待审批草稿在 `pending.md`
+提交地址：`https://github.com/kubesphere/project/issues` · 待推 issue 的正文在 `cases/global/执行记录/{模块}-{日期}-issue清单.md` 的 J 条目下
 
-| 编号 | Issue | 标题 | 优先级 | 区域 | Assignee | 关联用例 |
-|---|---|---|---|---|---|---|
-| issue-1 | [#8003](https://github.com/kubesphere/project/issues/8003) | 租户管理员进入容器服务的集群后无权限，页面不提示任何错误，只显示空数据 | medium | `area/nexus` | donniean | — |
-| issue-2 | [#8004](https://github.com/kubesphere/project/issues/8004) | 创建租户时「资源范围 → 按地域」显示 0 个地域，同一弹窗「按资源」能列出 2 个地域、4 个集群 | high | `area/nexus` | frezes | — |
-| issue-3 | [#8005](https://github.com/kubesphere/project/issues/8005) | 容器服务集群概览页不显示监控数据 | medium | `area/nexus` | donniean | — |
-| issue-4 | [#8006](https://github.com/kubesphere/project/issues/8006) | 普通用户进入服务目录，容器服务显示为英文 container-service | low | `area/nexus` | donniean | — |
-| issue-5 | [#8007](https://github.com/kubesphere/project/issues/8007) | 租户管理员创建访问策略选择命名空间后保存失败，报 builtinroles "cluster-authenticated" not found | high | `area/nexus` | frezes | — |
-| issue-6 | [#8008](https://github.com/kubesphere/project/issues/8008) | 容器服务「已纳管集群」列表供应商显示为空，平台侧集群管理同一集群有供应商 | low | `area/container-service` | frezes | — |
-| issue-7 | [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | — |
-| issue-8 | [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | donniean | — |
-| issue-9 | [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | — |
-| issue-10 | [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | — |
-| issue-11 | [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | donniean | — |
-| issue-12 | [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的「资源分布」统计卡和列表都为空 | high | `area/nexus` | frezes | — |
+| Issue | 标题 | 优先级 | 区域 | Assignee | 关联用例 |
+|---|---|---|---|---|---|
+| [#8003](https://github.com/kubesphere/project/issues/8003) | 租户管理员进入容器服务的集群后无权限，页面不提示任何错误，只显示空数据 | medium | `area/nexus` | donniean | — |
+| [#8004](https://github.com/kubesphere/project/issues/8004) | 创建租户时「资源范围 → 按地域」显示 0 个地域，同一弹窗「按资源」能列出 2 个地域、4 个集群 | high | `area/nexus` | frezes | — |
+| [#8005](https://github.com/kubesphere/project/issues/8005) | 容器服务集群概览页不显示监控数据 | medium | `area/nexus` | donniean | — |
+| [#8006](https://github.com/kubesphere/project/issues/8006) | 普通用户进入服务目录，容器服务显示为英文 container-service | low | `area/nexus` | donniean | — |
+| [#8007](https://github.com/kubesphere/project/issues/8007) | 租户管理员创建访问策略选择命名空间后保存失败，报 builtinroles "cluster-authenticated" not found | high | `area/nexus` | frezes | J-01 |
+| [#8008](https://github.com/kubesphere/project/issues/8008) | 容器服务「已纳管集群」列表供应商显示为空，平台侧集群管理同一集群有供应商 | low | `area/container-service` | frezes | — |
+| [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | — |
+| [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | donniean | — |
+| [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | J-09 |
+| [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | — |
+| [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | donniean | J-02 |
+| [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的「资源分布」统计卡和列表都为空 | high | `area/nexus` | frezes | J-03 |
 
 共 12 条：high 3、medium 6、low 3。
 
 ## 维护方式
 
-- 推一条 issue 就在表尾加一行，「关联用例」先写 `—`。
+- 推一条 issue 就在表尾加一行，「关联用例」填 `issue清单.md` 里的 `J-xx`，没有就写 `—`。
 - 用例定稿后回填：填用例文件名或 `tc-p1-xxx` 编号，用例文件里同步写 `关联缺陷：#80xx`，两头能对上。
 - 本表不跟状态、不写处理过程。回归跟进和关闭情况直接去 `kubesphere/project` 看对应的 issue。
 
