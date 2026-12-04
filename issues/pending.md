@@ -18,6 +18,7 @@
 |---|---|---|---|---|
 | issue-8 | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | `donniean` |
 | issue-9 | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | `frezes` |
+| issue-10 | 创建项目选已被占用的资源组，接口 409 说资源组冲突，前端提示「项目已被其他操作更新」 | medium | `area/nexus` | `frezes` |
 
 ## 正文格式
 
@@ -135,9 +136,7 @@
 实际结果：
 弹窗没有关闭，底部红字提示「项目已被其他操作更新，请关闭弹窗重新打开后编辑。」。不关弹窗再点一次【创建】，提示变成「已存在同名项目，请使用其他名称。」。
 
-关掉弹窗刷新列表，`order-service` 已经创建成功：创建人 `qs-tenant`、显示名「订单服务项目」，资源组 `rg-order-service` 的 `iam.nexus.kubesphere.io/project-ref` 也指向了它。创建是生效的，弹窗却报了一个跟创建无关的错。
-
-另外，用已经被 `order-service` 占用的 `rg-order-service` 再建一个项目，接口返回的 409 原文是 `projects "order-service" and "xxx" reference the same resource node "rg-order-service"`，前端展示的还是「项目已被其他操作更新，请关闭弹窗重新打开后编辑。」，错误文案和真实原因对不上。
+关掉弹窗刷新列表，`order-service` 已经创建成功。
 
 ### 我们如何复现问题
 
@@ -190,6 +189,60 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 
 `qs-tenant` 登录后打开：
 `http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
+
+### KubeSphere版本
+
+Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
+
+```
+root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:latest
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:latest
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:latest
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:latest
+```
+
+---
+
+## issue-10
+
+- **标题**：创建项目选已被占用的资源组，接口返回 409 提示资源组冲突，前端显示「项目已被其他操作更新」
+- **状态**：待确认
+- **标签**：`kind/bug`、`priority/medium`、`area/nexus`
+- **Assignees**：`frezes`（后端：错误原因和校验都在后端，先由后端判断是否在资源组列表里过滤掉已被占用的，再给前端结论）
+- **截图**：有（创建弹窗报「项目已被其他操作更新」）
+
+### 发生了什么
+
+前置条件：
+租户管理员 `qs-tenant` 登录，资源组 `rg-order-service`（订单服务）已经被项目 `order-service` 占用。
+
+操作步骤：
+1.进入【租户管理】-【项目管理】，点右上角【创建】
+2.资源组选 `rg-order-service`，填一个不同的项目名，点【创建】
+
+### 您期望发生什么
+
+期望结果：
+提示资源组已被占用，例如「资源组 rg-order-service 已被项目 order-service 使用」。创建弹窗的资源组下拉里最好直接不出现已被占用的资源组。
+
+实际结果：
+接口返回 409，`message` 原文是：
+
+```
+projects "order-service" and "probe-rg-conflict-1" reference the same resource node "rg-order-service"
+```
+
+（`probe-rg-conflict-1` 是探测时随便填的项目名）
+
+页面显示的却是「项目已被其他操作更新，请关闭弹窗重新打开后编辑。」，跟真实原因对不上，用户会以为是并发冲突、重试就能成功。
+
+### 我们如何复现问题
+
+`qs-tenant` 登录后打开：
+`http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
+
+点右上角【创建】，资源组选已被 `order-service` 占用的 `rg-order-service`，填别的项目名后点【创建】。
 
 ### KubeSphere版本
 
