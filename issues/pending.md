@@ -17,6 +17,7 @@
 | 编号 | 标题 | 优先级 | 区域 | Assignees |
 |---|---|---|---|---|
 | issue-8 | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | `donniean` |
+| issue-9 | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | `frezes` |
 
 ## 正文格式
 
@@ -144,6 +145,51 @@
 `http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
 
 点右上角【创建】，按上面的字段填完点【创建】。等弹窗报错后关掉，看列表里的 `order-service`。
+
+### KubeSphere版本
+
+Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
+
+```
+root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:latest
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:latest
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:latest
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:latest
+```
+
+---
+
+## issue-9
+
+- **标题**：租户项目管理列表的状态、地域、集群、已启用服务四列全部为空
+- **状态**：待确认
+- **标签**：`kind/bug`、`priority/medium`、`area/nexus`
+- **Assignees**：`frezes`（后端：`projects` 接口返回的 Project 对象没有 `status`，也不返回地域、集群、已启用服务的聚合信息，前端拿不到东西可渲染）
+- **截图**：有（项目列表 8 条记录，四列为 `-`）
+
+### 发生了什么
+
+前置条件：
+租户管理员 `qs-tenant` 登录，租户下已有 8 个项目，其中 `shared-middleware`、`order-service`、`payment-gateway` 是当天新建的，都绑定了资源组和地域、集群。
+
+操作步骤：
+1.进入【租户管理】-【项目管理】-【项目列表】
+
+### 您期望发生什么
+
+期望结果：
+【状态】【地域】【集群】【已启用服务】四列显示项目实际的状态和资源范围。
+
+实际结果：
+8 个项目的这四列全是 `-`，只有【名称】【父项目】【创建时间】有值；`qa-proj-e`、`qa-proj-d` 的父项目能正常显示出来，说明这四列不是整体没渲染，是没数据。
+
+接口返回里也没有这些数据：`GET /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/qs-tenant/projects` 的 Project 对象只有 `spec.tenantRef`、`spec.resourceNodeRef.name`、`spec.managers`、`spec.parentProject`，没有 `status` 字段。项目绑定的资源组 `rg-order-service` 上其实有 `spec.serviceResources`（`FleetProjection` `region-wuhan`、`ClusterProjection` `wuhan-member-250f39e0dc50659d`），但列表接口不返回也不做聚合。
+
+### 我们如何复现问题
+
+`qs-tenant` 登录后打开：
+`http://172.31.18.4:31880/tenants/qs-tenant/projects?sortBy=createTime&ascending=false&page=1&limit=10`
 
 ### KubeSphere版本
 
