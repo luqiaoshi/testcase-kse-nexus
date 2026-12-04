@@ -187,9 +187,9 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 【状态】【地域】【集群】【已启用服务】四列显示项目实际的状态和资源范围。
 
 实际结果：
-项目的这四列全是 `-`，只有【名称】【父项目】【创建时间】有值；
+这四列全是 `-`，只有【名称】【父项目】【创建时间】有值。
 
-接口返回里也没有这些数据：`GET /kapis/tenant.nexus.kubesphere.io/v1alpha1/tenants/qs-tenant/projects` 的 Project 对象只有 `spec.tenantRef`、`spec.resourceNodeRef.name`、`spec.managers`、`spec.parentProject`，没有 `status` 字段。项目绑定的资源组 `rg-order-service` 上其实有 `spec.serviceResources`（`FleetProjection` `region-wuhan`、`ClusterProjection` `wuhan-member-250f39e0dc50659d`），但列表接口不返回也不做聚合。
+`projects` 接口返回的 Project 对象里没有 `status` 字段，也不带地域、集群、已启用服务；项目绑定的资源组上其实有这些信息，但列表接口不做聚合。
 
 ### 我们如何复现问题
 
