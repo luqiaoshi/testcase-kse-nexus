@@ -16,8 +16,9 @@
 | issue-8 | [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | donniean | — |
 | issue-9 | [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | — |
 | issue-10 | [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | — |
+| issue-11 | [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | donniean | — |
 
-共 10 条：high 2、medium 5、low 3。
+共 11 条：high 2、medium 6、low 3。
 
 ## 维护方式
 
