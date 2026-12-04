@@ -33,6 +33,8 @@
 期望结果：<一两句>
 实际结果：<看到的现象，可引用界面原文>
 
+![<截图说明>](<user-attachments 地址，用户给了截图才有>)
+
 ### 我们如何复现问题
 <console URL + 一句登录账号>
 
@@ -73,7 +75,13 @@
 - 「标题」→ issue 标题，正文 → issue body；标题不加 `【Bug】` 前缀，类型用 Type 字段表达（`PATCH /repos/{owner}/{repo}/issues/{n}` 带 `{"type":"Bug"}`）。
 - 标签和 Assignees 随创建一次性带上，用 PAT 通道（内置 GitHub 连接对该仓库 404）。
 - 账号密码不写进正文，只写账号名，需要时单独给研发。
-- 截图无法经 API 上传，需在页面上手动拖入；Projects 看板同理手动 Add。
+- **截图由我插入，用户不用手动传。** GitHub API 不能上传附件，走「已登录 GitHub 的浏览器 + Markdown 编辑器粘贴」：
+  1. `Set-Clipboard -Path <png>`（PowerShell，文件形式入剪贴板，不需要 Add-Type）
+  2. 打开 issue 正文编辑框，`Ctrl+V`，编辑器自动上传并插入 `<img src="https://github.com/user-attachments/assets/...">`
+  3. 保存后接口取回 body，把该 `<img>` 挪到「实际结果」最后一段之后、`### 我们如何复现问题` 之前
+  4. 注意：只在草稿里粘贴、草稿最终没提交的话，这个 `user-attachments` 地址会被作废（访问 404），必须贴在真正要保存的正文/评论里
+- 图片位置固定：**「实际结果」最后一段之后**，不放在版本小节后面。
+- Projects 看板同理走页面 `Edit Projects`，PAT 缺 project scope。
 - 版本按问题所在层贴镜像命令输出，global 层查 `kubesphere-nexus-system`。
 
 ## 共用环境信息
@@ -117,7 +125,7 @@
 
 ## issue-10
 
-- **标题**：创建项目选已被占用的资源组，接口返回 409 提示资源组冲突，前端显示「项目已被其他操作更新」
+- **标题**：创建项目选已被占用的资源组，接口返回 409 提示资源组冲突
 - **状态**：待确认
 - **标签**：`kind/bug`、`priority/medium`、`area/nexus`
 - **Assignees**：`frezes`（后端：错误原因和校验都在后端，先由后端判断是否在资源组列表里过滤掉已被占用的，再给前端结论）
@@ -135,7 +143,7 @@
 ### 您期望发生什么
 
 期望结果：
-提示资源组已被占用，例如「资源组 rg-order-service 已被项目 order-service 使用」。创建弹窗的资源组下拉里最好直接不出现已被占用的资源组。
+创建弹窗的资源组下拉里最好直接不出现已被占用的资源组。
 
 实际结果：
 接口返回 409，`message` 原文是：
@@ -143,10 +151,6 @@
 ```
 projects "order-service" and "probe-rg-conflict-1" reference the same resource node "rg-order-service"
 ```
-
-（`probe-rg-conflict-1` 是探测时随便填的项目名）
-
-页面显示的却是「项目已被其他操作更新，请关闭弹窗重新打开后编辑。」，跟真实原因对不上，用户会以为是并发冲突、重试就能成功。
 
 ### 我们如何复现问题
 
