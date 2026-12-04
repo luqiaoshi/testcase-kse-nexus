@@ -16,7 +16,7 @@
 
 | 编号 | 标题 | 优先级 | 区域 | Assignees |
 |---|---|---|---|---|
-（暂无待审批 issue，下一个编号从 issue-13 开始。）
+| issue-13 | 服务管理「安装状态」筛选没有「未安装」选项，未启用的服务无法按安装状态筛出 | medium | `area/nexus` | `donniean` |
 
 ## 正文格式
 
@@ -120,3 +120,50 @@
 - 取数方式（本机没有 kubectl / SSH，走已登录的 admin token）：
   `curl -H "Authorization: Bearer $TOKEN" http://172.31.18.4:31880/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments`，
   镜像取 `spec.template.spec.containers[].image`；节点版本取 `/api/v1/nodes` 的 `status.nodeInfo.kubeletVersion`
+
+
+---
+
+## issue-13
+
+- **标题**：服务管理「安装状态」筛选没有「未安装」选项，未启用的服务无法按安装状态筛出
+- **状态**：待确认
+- **标签**：`kind/bug`、`priority/medium`、`area/nexus`
+- **Assignees**：`donniean`（前端：筛选下拉的选项是前端枚举，缺「未安装」这一项）
+- **截图**：暂缺（需要补下拉选项展开的截图）
+
+### 发生了什么
+
+前置条件：
+全局管理员 `admin` 登录，平台下既有已安装的服务（容器服务、巡检），也有未启用的服务（镜像仓库、持续集成与持续交付、主机管理、可观测性）。
+
+操作步骤：
+1.进入【平台管理】-【服务管理】
+2.点【安装状态】列头的筛选
+
+### 您期望发生什么
+
+期望结果：
+下拉里有「未安装」，选中后能筛出所有未启用的服务。
+
+实际结果：
+下拉只有 安装中、已安装、升级中、安装失败、升级失败、卸载中 六项，没有「未安装」。未启用服务的【安装状态】列显示 `-`，界面上没有「未安装」这个值，这些服务只能靠【启用状态】筛。
+
+### 我们如何复现问题
+
+`admin` 登录后打开：
+`http://172.31.18.4:31880/platform/services?page=1&limit=10`
+
+点【安装状态】列头的筛选，看下拉选项。
+
+### KubeSphere版本
+
+Global 层（nexus，172.31.18.4）`kubesphere-nexus-system` 下镜像：
+
+```
+root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-apiserver:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-console:nightly-20261204
+          image: hub.kubesphere.com.cn/kubesphere/kubesphere-nexus-controller-manager:nightly-20261204
+        - image: hub.kubesphere.com.cn/kubesphere/services-museum:nightly-20261204
+```

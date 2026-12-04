@@ -17,7 +17,7 @@
 | issue-9 | [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | — |
 | issue-10 | [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | — |
 | issue-11 | [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | donniean | — |
-| issue-12 | [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的资源分布统计卡和列表全为 0，按地域查同一份数据有值 | high | `area/nexus` | frezes | — |
+| issue-12 | [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的「资源分布」统计卡和列表都为空 | high | `area/nexus` | frezes | — |
 
 共 12 条：high 3、medium 6、low 3。
 
