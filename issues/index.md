@@ -25,8 +25,10 @@
 | [#8023](https://github.com/kubesphere/project/issues/8023) | 项目内策略把系统派生的父集群基线当用户配置的规则：详情多出「集群」分块，列表「服务规则」显示 2 | medium | `area/nexus` | donniean | J-14（含 J-15） |
 | [#8024](https://github.com/kubesphere/project/issues/8024) | 项目内策略列表行菜单写「编辑访问策略」，实际编辑的是策略规则 | low | `area/nexus` | donniean | J-18 |
 | [#8025](https://github.com/kubesphere/project/issues/8025) | 父级项目单元格 hover 不出现「关联项目」浮层 | low | `area/nexus` | donniean | J-29 |
+| [#8026](https://github.com/kubesphere/project/issues/8026) | 集群已装 WizTelemetry 告警，「云原生可观测」仍无告警入口 | high | `area/observability` `area/container-service` | donniean | 容器服务 J-08 |
+| [#8027](https://github.com/kubesphere/project/issues/8027) | 容器服务左栏缺「定制资源定义」菜单，页面 404 | medium | `area/container-service` | donniean | 容器服务 J-09 |
 
-共 19 条：high 5、medium 8、low 6。
+共 21 条：high 6、medium 9、low 6。
 
 ## 维护方式
 
