@@ -20,8 +20,9 @@
 | [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的「资源分布」统计卡和列表都为空 | high | `area/nexus` | frezes | J-03 |
 | [#8019](https://github.com/kubesphere/project/issues/8019) | 服务管理「安装状态」筛选没有「未安装」选项，未启用的服务无法按安装状态筛出 | medium | `area/nexus` | donniean | J-04 |
 | [#8020](https://github.com/kubesphere/project/issues/8020) | 项目「添加用户」弹窗的创建时间列全部为空 | low | `area/nexus` | donniean | J-31 |
+| [#8021](https://github.com/kubesphere/project/issues/8021) | 租户管理员创建 / 编辑平台用户被 403 阻断，弹窗内露出技术错误文案 | high | `area/nexus` | frezes | J-23 |
 
-共 14 条：high 3、medium 7、low 4。
+共 15 条：high 4、medium 7、low 4。
 
 ## 维护方式
 

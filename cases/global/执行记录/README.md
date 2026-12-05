@@ -100,7 +100,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 补充规则：
 
 - **复现小节**：有独立 URL 的只给 URL + 账号；弹窗类没有独立 URL 的，补入口地址和走到哪一步。**不写「其他信息」小节**。
-- **截图**：放在「实际结果」最后一段之后、`### 我们如何复现问题` 之前；用户给了图才有，路径写清单相对路径，推送时替换为 `user-attachments` 地址。
+- **截图**：放在「实际结果」最后一段之后、`### 我们如何复现问题` 之前；用户给了图才有，路径写清单相对路径，推送时用公众号图床换成本地图床地址（见下「提交与截图（技术约定）」）。
 - **版本**：按问题所在层贴镜像命令输出；global 层查 `kubesphere-nexus-system`；**每次推送前实拉一次，不沿用前一天的值**。
 - **段落细节**：`前置条件` 与 `操作步骤` 各起一行后接内容；`期望结果` / `实际结果` 同上，两者之间空一行；不写推测性结论、不做 1/2/3 排比总结。
 
@@ -135,11 +135,13 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 - 「标题」→ issue 标题，正文 → issue body；标题不加 `【Bug】` 前缀，类型用 Type 字段表达（`PATCH /repos/kubesphere/project/issues/{n}` 带 `{"type":"Bug"}`）。
 - 标签和 Assignees 随创建一次性带上，用 PAT 通道（内置 GitHub 连接对该仓库 404，走 `github-pat` 系列）。
 - 账号密码不写进正文，只写账号名，需要时单独给研发。
-- **截图由我插入，用户不用手动传。** GitHub API 不能上传附件，走「已登录 GitHub 的浏览器 + Markdown 编辑器粘贴」：
-  1. `Set-Clipboard -Path <png>`（PowerShell，文件形式入剪贴板，不需要 Add-Type）
-  2. 打开 issue 正文编辑框（正文右上 `⋯` → Edit），`Ctrl+V`，编辑器自动上传并插入 `<img src="https://github.com/user-attachments/assets/...">`
-  3. 保存后接口取回 body，确认 `<img>` 在「实际结果」最后一段之后、`### 我们如何复现问题` 之前
-  4. 注意：只在草稿里粘贴、草稿最终没提交的话，这个 `user-attachments` 地址会被作废（访问 404），必须贴在真正要保存的正文/评论里
+- **截图由我插入，用户不用手动传，且不碰浏览器。** GitHub API 没有附件上传接口，改走用户的**公众号图床代理**（微信 `media/uploadimg`，代理 IP 已在公众号白名单），一次 API 调用拿到图床地址，直接写进正文后创建 issue：
+  1. 取 token：`GET http://139.198.112.87:32069/cgi-bin/token?grant_type=client_credential&appid={appid}&secret={secret}`
+  2. 传图：`POST http://139.198.112.87:32069/cgi-bin/media/uploadimg?access_token={token}`，multipart 字段名 `media`，返回 `{"url":"http://mmbiz.qpic.cn/..."}`
+  3. 正文里写 `![](图床地址)`，位置在「实际结果」最后一段之后、`### 我们如何复现问题` 之前
+  4. 校验：GitHub 会把外链改写成 `camo.githubusercontent.com`，用 `POST /markdown` 取渲染后的 camo 地址再 `curl` 一次，返回 `200 image/png` 即说明研发那边能正常显示
+  - 上传用 curl 时图片路径必须给 Windows 形式（`cygpath -w`），Git Bash 的 `/tmp/...` 原生 curl 读不到。appid / appsecret 见用户私发，不写进文件。
+  - 备用方案（图床不可用时）：已登录 GitHub 的浏览器里开正文编辑器粘贴，生成 `user-attachments` 地址；只在草稿里粘贴的地址会作废（404）。
 - 图片位置固定：**「实际结果」最后一段之后**，不放在版本小节后面。
 - Projects 看板走页面 `Edit Projects`，PAT 缺 project scope，不写进文件。
 - 版本按问题所在层贴镜像命令输出，global 层查 `kubesphere-nexus-system`；**每次推送前实拉一次，不沿用前一天的值**。
