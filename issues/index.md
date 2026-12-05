@@ -27,8 +27,11 @@
 | [#8025](https://github.com/kubesphere/project/issues/8025) | 父级项目单元格 hover 不出现「关联项目」浮层 | low | `area/nexus` | donniean | J-29 |
 | [#8026](https://github.com/kubesphere/project/issues/8026) | 集群已装 WizTelemetry 告警，「云原生可观测」仍无告警入口 | high | `area/observability` `area/container-service` | donniean | 容器服务 J-08 |
 | [#8027](https://github.com/kubesphere/project/issues/8027) | 容器服务左栏缺「定制资源定义」菜单，页面 404 | medium | `area/container-service` | donniean | 容器服务 J-09 |
+| [#8028](https://github.com/kubesphere/project/issues/8028) | 服务列表多出「服务类型」列、服务详情缺「元数据」页签 | medium | `area/container-service` | donniean | 容器服务 J-03 |
+| [#8029](https://github.com/kubesphere/project/issues/8029) | 工作负载模板列表第三列表头为「项目」而非「命名空间」 | low | `area/container-service` | donniean | 容器服务 J-06 |
+| [#8030](https://github.com/kubesphere/project/issues/8030) | 集群侧【存储】缺「卷快照」「卷快照类」菜单，直达 404 | medium | `area/container-service` | donniean | 容器服务 J-11 |
 
-共 21 条：high 6、medium 9、low 6。
+共 24 条：high 6、medium 11、low 7。
 
 ## 维护方式
 
