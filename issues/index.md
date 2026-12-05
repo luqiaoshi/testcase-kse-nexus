@@ -15,7 +15,7 @@
 | [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | — |
 | [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | donniean | — |
 | [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | J-09 |
-| [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | — |
+| [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | J-28（并入本条） |
 | [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | donniean | J-02 |
 | [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的「资源分布」统计卡和列表都为空 | high | `area/nexus` | frezes | J-03 |
 | [#8019](https://github.com/kubesphere/project/issues/8019) | 服务管理「安装状态」筛选没有「未安装」选项，未启用的服务无法按安装状态筛出 | medium | `area/nexus` | donniean | J-04 |
