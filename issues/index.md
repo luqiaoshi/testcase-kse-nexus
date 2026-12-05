@@ -24,8 +24,9 @@
 | [#8022](https://github.com/kubesphere/project/issues/8022) | 删除项目后项目内访问策略未被清理，孤儿策略仍留在租户访问策略列表 | high | `area/nexus` | frezes | J-16 |
 | [#8023](https://github.com/kubesphere/project/issues/8023) | 项目内策略把系统派生的父集群基线当用户配置的规则：详情多出「集群」分块，列表「服务规则」显示 2 | medium | `area/nexus` | donniean | J-14（含 J-15） |
 | [#8024](https://github.com/kubesphere/project/issues/8024) | 项目内策略列表行菜单写「编辑访问策略」，实际编辑的是策略规则 | low | `area/nexus` | donniean | J-18 |
+| [#8025](https://github.com/kubesphere/project/issues/8025) | 父级项目单元格 hover 不出现「关联项目」浮层 | low | `area/nexus` | donniean | J-29 |
 
-共 18 条：high 5、medium 8、low 5。
+共 19 条：high 5、medium 8、low 6。
 
 ## 维护方式
 
