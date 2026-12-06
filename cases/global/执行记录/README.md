@@ -53,7 +53,7 @@
 - **类型 / 严重度**：缺陷 / P1|P2|P3
 - **关联用例**：`_模块-用例集` N 条（用例名，失败原因）
 - **标签**：`kind/bug` `area/<服务>` `priority/low|medium|high`
-- **Assignee**：`<人>`（判断依据写括号里）
+- **Assignee**：`<人>`（按问题所属组件取维护人，括号写「xx 组件后端/前端主责」）
 - **附件**：`attachments/<轮次>/<文件名>.png`
 - **状态**：待推
 
@@ -123,12 +123,75 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 
 ## Assignees 约定
 
-- 一个 issue 只挂一个人：先判断前端还是后端，再决定挂谁。
-- 判断依据写在该 issue 元数据的 `Assignees` 行括号里，方便核对。
-- global 层：
-  - 权限相关（403 / RBAC / 无权访问 / 权限被吞成空数据）：前端 `Leioy`，后端 `frezes`
-  - 其他功能与渲染问题：前端 `donniean`，后端 `frezes`
-- 判断顺序：先看是不是权限问题，是就按权限那组找人；不是再看是前端渲染还是后端数据。
+**按组件维护人分配**。数据来源：企微文档《KSE云原生部研发中心 模块维护者安排》（`doc.weixin.qq.com/sheet/e3_AZUAKwZjAGA18yWq1WzQuOaNjd2Zi`，2026-12-06 读取，两个子表「LuBan及周边」「可观测性」）。后续所有 issue 的 Assignee 按问题所属组件取「维护者 1（主要负责人）」。
+
+- 一个 issue 只挂一个人：先判断是前端问题还是后端问题，再取对应列的主责人；前端列为 `N/A` 表示该组件无专职前端，前后端问题都挂后端主责。
+- 判断依据写在该 issue 元数据的 `Assignee` 行括号里，例如「（network 后端主责）」，方便核对。
+- 例外：同一条 issue 里前后端各有一处独立缺陷（如 J-18 网关禁用未拦截 + 触发重建端口漂移），可按用户指示同时挂前后端两人。
+
+姓名 → GitHub handle：
+
+| 姓名 | GitHub | 姓名 | GitHub |
+|---|---|---|---|
+| 张军豪 | `frezes` | 石永红 | `stoneshi-yunify` |
+| 安冬奕 | `donniean` | 刘健 | `redscholar` |
+| 胡亚洲 | `yazhouio` | 王翼飞 | `yieldfly` |
+| 严琰 | `Leioy` | 张鹏 | `Gentleelephant` |
+| 向军涛 | `junotx` | 雷万钧 | `wanjunlei` |
+
+文档里还有三个名字没给 handle：`谢洋`（DevOps 后端维护者 2）、`易竞`（dmp 后端主责）、`孔玮`（docs 后端主责）。碰到这三个组件的 issue 先向用户要 GitHub 账号。
+
+组件 → 维护人（后端主责 / 前端主责）：
+
+| 组件 | 后端 | 前端 | 组件 | 后端 | 前端 |
+|---|---|---|---|---|---|
+| LuBan | frezes | donniean | license | wanjunlei | donniean |
+| ksbuilder | redscholar | N/A | installer | redscholar | donniean |
+| 多集群 | junotx | N/A | edgewize | wanjunlei | Leioy |
+| DevOps | stoneshi-yunify | yazhouio | dmp | 易竞（待 handle） | Leioy |
+| s2ibuilder | stoneshi-yunify | yazhouio | nodegroup | Gentleelephant | Leioy |
+| kubekey | redscholar | N/A | kubeedge | wanjunlei | donniean |
+| kubeeye | redscholar | yazhouio | deepseek | redscholar | donniean |
+| cluster-api | redscholar | N/A | metrics-server | frezes | Leioy |
+| tower | junotx | donniean | volcano | Gentleelephant | Leioy |
+| **network** | **yieldfly** | **yazhouio** | kubesphere.io / .com.cn / .co | stoneshi-yunify | donniean |
+| storage-utils | stoneshi-yunify | donniean | fluid-console | Gentleelephant | donniean |
+| servicemesh | junotx | Leioy | openkruise | Gentleelephant | Leioy |
+| openpitrix | Gentleelephant | Leioy | vertical-pod-autoscaler | frezes | Leioy |
+| karmada | junotx | donniean | computing-device-manager | frezes | donniean |
+| chaos-mesh | redscholar | donniean | ks-autoscaling | frezes | yazhouio |
+| **gateway** | **junotx** | **Leioy** | identity-syncer-4a | frezes | N/A |
+| ingress-utils | junotx | donniean | docs | 孔玮（待 handle） | donniean |
+| kubefed | junotx | yazhouio | frontend-forge | N/A | yazhouio |
+| gatekeeper | Gentleelephant | Leioy | kubesphere-copilot | frezes | Leioy |
+| springcloud | frezes | Leioy | **gateway-api** | **junotx** | **Leioy** |
+| cert-manager | junotx | N/A | | | |
+| kubesphere.cloud | stoneshi-yunify | donniean | | | |
+
+可观测性子表：
+
+| 组件 | 后端 | 前端 |
+|---|---|---|
+| **alerting** | **junotx** | **yazhouio** |
+| auditing | wanjunlei | yazhouio |
+| events | wanjunlei | yazhouio |
+| logging | wanjunlei | yazhouio |
+| **monitoring** | **frezes** | **yazhouio** |
+| monitoring-pro | frezes | yazhouio |
+| notification | wanjunlei | yazhouio |
+| whizard telemetry | Gentleelephant（另有 wanjunlei / frezes / junotx） | yazhouio |
+| whizard telemetry ruler | Gentleelephant | N/A |
+| wiztelemetry bpfconductor | yieldfly | yazhouio |
+| wiztelemetry tracing | wanjunlei | yazhouio |
+| Grafana | frezes | N/A |
+| alloy / vector | Gentleelephant | N/A |
+| loki / opensearch / tempo | wanjunlei | N/A |
+| nvidia gpu operator / oauth2-proxy | frezes | N/A |
+
+**不属于上述组件的问题**（nexus 平台/租户控制台自身的页面框架问题，如平台管理、租户、项目管理、访问策略、成员管理）沿用旧规则，按前后端判断：
+
+- 权限相关（403 / RBAC / 无权访问 / 权限被吞成空数据）：前端 `Leioy`，后端 `frezes`
+- 其他功能与渲染问题：前端 `donniean`，后端 `frezes`
 
 ## 提交与截图（技术约定）
 
