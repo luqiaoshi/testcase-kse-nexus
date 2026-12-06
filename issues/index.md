@@ -6,32 +6,32 @@
 
 | Issue | 标题 | 优先级 | 区域 | Assignee | 关联用例 |
 |---|---|---|---|---|---|
-| [#8003](https://github.com/kubesphere/project/issues/8003) | 租户管理员进入容器服务的集群后无权限，页面不提示任何错误，只显示空数据 | medium | `area/nexus` | donniean | — |
-| [#8004](https://github.com/kubesphere/project/issues/8004) | 创建租户时「资源范围 → 按地域」显示 0 个地域，同一弹窗「按资源」能列出 2 个地域、4 个集群 | high | `area/nexus` | frezes | — |
-| [#8005](https://github.com/kubesphere/project/issues/8005) | 容器服务集群概览页不显示监控数据 | medium | `area/nexus` | donniean | — |
+| [#8003](https://github.com/kubesphere/project/issues/8003) | 租户管理员进入容器服务的集群后无权限，页面不提示任何错误，只显示空数据 | medium | `area/nexus` | Leioy | — |
+| [#8004](https://github.com/kubesphere/project/issues/8004) | 创建租户时「资源范围 → 按地域」显示 0 个地域，同一弹窗「按资源」能列出 2 个地域、4 个集群 | high | `area/nexus` | frezes, XiaohuiSept | — |
+| [#8005](https://github.com/kubesphere/project/issues/8005) | 容器服务集群概览页不显示监控数据 | medium | `area/nexus` | frezes | — |
 | [#8006](https://github.com/kubesphere/project/issues/8006) | 普通用户进入服务目录，容器服务显示为英文 container-service | low | `area/nexus` | donniean | — |
 | [#8007](https://github.com/kubesphere/project/issues/8007) | 租户管理员创建访问策略选择命名空间后保存失败，报 builtinroles "cluster-authenticated" not found | high | `area/nexus` | frezes | J-01 |
 | [#8008](https://github.com/kubesphere/project/issues/8008) | 容器服务「已纳管集群」列表供应商显示为空，平台侧集群管理同一集群有供应商 | low | `area/container-service` | frezes | — |
 | [#8009](https://github.com/kubesphere/project/issues/8009) | 容器服务集群节点批量勾选后顶部没有操作项，对照环境有「编辑污点」 | low | `area/container-service` | donniean | — |
-| [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | donniean | — |
-| [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes | J-09 |
+| [#8014](https://github.com/kubesphere/project/issues/8014) | 租户创建项目报「项目已被其他操作更新」，关掉弹窗后项目其实已创建成功 | medium | `area/nexus` | frezes | — |
+| [#8015](https://github.com/kubesphere/project/issues/8015) | 租户项目管理列表的状态、地域、集群、已启用服务四列全部为空 | medium | `area/nexus` | frezes, XiaohuiSept | J-09 |
 | [#8016](https://github.com/kubesphere/project/issues/8016) | 创建项目选已被占用的资源组，接口返回 409 提示资源组冲突 | medium | `area/nexus` | frezes | J-28（并入本条） |
-| [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | donniean | J-02 |
+| [#8017](https://github.com/kubesphere/project/issues/8017) | 服务管理按名称搜索只匹配资源名，列表中显示的中文名搜不到 | medium | `area/nexus` | frezes | J-02 |
 | [#8018](https://github.com/kubesphere/project/issues/8018) | 容器服务详情的「资源分布」统计卡和列表都为空 | high | `area/nexus` | frezes | J-03 |
 | [#8019](https://github.com/kubesphere/project/issues/8019) | 服务管理「安装状态」筛选没有「未安装」选项，未启用的服务无法按安装状态筛出 | medium | `area/nexus` | donniean | J-04 |
-| [#8020](https://github.com/kubesphere/project/issues/8020) | 项目「添加用户」弹窗的创建时间列全部为空 | low | `area/nexus` | donniean | J-31 |
+| [#8020](https://github.com/kubesphere/project/issues/8020) | 项目「添加用户」弹窗的创建时间列全部为空 | low | `area/nexus` | frezes | J-31 |
 | [#8021](https://github.com/kubesphere/project/issues/8021) | 租户管理员创建 / 编辑平台用户被 403 阻断，弹窗内露出技术错误文案 | high | `area/nexus` | frezes | J-23 |
 | [#8022](https://github.com/kubesphere/project/issues/8022) | 删除项目后项目内访问策略未被清理，孤儿策略仍留在租户访问策略列表 | high | `area/nexus` | frezes | J-16 |
 | [#8023](https://github.com/kubesphere/project/issues/8023) | 项目内策略把系统派生的父集群基线当用户配置的规则：详情多出「集群」分块，列表「服务规则」显示 2 | medium | `area/nexus` | donniean | J-14（含 J-15） |
 | [#8024](https://github.com/kubesphere/project/issues/8024) | 项目内策略列表行菜单写「编辑访问策略」，实际编辑的是策略规则 | low | `area/nexus` | donniean | J-18 |
 | [#8025](https://github.com/kubesphere/project/issues/8025) | 父级项目单元格 hover 不出现「关联项目」浮层 | low | `area/nexus` | donniean | J-29 |
-| [#8026](https://github.com/kubesphere/project/issues/8026) | 集群已装 WizTelemetry 告警，「云原生可观测」仍无告警入口 | high | `area/observability` `area/container-service` | donniean | 容器服务 J-08 |
+| [#8026](https://github.com/kubesphere/project/issues/8026) | 集群已装 WizTelemetry 告警，「云原生可观测」仍无告警入口 | high | `area/observability` `area/container-service` | yazhouio | 容器服务 J-08 |
 | [#8027](https://github.com/kubesphere/project/issues/8027) | 容器服务左栏缺「定制资源定义」菜单，页面 404 | medium | `area/container-service` | donniean | 容器服务 J-09 |
 | [#8028](https://github.com/kubesphere/project/issues/8028) | 服务列表多出「服务类型」列、服务详情缺「元数据」页签 | medium | `area/container-service` | donniean | 容器服务 J-03 |
 | [#8029](https://github.com/kubesphere/project/issues/8029) | 工作负载模板列表第三列表头为「项目」而非「命名空间」 | low | `area/container-service` | donniean | 容器服务 J-06 |
 | [#8030](https://github.com/kubesphere/project/issues/8030) | 集群侧【存储】缺「卷快照」「卷快照类」菜单，直达 404 | medium | `area/container-service` | donniean | 容器服务 J-11 |
-| [#8031](https://github.com/kubesphere/project/issues/8031) | 集群侧缺命名空间维度的网络隔离与白名单入口 | medium | `area/container-service` | frezes | 容器服务 J-13 |
-| [#8032](https://github.com/kubesphere/project/issues/8032) | 命名空间详情页缺「网络配置」页签 | medium | `area/container-service` | frezes | 容器服务 J-16 |
+| [#8031](https://github.com/kubesphere/project/issues/8031) | 集群侧缺命名空间维度的网络隔离与白名单入口 | medium | `area/container-service` | yieldfly | 容器服务 J-13 |
+| [#8032](https://github.com/kubesphere/project/issues/8032) | 命名空间详情页缺「网络配置」页签 | medium | `area/container-service` | yieldfly | 容器服务 J-16 |
 
 共 26 条：high 6、medium 13、low 7。
 
