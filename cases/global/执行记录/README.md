@@ -138,8 +138,12 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 | 胡亚洲 | `yazhouio` | 王翼飞 | `yieldfly` |
 | 严琰 | `Leioy` | 张鹏 | `Gentleelephant` |
 | 向军涛 | `junotx` | 雷万钧 | `wanjunlei` |
+| 孔玮 | `wayne17521` | | |
 
-文档里还有三个名字没给 handle：`谢洋`（DevOps 后端维护者 2）、`易竞`（dmp 后端主责）、`孔玮`（docs 后端主责）。碰到这三个组件的 issue 先向用户要 GitHub 账号。
+2026-12-06 用户口径补充：
+
+- `谢洋` 已离职，DevOps 后端归 **张鹏 `Gentleelephant`**（主责），石永红 `stoneshi-yunify` 辅助。
+- dmp 不再维护，相关 issue 不分配 assignee、不跟进。
 
 组件 → 维护人（后端主责 / 前端主责）：
 
@@ -148,7 +152,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 | LuBan | frezes | donniean | license | wanjunlei | donniean |
 | ksbuilder | redscholar | N/A | installer | redscholar | donniean |
 | 多集群 | junotx | N/A | edgewize | wanjunlei | Leioy |
-| DevOps | stoneshi-yunify | yazhouio | dmp | 易竞（待 handle） | Leioy |
+| DevOps | Gentleelephant（石永红协助） | yazhouio | dmp | 不再维护 | Leioy |
 | s2ibuilder | stoneshi-yunify | yazhouio | nodegroup | Gentleelephant | Leioy |
 | kubekey | redscholar | N/A | kubeedge | wanjunlei | donniean |
 | kubeeye | redscholar | yazhouio | deepseek | redscholar | donniean |
@@ -161,7 +165,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 | karmada | junotx | donniean | computing-device-manager | frezes | donniean |
 | chaos-mesh | redscholar | donniean | ks-autoscaling | frezes | yazhouio |
 | **gateway** | **junotx** | **Leioy** | identity-syncer-4a | frezes | N/A |
-| ingress-utils | junotx | donniean | docs | 孔玮（待 handle） | donniean |
+| ingress-utils | junotx | donniean | docs | 孔玮 `wayne17521` | donniean |
 | kubefed | junotx | yazhouio | frontend-forge | N/A | yazhouio |
 | gatekeeper | Gentleelephant | Leioy | kubesphere-copilot | frezes | Leioy |
 | springcloud | frezes | Leioy | **gateway-api** | **junotx** | **Leioy** |
