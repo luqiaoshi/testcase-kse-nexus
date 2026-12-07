@@ -34,9 +34,9 @@
 | [#8032](https://github.com/kubesphere/project/issues/8032) | 命名空间详情页缺「网络配置」页签 | medium | `area/container-service` | yieldfly | 容器服务 J-16 |
 | [#8033](https://github.com/kubesphere/project/issues/8033) | 存在关联网关时，网关实现仍可被禁用 | medium | `area/container-service` | junotx | 容器服务 J-18 |
 | [#8034](https://github.com/kubesphere/project/issues/8034) | 集群观察员看不到日志、审计、事件查询，直连返回「拒绝访问」 | medium | `area/observability` | Leioy | 容器服务 J-21 |
-| [#8035](https://github.com/kubesphere/project/issues/8035) | 创建租户的名称校验不带 x-check-exist，资源不存在时接口返回 404 | low | `area/nexus` | donniean | 平台管理 J-01 |
+| [#8035](https://github.com/kubesphere/project/issues/8035) | 创建租户的名称校验请求 API group 写成 tenant.kubesphere.io，重名校验失效 | medium | `area/nexus` | yazhouio | 平台管理 J-01 |
 
-共 29 条：high 6、medium 15、low 8。
+共 29 条：high 6、medium 16、low 7。
 
 ## 维护方式
 
