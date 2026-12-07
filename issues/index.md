@@ -39,6 +39,7 @@
 | [#8039](https://github.com/kubesphere/project/issues/8039) | 租户视图打开节点终端，连接失败并提示权限不足 | medium | `area/container-service` | frezes | 容器服务 J-02 |
 | [#8040](https://github.com/kubesphere/project/issues/8040) | 租户按地域分配资源后，资源范围为空、租户管理员无可用资源 | medium | `area/nexus` | frezes | 平台管理 J-04 |
 | [#8041](https://github.com/kubesphere/project/issues/8041) | 租户管理员列表与分配弹窗的状态显示「活跃」，与平台用户的「正常」不一致 | low | `area/nexus` | donniean | 平台管理 J-02 |
+| [#8042](https://github.com/kubesphere/project/issues/8042) | 项目目录右栏空态说明写「查看项目资料」，用例与设计稿为「查看项目资源」 | low | `area/nexus` | donniean | 平台管理 J-03 |
 
 共 29 条：high 6、medium 16、low 7。
 
