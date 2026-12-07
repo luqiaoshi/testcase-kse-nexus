@@ -6,7 +6,7 @@
 
 - 接口用例按 `swagger.yaml` tag 分 11 类，路径写全 `/kapis/...`；功能用例 `_模块-功能用例.md` 按菜单一文件，子项 / 页签 / 弹窗并入同文件独立 H2，H2 ＝ 测试集 `{主模块} · {子模块}`。
 - 术语：统一「租户」（禁企业空间）、「项目」在界面口径称「命名空间」（路由仍 `/projects`）、Fleet 叫「地域管理」；nexus 命名空间选择器默认筛一个、无「全部」。
-- 【云原生可观测】按来源拆 3 文件（监控 / 日志 / 告警）；扩展菜单按扩展单开，`storage-utils` 并入存储（5 个 H2）。
+- 【云原生可观测】按来源拆 3 文件（监控 / 日志 / 告警）；扩展菜单按扩展单开。**存储例外**：本期 nexus 不交付 `storage-utils`（不迁移卷快照 / 卷快照类及创建快照、设置授权规则、设置自动扩展等扩展功能项），存储只有 持久卷声明 / 持久卷 / 存储类 3 个测试集，不受「扩展单开」约束。
 
 ## 角色与入口
 
@@ -32,19 +32,20 @@
 
 ## 体量
 
-- 全目录 3159 条 / 69 文件：容器服务 863（15）、平台管理 321（13）、CICD 616（10）、镜像 659（10）、巡检 371（6）、可观测 168；接口 161（11 tag）。容器服务 / 平台管理规划已冻结。
+- 全目录 2971 条 / 58 文件：容器服务 834（15）、平台管理 323（13）、CICD 616（10）、镜像 659（10）、巡检 371（6）、可观测 168；接口 161（11 tag）。容器服务 / 平台管理规划已冻结。存储 49 条 / 3 个 H2（持久卷声明 23、持久卷 12、存储类 14）。
 
 ## 环境与 API
 
 - nexus `http://172.31.18.4:31880`；租户 `qs-tenant` / `xpc`；地域 `region-wuhan` / `region-beijing`；集群 `host`、`beijing-member`、`wuhan-host`、`wuhan-member`；账号 8 个 `qs-*` + `qs-tenant`，密码 `P@88w0rd`。**租户级** `qs-k8s*`（`pol-ns-*` 绑 3 个 ns）与**项目级** `qs-pro*`（仅 order-service）不可混用。
 - KSE 对照 console：region-wuhan `http://172.31.18.7:30880`、region-beijing `http://172.31.18.10:30880`（admin / `P@88w0rd`），用于核对 nexus 缺哪些集群侧入口。
 - token：`client_id / client_secret = kubesphere` 放 body。`/kapis/tenant.nexus.../tenants/{t}/resourcesnodes`、`/kapis/iam.../policies|builtinroles`、`.../fleets/{f}/clusters`；集群原生资源走 `/proxy-api/tenants/{t}/services/{s}/fleets/{f}/clusters/{c}/api/v1|apis/...`（DELETE 头可能 403 实际成功，以 re-list 为准）。
-- 存储路由陷阱：持久卷声明是 `/volumes`（不是 `/persistentvolumeclaims`）；卷快照对应 KSE 的 `/volume-snapshots`、`/volume-snapshot-classes`。
+- 存储路由陷阱：持久卷声明是 `/volumes`（不是 `/persistentvolumeclaims`）；本期不交付 `storage-utils`，卷快照 / 卷快照类菜单无入口（KSE 对应 `/volume-snapshots`、`/volume-snapshot-classes`，nexus 不迁移）。
 - 浏览器取证：headless Chrome `--remote-debugging-port=N --user-data-dir=D:/tmp/...`（Bash 后台起，收尾必跑 `tools/kse_probe/stop-chrome.ps1 -Profile nexus-chrome -Port N`）；shadow DOM 用 `__deep`，隐藏菜单查 `opacity`，菜单需真实鼠标点击（`element.click()` 无效）。
 - GitHub 私有库走 `mcp__github-pat__*`；`mcp__github__issue_write` 会弹交互表单（改 Type 等需用户点 Submit），不是直接 PATCH。
 
 ## 跨模块结论（要点）
 
+- 概览「基本信息」只三项（供应商 / Kubernetes 版本 / KubeSphere 版本）：无「集群可见性」（KSE 原意「对部分企业空间可见」，nexus 无企业空间）、无 kubectl / kubeconfig「工具」块（kubectl 安全隐藏、kubeconfig 独立为左栏【KubeConfig】菜单）；原 Q109 口径 2026-12-06 作废，不记缺陷。
 - 分页全站「10 / 20 / 50 / 100 + 总数 + 页码」；平台管理漏斗需回车，容器服务状态 / 存储类型列头有过滤漏斗。
 - 名称唯一性：工作负载前端拦截、模板末步后端判、HPA 409、字典类提交时失败。搜索「名称」只匹配名称字段（不匹配邮箱 / 描述 / 别名）。
 - 删除约束：租户不拦截不级联（缺陷）；项目 / 资源组有子级不带 cascade 返 409；用户 / 用户组删除会清理关系。
