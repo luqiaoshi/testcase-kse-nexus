@@ -37,6 +37,7 @@
 | [#8035](https://github.com/kubesphere/project/issues/8035) | 创建租户的名称校验请求 API group 写成 tenant.kubesphere.io，重名校验失效 | medium | `area/nexus` | yazhouio | 平台管理 J-01 |
 | [#8038](https://github.com/kubesphere/project/issues/8038) | 授予命名空间权限后，集群概览全为「-」，工作负载页全部不可用 | medium | `area/container-service` | frezes | 容器服务 J-01 |
 | [#8039](https://github.com/kubesphere/project/issues/8039) | 租户视图打开节点终端，连接失败并提示权限不足 | medium | `area/container-service` | frezes | 容器服务 J-02 |
+| [#8040](https://github.com/kubesphere/project/issues/8040) | 租户按地域分配资源后，资源范围为空、租户管理员无可用资源 | medium | `area/nexus` | frezes | 平台管理 J-04 |
 
 共 29 条：high 6、medium 16、low 7。
 
