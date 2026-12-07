@@ -12,8 +12,10 @@
 ## 目录
 
 ```
-cases/global/功能用例/容器服务/     ← 唯一在写的功能用例（12 文件 / 28 个 H2）
+cases/global/功能用例/容器服务/     ← 唯一在写的功能用例（15 文件 / 834 条）
 cases/global/功能用例/平台管理/     ← 已冻结（只追溯）
+cases/global/功能用例/{CICD,镜像服务,巡检服务}/ ← 按各自编排计划交付
+cases/global/*-用例编排计划.md      ← 模块级编排计划（CICD / 镜像服务 / 巡检服务 / KubeConfig），**不属于用例正文，不放 `功能用例/` 目录**
 cases/global/接口用例/              ← 接口用例，按 swagger tag 分 11 类（已交付，只追溯）
 cases/global/执行环境参数.md        ← 占位符公共表
 issues/index.md                     ← 缺陷索引（正文与状态都在 kubesphere/project，本仓库不跟状态）
