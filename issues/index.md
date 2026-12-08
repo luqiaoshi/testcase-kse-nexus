@@ -44,8 +44,10 @@
 | [#8053](https://github.com/kubesphere/project/issues/8053) | 用户改为「租户管理员」后，租户管理各页加载失败、容器服务置灰、成员列表角色仍显示「普通用户」 | high | `area/iam` | frezes | 容器服务 J-62 |
 | [#8058](https://github.com/kubesphere/project/issues/8058) | 切换每页显示条数后页码不回第 1 页，仍停在原数据位置 | medium | `area/container-service` | yazhouio | 容器服务 J-26 |
 | [#8059](https://github.com/kubesphere/project/issues/8059) | 容器表单「容器端口」留空仍可提交，创建出的工作负载端口被丢弃 | medium | `area/container-service` | donniean | 容器服务 J-20 |
+| [#8060](https://github.com/kubesphere/project/issues/8060) | 容器组 IP 池详情「命名空间」页签只显示别名，命名空间名称与描述都不显示 | medium | `area/container-service` | yazhouio | 容器服务 J-75 |
 | [#8061](https://github.com/kubesphere/project/issues/8061) | 禁用容器组 IP 池时，迁移目标池候选只有池名与网段，缺可用地址数量 | medium | `area/container-service` | yazhouio | 容器服务 J-28 |
 | [#8062](https://github.com/kubesphere/project/issues/8062) | 守护进程集选「删除容器组时更新」后，「滚动更新设置」空区块标题仍留在表单里 | low | `area/container-service` | donniean | `_容器服务-工作负载-功能用例.md`「容器组设置无副本设置且更新策略为两项」 |
+| [#8063](https://github.com/kubesphere/project/issues/8063) | 创建容器组 IP 池成功后，仍弹出 2 条 unknown field "spec.type" 提示 | medium | `area/container-service` | yazhouio | 容器服务 J-74 |
 
 共 34 条：high 7、medium 20、low 7。
 
