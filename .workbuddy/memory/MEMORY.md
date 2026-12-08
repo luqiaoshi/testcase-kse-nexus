@@ -53,3 +53,20 @@
 - 「项目」≠「命名空间」：命名空间 = 集群 ns + `NamespaceProjection` + 租户目录条目；项目 = `Project`（与资源组 1:1、可挂 `parentProject`、`members` 存用户名数组且须先是租户成员），建项目不自动生成集群 ns。
 - 镜像服务三层授权（平台投放 → 资源组 → 访问策略）；巡检仅 `cluster-inspector` 一档 ⇒ 权限两极；平台同步见 `tools/platform_sync/` 与 `platform-mapping.md`。
 - **KubeConfig（容器服务）口径（2026-12-07 用户确认）**：四档可见范围 — 普通用户只见自己；项目管理员 = **Project managers**（本人 + 本项目普通用户 + 同级 managers，**不是**命名空间级 admin）；租户管理员 = 本人 + 租户普通用户 + 同级租户管理员；全局管理员 = 全部用户；**创建只能给自己**（弹窗无创建者字段）。页面为集群级、路由**无 tenants 段**（`/services/container-service/fleets/{f}/clusters/{c}/kubeconfigs`），搜索字段 / 条件标签 / 列表列三处统一「**创建者**」，状态含「已过期」，「**即将到期**」= 剩余 < 30 天（派生徽标，不落 phase），编辑**只能改别名 / 描述**（server 不可改，需求原文以界面为准）。
+
+## issue 提交流水线（2026-12-08 从旧工作区 `kubesphere-issue` 迁入）
+
+- 目标库 `kubesphere/project`（内部 issue，中文写）。**内置 github MCP 对该库返回 404，只能走 `mcp__github-pat__*`**；PAT 创建后 `type` 为 null，Type 用 `PATCH /repos/kubesphere/project/issues/{n}` 带 `{"type":"Bug"}` 设，或页面手选。
+- 正文四段式，`###` 三级标题，**待推条目也照此写**（禁加粗小标题走捷径）：
+  - `### 发生了什么` → 前置条件 / 操作步骤
+  - `### 您期望发生什么` → 期望结果 / 实际结果
+  - `### 我们如何复现问题` → console URL（有独立 URL 的只给 URL + 账号；弹窗类补入口地址与走到哪一步）
+  - `### KubeSphere版本` → 镜像命令块（按 `kubectl -n kubesphere-nexus-system get deploy -oyaml | grep image:` 形式，数值当天实拉）
+  - 不写「其他信息」；账号密码不进正文，只写账号名；风格简洁不 AI 化（现象一句话、步骤 2-3 行、不做 1/2/3 排比、不写推测性结论）。
+- 标签 `kind/bug` + `priority/low|medium|high` + `area/*`（新增 `area/<英文短名>` 用 `ededed` 灰色）；Projects v2 写不了（PAT 缺 project scope，GraphQL INSUFFICIENT_SCOPES），issue 一律 No projects，由用户手加；标题不加【Bug】前缀。
+- Assignees 按组件维护人（完整表见 `cases/global/执行记录/README.md`「Assignees 约定」）。姓名 → GitHub：张军豪 `frezes`、安冬奕 `donniean`、胡亚洲 `yazhouio`、严琰 `Leioy`、向军涛 `junotx`、石永红 `stoneshi-yunify`、刘健 `redscholar`、王翼飞 `yieldfly`、张鹏 `Gentleelephant`、雷万钧 `wanjunlei`、孔玮 `wayne17521`。谢洋已离职 → DevOps 后端 `Gentleelephant`（`stoneshi-yunify` 辅助）；dmp 不再维护、不分配。nexus 控制台框架类（平台管理 / 租户 / 项目 / 访问策略 / 成员）：权限相关前端 `Leioy` 后端 `frezes`，其余功能与渲染前端 `donniean` 后端 `frezes`。
+- 已推：`#8003` 403 被吞成空数据（donniean）、`#8004` 创建租户「按地域」0 地域（frezes）、`#8005` 集群概览无监控数据（donniean）、`#8006` 容器服务显示英文（donniean）、`#8007` 访问策略 `cluster-authenticated not found`（frezes）、`#8008` 已纳管集群供应商为空（frezes）、`#8009` 节点批量勾选无操作项（donniean）、`#8038` 命名空间级角色拿不到命名空间列表（18 用例）、`#8039` 租户视图终端连不上容器（节点 + 容器组同源）。
+- 版本每天实拉一次，不沿用旧值：`/kapis/version`（平台 apiserver）、`/api/v1/nodes` → `status.nodeInfo.kubeletVersion`、`/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments` → 四个 deploy 的 image（`ks-nexus-apiserver` / `ks-nexus-console` / `ks-nexus-controller-manager` / `services-museum`）。
+- 截图走公众号图床代理：`http://139.198.112.87:32069`，path 与微信官方一致（`/cgi-bin/token`、`/cgi-bin/media/uploadimg`，multipart 字段 `media`）；凭据不入库，存于 `.workbuddy/tmp/memory-archive-2026-12/MEMORY.md`。正文写 `![](mmbiz地址)`，GitHub 自动转 `camo.githubusercontent.com`。
+- GitHub 页面改 issue 正文：body 右上 `⋯` → Edit → 底部 `Save`（新版无 Update comment）。
+- 旧工作区 `D:/appServ/other/kubesphere-issue` 已废弃；12-03 ~ 12-08 逐日记录归档在 `.workbuddy/tmp/memory-archive-2026-12/`（gitignore，不入库）。
