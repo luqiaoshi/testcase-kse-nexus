@@ -48,6 +48,7 @@
 | [#8061](https://github.com/kubesphere/project/issues/8061) | 禁用容器组 IP 池时，迁移目标池候选只有池名与网段，缺可用地址数量 | medium | `area/container-service` | yazhouio | 容器服务 J-28 |
 | [#8062](https://github.com/kubesphere/project/issues/8062) | 守护进程集选「删除容器组时更新」后，「滚动更新设置」空区块标题仍留在表单里 | low | `area/container-service` | donniean | `_容器服务-工作负载-功能用例.md`「容器组设置无副本设置且更新策略为两项」 |
 | [#8063](https://github.com/kubesphere/project/issues/8063) | 创建容器组 IP 池成功后，仍弹出 2 条 unknown field "spec.type" 提示 | medium | `area/container-service` | yazhouio | 容器服务 J-74 |
+| [#8065](https://github.com/kubesphere/project/issues/8065) | 删除被应用路由引用的网关没有拦截，删掉后应用路由仍指向一个已不存在的网关 | high | `area/container-service` | junotx | `_容器服务-Gateway API 网关-功能用例.md`「删除被应用路由引用的网关时被拦截」 |
 
 共 34 条：high 7、medium 20、low 7。
 
