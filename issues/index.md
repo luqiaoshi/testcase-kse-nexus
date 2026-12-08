@@ -33,7 +33,7 @@
 | [#8031](https://github.com/kubesphere/project/issues/8031) | 集群侧缺命名空间维度的网络隔离与白名单入口 | medium | `area/container-service` | yieldfly | 容器服务 J-13 |
 | [#8032](https://github.com/kubesphere/project/issues/8032) | 命名空间详情页缺「网络配置」页签 | medium | `area/container-service` | yieldfly | 容器服务 J-30 |
 | [#8033](https://github.com/kubesphere/project/issues/8033) | 存在关联网关时，网关实现仍可被禁用 | medium | `area/container-service` | junotx | 容器服务 J-18 |
-| [#8034](https://github.com/kubesphere/project/issues/8034) | 集群观察员看不到日志、审计、事件查询，直连返回「拒绝访问」 | medium | `area/observability` | Leioy | 容器服务 J-21 |
+| [#8034](https://github.com/kubesphere/project/issues/8034) | 集群观察员看不到日志、审计、事件查询，直连返回「拒绝访问」 | medium | `area/observability` | Leioy | 容器服务 J-21（12-08 的 J-40 同问题，按重复并入本条） |
 | [#8035](https://github.com/kubesphere/project/issues/8035) | 创建租户的名称校验请求 API group 写成 tenant.kubesphere.io，重名校验失效 | medium | `area/nexus` | yazhouio | 平台管理 J-01 |
 | [#8038](https://github.com/kubesphere/project/issues/8038) | 授予命名空间权限后，集群概览全为「-」，工作负载页全部不可用 | medium | `area/container-service` | frezes | 容器服务 J-01 |
 | [#8039](https://github.com/kubesphere/project/issues/8039) | 租户视图打开节点终端，连接失败并提示权限不足 | medium | `area/container-service` | frezes | 容器服务 J-02 |
