@@ -43,6 +43,8 @@
 - 机器 IP 段：global `172.31.18.4-6`（节点 `global-host1..3`，kubelet v1.33.13）、wuhan-host `172.31.18.7-9`、beijing-host `172.31.18.10/11/13`、wuhan-member `172.31.18.14-16`（kubelet v1.28.15）、beijing-member `172.31.18.17-19`。
 - token：`client_id / client_secret = kubesphere` 放 body。`/kapis/tenant.nexus.../tenants/{t}/resourcesnodes`、`/kapis/iam.../policies|builtinroles`、`.../fleets/{f}/clusters`；集群原生资源走 `/proxy-api/tenants/{t}/services/{s}/fleets/{f}/clusters/{c}/api/v1|apis/...`（DELETE 头可能 403 实际成功，以 re-list 为准）。
 - 存储路由陷阱：持久卷声明是 `/volumes`（不是 `/persistentvolumeclaims`）；本期不交付 `storage-utils`，卷快照 / 卷快照类菜单无入口（KSE 对应 `/volume-snapshots`、`/volume-snapshot-classes`，nexus 不迁移）。
+- **持久卷声明创建口径（2026-12-08 实机）**：「创建方式」是折叠下拉，三项 = 通过存储类创建 / 绑定已有持久卷创建 / **绑定已有 NAS 卷**（无「创建」二字）；方式一有存储类下拉（候选即集群内可用存储类）+ 访问模式下拉（RWO / ROX / RWX / RWXOP，默认 RWO）+ 卷容量滑块（默认 10Gi，刻度 0/512/1024/1536/2048Gi）；方式二只有持久卷下拉 + 「创建持久卷」入口；方式三 NFS 主机/路径、访问模式、回收机制（默认 Delete）、只读（默认否）、挂载选项、卷容量。
+- **监控图表单位不写死**：节点 / 集群监控的「磁盘吞吐量」单位随数值自动换算（实测会显示 MB/s，流量大时到 GB/s，小时为 KB/s），用例不绑定单一单位，写「随数值大小自动换算」或列可选单位。
 - 浏览器取证：headless Chrome `--remote-debugging-port=N --user-data-dir=D:/tmp/...`（Bash 后台起，收尾必跑 `tools/kse_probe/stop-chrome.ps1 -Profile nexus-chrome -Port N`）；shadow DOM 用 `__deep`，隐藏菜单查 `opacity`，菜单需真实鼠标点击（`element.click()` 无效）。
 - GitHub 私有库走 `mcp__github-pat__*`；`mcp__github__issue_write` 会弹交互表单（改 Type 等需用户点 Submit），不是直接 PATCH。
 
