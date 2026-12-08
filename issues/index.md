@@ -40,8 +40,10 @@
 | [#8040](https://github.com/kubesphere/project/issues/8040) | 租户按地域分配资源后，资源范围为空、租户管理员无可用资源 | medium | `area/nexus` | frezes | 平台管理 J-04 |
 | [#8041](https://github.com/kubesphere/project/issues/8041) | 租户管理员列表与分配弹窗的状态显示「活跃」，与平台用户的「正常」不一致 | low | `area/nexus` | donniean | 平台管理 J-02 |
 | [#8042](https://github.com/kubesphere/project/issues/8042) | 项目目录右栏空态说明写「查看项目资料」，用例与设计稿为「查看项目资源」 | low | `area/nexus` | donniean | 平台管理 J-03 |
+| [#8052](https://github.com/kubesphere/project/issues/8052) | 租户管理员在仅成员身份的租户里看不到容器服务，提示却说「此服务尚未启用」 | medium | `area/iam` | Leioy | 容器服务 J-61 |
+| [#8053](https://github.com/kubesphere/project/issues/8053) | 用户改为「租户管理员」后，租户管理各页加载失败、容器服务置灰、成员列表角色仍显示「普通用户」 | high | `area/iam` | frezes | 容器服务 J-62 |
 
-共 29 条：high 6、medium 16、low 7。
+共 31 条：high 7、medium 17、low 7。
 
 ## 维护方式
 

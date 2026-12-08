@@ -34,11 +34,13 @@
 ## 体量
 
 - 全目录 3040 条 / 59 文件：容器服务 902（16）、平台管理 324（13）、CICD 616（10）、镜像 659（10）、巡检 371（6）、可观测 168；接口 161（11 tag）。容器服务 / 平台管理规划已冻结。存储 49 条 / 3 个 H2（持久卷声明 23、持久卷 12、存储类 14）。
+- **主机与集群管理（host_management，2026-12-08 规划）**：计划 `cases/global/主机管理-用例编排计划.md`，3 文件 / 3 H2 / 165 条（主机管理 90、生命周期管理 63、已纳管集群追加 12），P0 0；交付后容器服务 18 文件 / 1067 条。左栏拆【主机管理】+【集群管理】（已纳管集群 / 生命周期管理），后者 tooltip「仅用于管理自建集群」；**「已纳管集群」是存量页（20 条，实机 8 列）只追加编辑信息，不重写**。设计稿 69 张已入库 `c8cc7ba`；需求文档仍是 kubekey v4 旧提案，冲突按设计稿（检查连接 / 批量更换区域 / CSV 导入 / 规格自动探测 / 奇数约束 / kubeconfig 均需求所无）；**导入集群设计稿无入口 → 本轮不写**。
 
 ## 环境与 API
 
 - nexus `http://172.31.18.4:31880`；租户 `qs-tenant` / `xpc`；地域 `region-wuhan` / `region-beijing`；集群 `host`、`beijing-member`、`wuhan-host`、`wuhan-member`；账号 8 个 `qs-*` + `qs-tenant`，密码 `P@88w0rd`。**租户级** `qs-k8s*`（`pol-ns-*` 绑 3 个 ns）与**项目级** `qs-pro*`（仅 order-service）不可混用。
-- KSE 对照 console：region-wuhan `http://172.31.18.7:30880`、region-beijing `http://172.31.18.10:30880`（admin / `P@88w0rd`），用于核对 nexus 缺哪些集群侧入口。
+- KSE 对照 console：region-wuhan `http://172.31.18.7:30880`、region-beijing `http://172.31.18.10:30880`（admin / `P@88w0rd`），用于核对 nexus 缺哪些集群侧入口。**global 集群自带 console `http://172.31.18.4:30880`**（同一套 admin 账号），nexus 自身组件（`kubesphere-nexus-system` 的 apiserver / console / controller-manager / services-museum）只在这个集群，取镜像 tag 走它，不要在 fleet 里找。
+- 机器 IP 段：global `172.31.18.4-6`（节点 `global-host1..3`，kubelet v1.33.13）、wuhan-host `172.31.18.7-9`、beijing-host `172.31.18.10/11/13`、wuhan-member `172.31.18.14-16`（kubelet v1.28.15）、beijing-member `172.31.18.17-19`。
 - token：`client_id / client_secret = kubesphere` 放 body。`/kapis/tenant.nexus.../tenants/{t}/resourcesnodes`、`/kapis/iam.../policies|builtinroles`、`.../fleets/{f}/clusters`；集群原生资源走 `/proxy-api/tenants/{t}/services/{s}/fleets/{f}/clusters/{c}/api/v1|apis/...`（DELETE 头可能 403 实际成功，以 re-list 为准）。
 - 存储路由陷阱：持久卷声明是 `/volumes`（不是 `/persistentvolumeclaims`）；本期不交付 `storage-utils`，卷快照 / 卷快照类菜单无入口（KSE 对应 `/volume-snapshots`、`/volume-snapshot-classes`，nexus 不迁移）。
 - 浏览器取证：headless Chrome `--remote-debugging-port=N --user-data-dir=D:/tmp/...`（Bash 后台起，收尾必跑 `tools/kse_probe/stop-chrome.ps1 -Profile nexus-chrome -Port N`）；shadow DOM 用 `__deep`，隐藏菜单查 `opacity`，菜单需真实鼠标点击（`element.click()` 无效）。
@@ -65,7 +67,7 @@
   - 不写「其他信息」；账号密码不进正文，只写账号名；风格简洁不 AI 化（现象一句话、步骤 2-3 行、不做 1/2/3 排比、不写推测性结论）。
 - 标签 `kind/bug` + `priority/low|medium|high` + `area/*`（新增 `area/<英文短名>` 用 `ededed` 灰色）；Projects v2 写不了（PAT 缺 project scope，GraphQL INSUFFICIENT_SCOPES），issue 一律 No projects，由用户手加；标题不加【Bug】前缀。
 - Assignees 按组件维护人（完整表见 `cases/global/执行记录/README.md`「Assignees 约定」）。姓名 → GitHub：张军豪 `frezes`、安冬奕 `donniean`、胡亚洲 `yazhouio`、严琰 `Leioy`、向军涛 `junotx`、石永红 `stoneshi-yunify`、刘健 `redscholar`、王翼飞 `yieldfly`、张鹏 `Gentleelephant`、雷万钧 `wanjunlei`、孔玮 `wayne17521`。谢洋已离职 → DevOps 后端 `Gentleelephant`（`stoneshi-yunify` 辅助）；dmp 不再维护、不分配。nexus 控制台框架类（平台管理 / 租户 / 项目 / 访问策略 / 成员）：权限相关前端 `Leioy` 后端 `frezes`，其余功能与渲染前端 `donniean` 后端 `frezes`。
-- 已推：`#8003` 403 被吞成空数据（donniean）、`#8004` 创建租户「按地域」0 地域（frezes）、`#8005` 集群概览无监控数据（donniean）、`#8006` 容器服务显示英文（donniean）、`#8007` 访问策略 `cluster-authenticated not found`（frezes）、`#8008` 已纳管集群供应商为空（frezes）、`#8009` 节点批量勾选无操作项（donniean）、`#8038` 命名空间级角色拿不到命名空间列表（18 用例）、`#8039` 租户视图终端连不上容器（节点 + 容器组同源）。
+- 已推：`#8003` 403 被吞成空数据（donniean）、`#8004` 创建租户「按地域」0 地域（frezes）、`#8005` 集群概览无监控数据（donniean）、`#8006` 容器服务显示英文（donniean）、`#8007` 访问策略 `cluster-authenticated not found`（frezes）、`#8008` 已纳管集群供应商为空（frezes）、`#8009` 节点批量勾选无操作项（donniean）、`#8038` 命名空间级角色拿不到命名空间列表（18 用例）、`#8039` 租户视图终端连不上容器（节点 + 容器组同源）、`#8052` 租户管理员在仅成员身份租户看不到容器服务却提示「未启用」（J-61，Leioy）、`#8053` 改角色为租户管理员后租户管理各页加载失败 + 容器服务置灰 + 成员角色仍「普通用户」（J-62，frezes，同一根因：只落 globalrole 不落 tenantrole / granted-tenants）。
 - 版本每天实拉一次，不沿用旧值：`/kapis/version`（平台 apiserver）、`/api/v1/nodes` → `status.nodeInfo.kubeletVersion`、`/apis/apps/v1/namespaces/kubesphere-nexus-system/deployments` → 四个 deploy 的 image（`ks-nexus-apiserver` / `ks-nexus-console` / `ks-nexus-controller-manager` / `services-museum`）。
 - 截图走公众号图床代理：`http://139.198.112.87:32069`，path 与微信官方一致（`/cgi-bin/token`、`/cgi-bin/media/uploadimg`，multipart 字段 `media`）；凭据不入库，存于 `.workbuddy/tmp/memory-archive-2026-12/MEMORY.md`。正文写 `![](mmbiz地址)`，GitHub 自动转 `camo.githubusercontent.com`。
 - GitHub 页面改 issue 正文：body 右上 `⋯` → Edit → 底部 `Save`（新版无 Update comment）。
