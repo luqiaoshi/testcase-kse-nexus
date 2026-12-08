@@ -54,7 +54,7 @@
 - 删除约束：租户不拦截不级联（缺陷）；项目 / 资源组有子级不带 cascade 返 409；用户 / 用户组删除会清理关系。
 - 「项目」≠「命名空间」：命名空间 = 集群 ns + `NamespaceProjection` + 租户目录条目；项目 = `Project`（与资源组 1:1、可挂 `parentProject`、`members` 存用户名数组且须先是租户成员），建项目不自动生成集群 ns。
 - 镜像服务三层授权（平台投放 → 资源组 → 访问策略）；巡检仅 `cluster-inspector` 一档 ⇒ 权限两极；平台同步见 `tools/platform_sync/` 与 `platform-mapping.md`。
-- **KubeConfig（容器服务）口径（2026-12-07 用户确认）**：四档可见范围 — 普通用户只见自己；项目管理员 = **Project managers**（本人 + 本项目普通用户 + 同级 managers，**不是**命名空间级 admin）；租户管理员 = 本人 + 租户普通用户 + 同级租户管理员；全局管理员 = 全部用户；**创建只能给自己**（弹窗无创建者字段）。页面为集群级、路由**无 tenants 段**（`/services/container-service/fleets/{f}/clusters/{c}/kubeconfigs`），搜索字段 / 条件标签 / 列表列三处统一「**创建者**」，状态含「已过期」，「**即将到期**」= 剩余 < 30 天（派生徽标，不落 phase），编辑**只能改别名 / 描述**（server 不可改，需求原文以界面为准）。
+- **KubeConfig（容器服务）口径（2026-12-07 用户确认）**：四档可见范围 — 普通用户只见自己；项目管理员 = **Project managers**（本人 + 本项目普通用户 + 同级 managers，**不是**命名空间级 admin）；租户管理员 = 本人 + 租户普通用户 + 同级租户管理员；全局管理员 = 全部用户；**创建只能给自己**（弹窗无创建者字段）。页面为集群级、路由**无 tenants 段**（`/services/container-service/fleets/{f}/clusters/{c}/kubeconfigs`），搜索字段 / 条件标签 / 列表列三处统一「**创建者**」，状态含「已过期」，「**即将到期**」= 剩余 < 30 天（派生徽标，不落 phase），编辑**只能改别名 / 描述**（server 不可改，需求原文以界面为准）。**2026-12-08 实测补三条**：①本环境 `ks-apiserver` 未配 `publicAPIServer` ⇒ Server 留空创建被后端拒（`detected default server is cluster-internal`），样本一律手填 `https://172.31.18.14:6443`（G-26 缺口）；②每账号上限 **10 条** `userkubeconfig`，第 11 条 403 且界面静默；③下载文件**含真实 token，`curl` 可 200 访问 apiserver**，删除对象后同 token 立即 401（页面「不含有效凭证」的提示是错的）；另：状态筛选项只有 正常 / 创建中 / 失败 / 已过期（**无删除中**）、名称搜索**也匹配别名**、「即将到期」边界实测含 30 天整（≤ 30 天）。
 
 ## issue 提交流水线（2026-12-08 从旧工作区 `kubesphere-issue` 迁入）
 
