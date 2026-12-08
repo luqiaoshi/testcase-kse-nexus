@@ -43,8 +43,9 @@
 | [#8052](https://github.com/kubesphere/project/issues/8052) | 租户管理员在仅成员身份的租户里看不到容器服务，提示却说「此服务尚未启用」 | medium | `area/iam` | Leioy | 容器服务 J-61 |
 | [#8053](https://github.com/kubesphere/project/issues/8053) | 用户改为「租户管理员」后，租户管理各页加载失败、容器服务置灰、成员列表角色仍显示「普通用户」 | high | `area/iam` | frezes | 容器服务 J-62 |
 | [#8058](https://github.com/kubesphere/project/issues/8058) | 切换每页显示条数后页码不回第 1 页，仍停在原数据位置 | medium | `area/container-service` | yazhouio | 容器服务 J-26 |
+| [#8059](https://github.com/kubesphere/project/issues/8059) | 容器表单「容器端口」留空仍可提交，创建出的工作负载端口被丢弃 | medium | `area/container-service` | donniean | 容器服务 J-20 |
 
-共 32 条：high 7、medium 18、low 7。
+共 33 条：high 7、medium 19、low 7。
 
 ## 维护方式
 
