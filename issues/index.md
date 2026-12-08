@@ -52,8 +52,9 @@
 | [#8066](https://github.com/kubesphere/project/issues/8066) | 服务没有就绪后端端点时，详情页整页「页面加载失败。」，重试无法恢复 | high | `area/container-service` | yazhouio | 容器服务 J-77 |
 | [#8067](https://github.com/kubesphere/project/issues/8067) | Event Query 四个条件框的说明写成了「搜索容器日志」，和查的事件对不上 | low | `area/observability` | donniean | 英文词条复核（无关联用例） |
 | [#8068](https://github.com/kubesphere/project/issues/8068) | 自定义监控两个页签的英文名与左栏「Cluster Monitoring」重名 | low | `area/observability` | yazhouio | 英文词条复核（无关联用例） |
+| [#8069](https://github.com/kubesphere/project/issues/8069) | 英文态「创建时间」列名大小写不统一 | low | `area/container-service` | donniean | 英文词条复核（无关联用例） |
 
-共 45 条：high 9、medium 25、low 11。
+共 46 条：high 9、medium 25、low 12。
 
 ## 维护方式
 
