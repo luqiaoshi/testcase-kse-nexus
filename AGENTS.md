@@ -73,11 +73,11 @@ node tools/kse_probe/dump.mjs "/clusters/<集群>/deployments"
 1. 跑 lint 到 0 错 0 警。
 2. 实质性工作（新建 / 调整用例、定口径、实测结论）**追加**到 `.workbuddy/memory/YYYY-MM-DD.md`；长期约定变更同步 `.workbuddy/memory/MEMORY.md`。
 3. 跑过用例：结果写 `cases/global/执行记录/`（命名与字段见该目录 `README.md`），发现项记同轮 `issue清单.md` 的 `J-xx`；**要提 issue 的条目直接把四段式正文写进该 J 条目**，用户 review 清单后说「推 J-xx」就直接提交 GitHub，不再单独出 pending 草稿；推送后删掉正文、只留 `已推 #80xx` 一行，并回填 `issues/index.md`。
-4. 提交：**默认不提交**，改动留在工作区，等用户 review 并明确说「提交 / 开 PR」才动 git；不再一轮一提交（历史已 270+ 条，用户要求攒批）。要走 PR 时：新分支（`docs/` / `cases/` / `fix/` 前缀）→ `mcp__github-pat__create_pull_request` → squash 合并，`main` 一条 PR 只落一条记录。提交信息中文单行 `类型: 描述`（`用例新增` / `用例调整` / `缺陷归档` / `执行记录` / `memory` / `chore`）。`.probe/`、`.tmp_*`、`repo/` 已在 `.gitignore`，不要强加。
+4. 提交：**默认不提交**，改动留在工作区，等用户 review 并明确说「提交 / 开 PR」才动 git；不再一轮一提交（历史已 270+ 条，用户要求攒批）。要走 PR 时：先把本地改动提交到当前个人分支 `dev/{账号}` → push → `mcp__github-pat__create_pull_request`，**base 填 `test/nexus-20261210`**（不是 `main`）→ squash 合并。提交信息中文单行 `类型: 描述`（`用例新增` / `用例调整` / `缺陷归档` / `执行记录` / `memory` / `chore`）。`.probe/`、`.tmp_*`、`repo/` 已在 `.gitignore`，不要强加。
 
 ## 不要做
 
-- 不直接推 `main`：所有改动走分支 + PR，遵循仓库分支保护（2026-12-09 用户定）。
+- 分支模型（2026-12-09 用户定）：`main` 是稳定线，只在节点收 —— 由仓库 owner **每 3–5 天**把 `test/nexus-20261210` 以 **merge commit** 合入（不要 squash，否则两条线立刻重新分叉）；`test/nexus-20261210` 是首版集成分支，**所有测试人员的 PR 一律以它为 base**、**squash** 合并；`dev/{账号}` 是个人开发分支。三条线都不直推（`main` 与 `test/nexus-20261210` 都开了分支保护，只收 PR），分支保护在 GitHub Settings → Branches / Rulesets（助手无该 API）。
 - 不把缺陷写进用例正文：不写「关联缺陷 #80xx」「修复前预期不成立」这类注记，缺陷只登记在 `cases/global/执行记录/` 的 issue 清单与 `issues/index.md`。用例只在「设计确实变了 / 用例本身写错」时才改，即 `用例过期`，不改是为了迁就缺陷现状（2026-12-09 用户定）。
 - 不改 `repo/`（外部仓库，改动会丢）。
 - 不改冻结文档：`cases/global/容器服务-用例规划.md`、`cases/global/容器服务-用例规划确认.md`、`cases/global/_OpenAPI解读与用例规划.md`（只允许术语同步与交付台账回填，不新增 Q 编号、不回填结论）。

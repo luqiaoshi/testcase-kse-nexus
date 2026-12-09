@@ -85,6 +85,39 @@ node dump.mjs "/clusters/<集群>/deployments"
 - **仓库路由未实现**：`/jobs`、`/cronjobs`、`/pods` 等直达可能「页面未找到」，属前端迁移未完成，不要当缺陷记。
 - 写操作只用 `qa-probe-*` 命名并立即清理。
 
-## 五、产物位置
+## 五、中英文双语标签匹配（`labels.mjs`）
+
+控制台会间歇性整页渲染成英文（容器服务偶发，见 #8006），此时按钮文案与 `aria-label` 一起变英文（`更多操作` → `More actions`、`编辑信息` → `Edit Information`）。探测脚本若只按中文文案找元素，在英文态下会直接拿到 `null`，很容易误判成「没有入口 / 点了没反应」。
+
+`labels.mjs` 把常用控件写成「中 + 英」标签组，并按 **文本 / `aria-label` / `title`** 三处一起匹配：
+
+```js
+import { connect, goto, close } from './cdp.mjs';
+import { pageLang, findRect, clickLabel } from './labels.mjs';
+
+await connect(Number(process.env.KSE_CDP_PORT || 9335));
+await goto('http://<host>:<port>/<路由>', 8000);
+
+console.log('lang:', await pageLang());      // 'zh' | 'en'，截图前自检用
+await clickLabel('moreActions');             // 更多操作 / More actions
+await clickLabel('editInfo');                // 编辑信息 / Edit Information
+console.log(await findRect('confirm'));      // 确定 / Confirm / OK
+close();
+```
+
+| 组名 | 命中文案 |
+|---|---|
+| `create` / `cancel` / `confirm` / `next` / `prev` / `save` | 创建→Create、取消→Cancel、确定→Confirm/OK、下一步→Next、上一步→Previous、保存→Save |
+| `moreActions` / `editInfo` / `editSettings` / `editYaml` / `viewYaml` / `delete` | 更多操作→More actions、编辑信息→Edit Information、编辑设置→Edit Settings、编辑 YAML→Edit YAML、查看 YAML→View YAML、删除→Delete |
+| `refresh` / `search` / `close` / `more` / `add` / `remove` | 刷新→Refresh、搜索→Search、关闭→Close、更多→More、添加→Add、移除→Remove |
+
+用法要点：
+
+- 组名传字符串（`'editInfo'`）或直接传数组（`['编辑信息','Edit Information']`）；不在表里的文案直接传字符串即可。
+- 默认取**可见的最后一个**匹配元素（弹窗里的按钮通常在 DOM 后段），要第一个就传 `{ last: false }`。
+- `labels.mjs` 里的点击同样走 `Input.dispatchMouseEvent` 真实鼠标事件，Shadow DOM 下比 `element.click()` 可靠。
+- 截图前先 `pageLang()`：返回 `en` 就重载一次再截，别把英文页当中文页取证。
+
+## 六、产物位置
 
 截图默认写 `.probe/shots/`（`.probe/` 与 `.tmp_*` 已在 `.gitignore`，**不入库**）。
