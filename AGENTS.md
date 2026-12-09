@@ -73,10 +73,12 @@ node tools/kse_probe/dump.mjs "/clusters/<集群>/deployments"
 1. 跑 lint 到 0 错 0 警。
 2. 实质性工作（新建 / 调整用例、定口径、实测结论）**追加**到 `.workbuddy/memory/YYYY-MM-DD.md`；长期约定变更同步 `.workbuddy/memory/MEMORY.md`。
 3. 跑过用例：结果写 `cases/global/执行记录/`（命名与字段见该目录 `README.md`），发现项记同轮 `issue清单.md` 的 `J-xx`；**要提 issue 的条目直接把四段式正文写进该 J 条目**，用户 review 清单后说「推 J-xx」就直接提交 GitHub，不再单独出 pending 草稿；推送后删掉正文、只留 `已推 #80xx` 一行，并回填 `issues/index.md`。
-4. 提交：中文单行 `类型: 描述`（`用例新增` / `用例调整` / `缺陷归档` / `执行记录` / `memory` / `chore`）。`.probe/`、`.tmp_*`、`repo/` 已在 `.gitignore`，不要强加。
+4. 提交：**默认不提交**，改动留在工作区，等用户 review 并明确说「提交 / 开 PR」才动 git；不再一轮一提交（历史已 270+ 条，用户要求攒批）。要走 PR 时：新分支（`docs/` / `cases/` / `fix/` 前缀）→ `mcp__github-pat__create_pull_request` → squash 合并，`main` 一条 PR 只落一条记录。提交信息中文单行 `类型: 描述`（`用例新增` / `用例调整` / `缺陷归档` / `执行记录` / `memory` / `chore`）。`.probe/`、`.tmp_*`、`repo/` 已在 `.gitignore`，不要强加。
 
 ## 不要做
 
+- 不直接推 `main`：所有改动走分支 + PR，遵循仓库分支保护（2026-12-09 用户定）。
+- 不把缺陷写进用例正文：不写「关联缺陷 #80xx」「修复前预期不成立」这类注记，缺陷只登记在 `cases/global/执行记录/` 的 issue 清单与 `issues/index.md`。用例只在「设计确实变了 / 用例本身写错」时才改，即 `用例过期`，不改是为了迁就缺陷现状（2026-12-09 用户定）。
 - 不改 `repo/`（外部仓库，改动会丢）。
 - 不改冻结文档：`cases/global/容器服务-用例规划.md`、`cases/global/容器服务-用例规划确认.md`、`cases/global/_OpenAPI解读与用例规划.md`（只允许术语同步与交付台账回填，不新增 Q 编号、不回填结论）。
 - 不编造未实测的断言：没取证就写进文件头「待执行前复核」，不要猜字段与文案。
