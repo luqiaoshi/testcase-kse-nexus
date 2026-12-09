@@ -53,8 +53,10 @@
 | [#8067](https://github.com/kubesphere/project/issues/8067) | Event Query 四个条件框的说明写成了「搜索容器日志」，和查的事件对不上 | low | `area/observability` | donniean | 英文词条复核（无关联用例） |
 | [#8068](https://github.com/kubesphere/project/issues/8068) | 自定义监控两个页签的英文名与左栏「Cluster Monitoring」重名 | low | `area/observability` | yazhouio | 英文词条复核（无关联用例） |
 | [#8069](https://github.com/kubesphere/project/issues/8069) | 英文态「创建时间」列名大小写不统一 | low | `area/container-service` | donniean | 英文词条复核（无关联用例） |
+| [#8071](https://github.com/kubesphere/project/issues/8071) | 容器水平伸缩「别名」在创建弹窗与编辑信息弹窗的校验规则不一致 | medium | `area/container-service` | donniean | `_容器服务-弹性伸缩-功能用例.md`「创建弹窗展示三步向导与基本信息字段」 |
+| [#8073](https://github.com/kubesphere/project/issues/8073) | 容器组「调度信息」的状态信息卡片单列铺满整行，与 KSE 基线两列排布不一致 | low | `area/container-service` | donniean | 容器服务 J-78（无对应用例，建议补 1 条） |
 
-共 46 条：high 9、medium 25、low 12。
+共 48 条：high 9、medium 26、low 13。
 
 ## 维护方式
 
