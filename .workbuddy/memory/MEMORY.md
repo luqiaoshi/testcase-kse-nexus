@@ -6,6 +6,7 @@
 
 - 接口用例按 `swagger.yaml` tag 分 11 类，路径写全 `/kapis/...`；功能用例按菜单一文件 `_模块-功能用例.md`，H2 = 测试集 `{主模块} · {子模块}`，子项/页签/弹窗并入同文件独立 H2。
 - 术语：统一「租户」（禁企业空间）、「项目」界面称「命名空间」（路由仍 `/projects`）、Fleet 叫「地域管理」。
+- **「租户空间管理」双重含义（2026-12-10 用户裁决，全站统一）**：平台侧菜单 `【平台管理】-【租户空间管理】`（原「租户管理」，2026-12-10 更名）与租户侧左栏模块 `【租户空间管理】-【项目管理/成员管理/资源组/访问策略】` 同名，用例靠「平台管理」前缀区分。功能用例文件已改名 `_全局管理员-租户空间管理-功能用例.md`；**接口用例文件 `_租户管理-测试用例.md` 与 swagger tag「Tenant Management」保留旧名不改**（接口按 tag 分类，冻结核对表里「接口 租户管理」亦保留）。角色名「租户管理员」不改。
 - 可观测按来源拆 3 文件（监控/日志/告警）；扩展菜单按扩展单开，唯一例外 `storage-utils`（本期不交付卷快照及扩展项，存储只有 持久卷声明/持久卷/存储类 3 个测试集）。
 
 ## 角色与入口
@@ -26,7 +27,7 @@
 
 ## 执行记录与 issue
 
-- `cases/global/执行记录/{模块}-{日期}[-r2]-执行记录.md` + 同轮 `issue清单.md`；六列 条数/通过/失败/阻塞/跳过/未执行，五态见该目录 README。
+- 执行记录三层（2026-12-10 改）：`issue清单/{模块}.md`（待推活清单，固定 7 个文件：容器服务/平台管理/CICD/镜像服务/巡检服务/可观测性/接口，按模块分防多会话冲突）+ `归档/{YYYY-MM}/`（执行记录与历史清单整批移入、只读）+ `attachments/`。已推全部移出、只在 `issues/index.md` 一行（含「发现轮次」列，消解 J 编号跨轮重复）；不推的留「已裁决不推」短表防重提。执行记录六列 条数/通过/失败/阻塞/跳过/未执行，五态见该目录 README。
 - J-xx 不复用；类型 缺陷/用例过期/环境限制/待确认；状态 `待推`/`待裁决`/`不推`/`已推 #80xx`。待推正文四段式直接写在清单里，推送后删正文留一行；**唯一提交触发词是「推 issue-N」**。
 - 上游失败或前置未就绪 → 下游标**阻塞**（写原因 + 上游用例 ID/缺陷号），不改用例正文。
 
@@ -38,8 +39,8 @@
 
 ## 体量
 
-- 全目录 3126 条 / 61 文件：容器服务 1055（18）、平台管理 324（13）、CICD 616（10）、镜像 659（10）、巡检 371（6）、可观测 168；接口 161（11 tag）。容器服务/平台管理规划已冻结，存储 49 条。
-- 主机管理（2026-12-08 规划，计划 `cases/global/主机管理-用例编排计划.md`）：165 条 —— 主机管理 90 + 生命周期管理 63 已交付，已纳管集群 12 条待交付（T04），全部交付后容器服务 1067 条。左栏拆【主机管理】+【集群管理】（已纳管集群/生命周期管理），「已纳管集群」是存量页只追加编辑信息。出范围：导入已有集群/补录信息（M4）、主机别名描述（M6）。**host_management 未部署**（无 `host.nexus` APIService、无 Host CRD、`/kapis/host.../hosts` 404）⇒ 整批阻塞，另缺 SSH 凭据与物理机（G-23/24/25）。冲突裁决顺序 = 11-23 会议 > 设计稿 > 项目约定 > 需求 > 实机 > KSE。
+- 全目录 3126 条 / 61 文件：容器服务 1074（18，2026-12-10 实计）、平台管理 324（13）、CICD 616（10）、镜像 659（10）、巡检 371（6）、可观测 168；接口 161（11 tag）。容器服务/平台管理规划已冻结，存储 49 条。
+- 主机管理（2026-12-08 规划，计划 `cases/global/主机管理-用例编排计划.md`）：165 条 —— 主机管理 90 + 生命周期管理 63 已交付，已纳管集群 12 条待交付（T04），全部交付后容器服务 1067 条。左栏拆【主机管理】+【集群管理】（已纳管集群/生命周期管理），「已纳管集群」是存量页只追加编辑信息。出范围：导入已有集群/补录信息（M4）、主机别名描述（M6）。**host_management 已部署**（2026-12-10 实测：APIService/CRD group 名是 `hostmanagement` 不是 `host`，`/apis/hostmanagement.nexus.kubesphere.io/v1alpha1/hosts` 200，样本 Host `addnode-1`；页面 `/services/container-service/fleets/{f}/hosts` 与 `/lifecycle` 可用；`qs-tenant` 访问两页仍是「拒绝访问」J-83/#8084 未修，11 台云服务器 M1–M11 已就绪见当日日志）。冲突裁决顺序 = 11-23 会议 > 设计稿 > 项目约定 > 需求 > 实机 > KSE。
 
 ## 环境与 API
 
@@ -57,6 +58,7 @@
 
 - 概览「基本信息」只三项（供应商/K8s 版本/KubeSphere 版本），无集群可见性、无 kubectl/kubeconfig 工具块（原 Q109 作废，不记缺陷）。
 - 分页全站 10/20/50/100 + 总数 + 页码；平台管理漏斗需回车，容器服务状态/存储类型列头有漏斗。
+- **名称列通用显示约定（2026-12-09 用户口径，全站同款）**：列表第一行「别名（名称）」（无别名时只显示名称），第二行是**描述**；别名与描述都没配时第一行只有名称、第二行显示 `-`。详情页头反序为「名称（别名）」+ 第二行描述 —— 次序差异不算问题，别据需求文档的 `名称(别名)` 记缺陷。
 - 名称唯一性：工作负载前端拦截、模板末步后端判、HPA 409、字典类提交时失败；搜索「名称」只匹配名称。
 - 删除约束：租户不拦截不级联（缺陷）；项目/资源组有子级无 cascade 返 409；用户/用户组删除会清理关系。
 - 「项目」≠「命名空间」：命名空间 = ns + `NamespaceProjection` + 租户目录条目；项目 = `Project`（与资源组 1:1、可挂 `parentProject`、`members` 存租户成员用户名），建项目不自动生成 ns。
@@ -64,12 +66,12 @@
 - nexus 术语改写（写用例按 nexus 实机文案）：IP 池第 8 列 KSE `NAT outgoing` → **「出站 NAT」**，行菜单「编辑 Overlay 模式」→ **「编辑封装模式」**（列名仍叫「Overlay 模式」），菜单「编辑 yaml」→「编辑 YAML」；IP 池编辑 YAML 弹窗底部为「取消 / 保存」。网关列表访问地址与监听器均为**静态文本，点击不跳转**（chip 为 `span.tag-content`，无 `A`）。
 - **深色操作条必须点右侧 ✓ 才提交**：语言切换弹窗、配置字典/保密字典「添加数据」子视图都是「确定」常态 `width=0`，只有点深色条右端的 ✓ 才生效（点 ✕ 或直接关闭 = 放弃），这两处交互在 12-07 造成 17 条假失败。
 - 镜像服务三层授权（平台投放→资源组→访问策略）；巡检仅 `cluster-inspector` 一档；平台同步见 `tools/platform_sync/`。
-- KubeConfig：四档可见范围（普通用户=自己；项目管理员=Project managers；租户管理员=本人+租户普通用户+同级；全局=全部），创建只能给自己，路由无 tenants 段，三处统一「创建者」，即将到期 = ≤30 天；12-08 实测 Server 需手填 `https://172.31.18.14:6443`（publicAPIServer 未配）、每账号上限 10 条、下载文件含真实 token。
+- KubeConfig：四档可见范围（普通用户=自己；项目管理员=Project managers；租户管理员=本人+租户普通用户+同级；全局=全部），创建只能给自己，路由无 tenants 段，三处统一「创建者」，即将到期 = ≤30 天；12-08 实测 Server 需手填 `https://172.31.18.14:6443`（publicAPIServer 未配）、每账号上限 10 条、下载文件含真实 token。**集群观察者档（12-09 用户定）**：`cluster-viewer` 也可创建自己的对象（用于发给他人），凭证为**集群级只读**（读全 200、写删 403，仅一条 cluster-viewer ClusterRoleBinding）；该账号前端可能无容器服务入口（直达 404），断言走接口直连。⚠ 实测只读账号能下载**他人**（含 admin）的 kubeconfig 且 token 具管理员能力 → J-86 权限升级（待推）。
 
 ## issue 提交流水线
 
 - 目标库 `kubesphere/project`（中文），内置 github MCP 返回 404，只走 `mcp__github-pat__*`；`type` 用 `PATCH` 设 Bug。
 - 正文四段式 `###`：发生了什么 / 您期望发生什么 / 我们如何复现问题 / KubeSphere版本（镜像命令块，当天实拉）；不写其他信息、不写账号密码、简洁不 AI 化。
-- 标签 `kind/bug` + `priority/*` + `area/*`（新 area 用 `ededed`）；Projects v2 写不了（PAT 缺 scope）；标题不加【Bug】前缀。
-- Assignees 全表见 `cases/global/执行记录/README.md`：张军豪 `frezes`、安冬奕 `donniean`、胡亚洲 `yazhouio`、严琰 `Leioy`、向军涛 `junotx`、石永红 `stoneshi-yunify`、刘健 `redscholar`、王翼飞 `yieldfly`、张鹏 `Gentleelephant`、雷万钧 `wanjunlei`、孔玮 `wayne17521`；谢洋已离职 → `Gentleelephant`。nexus 控制台框架类：权限前端 `Leioy` 后端 `frezes`，其余前端 `donniean` 后端 `frezes`。
+- 标签 `kind/bug` + `priority/*` + `area/*`（新 area 用 `ededed`）；**主机管理相关 issue 用 `area/host-management`**（2026-12-09 用户口径，仓库已有该 label）；Projects v2 写不了（PAT 缺 scope）；标题不加【Bug】前缀。
+- Assignees 全表见 `cases/global/执行记录/README.md`：张军豪 `frezes`、安冬奕 `donniean`、胡亚洲 `yazhouio`、严琰 `Leioy`、向军涛 `junotx`、石永红 `stoneshi-yunify`、刘健 `redscholar`、王翼飞 `yieldfly`、张鹏 `Gentleelephant`、雷万钧 `wanjunlei`、孔玮 `wayne17521`；谢洋已离职 → `Gentleelephant`。**取人以 cwiki《KubeSphere Nexus 进度跟踪》（pageId=276711227）的 4.5.0 任务分工为准**（2026-12-09 用户定，页面类缺陷走这张，组件自身行为才走企微《模块维护者安排》）：三层架构与容器服务适配 = 后端 `frezes`、前端 `donniean`/`yazhouio`/`Leioy`；**KubeConfig = 后端 `junotx`、前端尉进军 `weijinjun`/`Leioy`（本轮前端三条挂 `Leioy`）**；CI/CD = `Gentleelephant` + 涂路平/李坤；制品仓库 = `redscholar` + 杨家磊/尉进军；主机管理 = `redscholar` + `Leioy`；可观测性 = `junotx` + `yazhouio`/`donniean`；巡检 = `stoneshi-yunify` + `yazhouio`；平台审计 = `Gentleelephant`；公告站内信 = `wanjunlei`；文档中心 = `stoneshi-yunify` + 孔玮。
 - 已推清单见 `issues/index.md`（不在本文件重复）；截图走公众号图床代理 `http://139.198.112.87:32069`，凭据在 `.workbuddy/tmp/memory-archive-2026-12/MEMORY.md`（gitignore）。
