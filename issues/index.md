@@ -65,10 +65,12 @@
 | [#8082](https://github.com/kubesphere/project/issues/8082) | 租户「配置资源范围」弹窗的「主机管理」页签为空，无法给租户投放主机资源 | medium | `area/host-management` | frezes | 容器服务 J-81 | 容器服务-2026-12-09 |
 | [#8083](https://github.com/kubesphere/project/issues/8083) | 集群侧用户进入容器服务，左栏显示本应隐藏的主机管理与生命周期管理入口 | medium | `area/host-management` | Leioy | 容器服务 J-82 | 容器服务-2026-12-09 |
 | [#8084](https://github.com/kubesphere/project/issues/8084) | 租户访问主机管理 / 生命周期管理页面，接口返回 403，页面显示「资源加载失败」 | medium | `area/host-management` | redscholar | 容器服务 J-83 | 容器服务-2026-12-09 |
-| [#8089](https://github.com/kubesphere/project/issues/8089) | KubeConfig 过期后已下发的凭证不是即时失效，实测延迟 1–4 分钟 | medium | `area/container-service` | junotx | 容器服务 J-84 | 容器服务-2026-12-09 |
+| [#8089](https://github.com/kubesphere/project/issues/8089) | KubeConfig 过期后已下发的凭证不是即时失效，实测延迟约 1 分钟 | medium | `area/container-service` | junotx | 容器服务 J-84 | 容器服务-2026-12-09 |
 | [#8090](https://github.com/kubesphere/project/issues/8090) | 集群观察者可下载他人（含全局管理员）的 kubeconfig，构成权限升级 | high | `area/container-service` | junotx | 容器服务 J-86 / `_容器服务-KubeConfig`「只读角色不可下载他人创建的凭证」 | 容器服务-2026-12-09 |
+| [#8102](https://github.com/kubesphere/project/issues/8102) | 主机管理列表「连接状态」取值超出设计稿，没有「正常」状态 | low | `area/host-management` | Leioy | 容器服务 J-87 / `_容器服务-主机管理` A3 | 容器服务-2026-12-10 |
+| [#8103](https://github.com/kubesphere/project/issues/8103) | 主机管理列表「连接状态」列头只提供排序，无法按状态筛选 | medium | `area/host-management` | Leioy | 容器服务 J-88 / `_容器服务-主机管理` B6 | 容器服务-2026-12-10 |
 
-共 59 条：high 9、medium 30、low 20。
+共 63 条：high 10、medium 32、low 21。
 
 ## 维护方式
 
