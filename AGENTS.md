@@ -19,7 +19,7 @@ cases/global/*-用例编排计划.md      ← 模块级编排计划（CICD / 镜
 cases/global/接口用例/              ← 接口用例，按 swagger tag 分 11 类（已交付，只追溯）
 cases/global/执行环境参数.md        ← 占位符公共表
 issues/index.md                     ← 缺陷索引（正文与状态都在 kubesphere/project，本仓库不跟状态）
-cases/global/执行记录/              ← 执行记录三层：`issue清单/{模块}.md`（待推活清单，7 个固定文件）+ `归档/{YYYY-MM}/`（执行记录与历史清单，只读）+ `attachments/`；格式与标签 / Assignee / 环境实值见该目录 README
+cases/global/执行记录/              ← 执行记录三层：`issue清单/{模块}.md`（待推活清单，7 个固定文件）+ `归档/{YYYY-MM}/`（执行记录与历史清单，只读）+ `attachments/`（截图，**不入 git**，只本地留存供提 issue 上传）；格式与标签 / Assignee / 环境实值见该目录 README
 tools/kse_probe/                    ← headless 浏览器取证（登录 / 截图 / 结构 dump）
 runs/README.md                      ← 已废弃（2026-12-04 迁至 cases/global/执行记录/），仅留迁移说明
 spec/swagger.yaml                   ← 接口定义

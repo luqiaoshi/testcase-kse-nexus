@@ -5,6 +5,9 @@
 /.probe/
 /.tmp_*
 
+# 执行记录截图（仅本地产物，用于提 issue 时上传到 GitHub user-attachments，不做版本跟踪）
+/cases/global/执行记录/attachments/
+
 # 会话临时目录
 /.workbuddy/tmp/
 

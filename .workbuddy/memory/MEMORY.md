@@ -27,7 +27,7 @@
 
 ## 执行记录与 issue
 
-- 三层：`issue清单/{模块}.md`（7 文件）+ `归档/{YYYY-MM}/`（只读）+ `attachments/`；已推只在 `issues/index.md` 一行（含「发现轮次」）。
+- 三层：`issue清单/{模块}.md`（7 文件）+ `归档/{YYYY-MM}/`（只读）+ `attachments/`（截图**不入 git**，仅本地留存，提 issue 时上传 GitHub 换 user-attachments 地址；不做审计，防仓库膨胀）；已推只在 `issues/index.md` 一行（含「发现轮次」）。
 - J-xx 不复用；类型 缺陷/用例过期/环境限制/待确认；状态 `待推`/`待裁决`/`不推`/`已推 #80xx`；唯一提交触发词「推 issue-N」。
 - 上游失败 → 下游标阻塞（写原因 + 上游用例 ID/缺陷号），不改用例正文。
 
