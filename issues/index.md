@@ -57,7 +57,7 @@
 | [#8073](https://github.com/kubesphere/project/issues/8073) | 容器组「调度信息」的状态信息卡片单列铺满整行，与 KSE 基线两列排布不一致 | low | `area/container-service` | donniean | 容器服务 J-78（无对应用例，建议补 1 条） | 容器服务-2026-12-07 |
 | [#8074](https://github.com/kubesphere/project/issues/8074) | 超出每用户 10 条 KubeConfig 配额时，失败提示直接展示后端 403 英文原文，中文界面下不可读 | low | `area/container-service` | XiaohuiSept | 容器服务 J-63（无对应用例，建议补 1 条） | 容器服务-2026-12-08 |
 | [#8077](https://github.com/kubesphere/project/issues/8077) | KubeConfig 列表「已过期」状态圆点为橙色，与设计稿的灰点不符 | low | `area/container-service` | Leioy | 容器服务 J-66 | 容器服务-2026-12-08 |
-| [#8078](https://github.com/kubesphere/project/issues/8078) | Server 地址不在 apiserver 证书 SANs 内时，下载的 kubeconfig 没有自动补 tls-server-name | medium | `area/container-service` | junotx | 容器服务 J-71 | 容器服务-2026-12-08 |
+| [#8078](https://github.com/kubesphere/project/issues/8078) | Server 地址不在 apiserver 证书 SANs 内时，下载的 kubeconfig 没有自动补 tls-server-name | medium | `area/container-service` | junotx | 容器服务 J-71（12-08） | 容器服务-2026-12-08 |
 | [#8079](https://github.com/kubesphere/project/issues/8079) | KubeConfig 编辑信息时清空别名与描述保存无效，旧值仍在 | low | `area/container-service` | Leioy | 容器服务 J-72（同现象的 #8075 已关，以本条为准） | 容器服务-2026-12-08 |
 | [#8080](https://github.com/kubesphere/project/issues/8080) | KubeConfig 名称列超长时既不显示省略号，悬浮也没有完整名称提示 | low | `area/container-service` | Leioy | 容器服务 J-68 | 容器服务-2026-12-08 |
 | [#8086](https://github.com/kubesphere/project/issues/8086) | KubeConfig 详情页「不包含有效凭证」提示与下载文件实际可用相反，需移除该文案 | low | `area/container-service` | Leioy | 容器服务 J-64 | 容器服务-2026-12-08 |
@@ -67,10 +67,17 @@
 | [#8084](https://github.com/kubesphere/project/issues/8084) | 租户访问主机管理 / 生命周期管理页面，接口返回 403，页面显示「资源加载失败」 | medium | `area/host-management` | redscholar | 容器服务 J-83 | 容器服务-2026-12-09 |
 | [#8089](https://github.com/kubesphere/project/issues/8089) | KubeConfig 过期后已下发的凭证不是即时失效，实测延迟约 1 分钟 | medium | `area/container-service` | junotx | 容器服务 J-84 | 容器服务-2026-12-09 |
 | [#8090](https://github.com/kubesphere/project/issues/8090) | 集群观察者可下载他人（含全局管理员）的 kubeconfig，构成权限升级 | high | `area/container-service` | junotx | 容器服务 J-86 / `_容器服务-KubeConfig`「只读角色不可下载他人创建的凭证」 | 容器服务-2026-12-09 |
-| [#8102](https://github.com/kubesphere/project/issues/8102) | 主机管理列表「连接状态」取值超出设计稿，没有「正常」状态 | low | `area/host-management` | Leioy | 容器服务 J-87 / `_容器服务-主机管理` A3 | 容器服务-2026-12-10 |
-| [#8103](https://github.com/kubesphere/project/issues/8103) | 主机管理列表「连接状态」列头只提供排序，无法按状态筛选 | medium | `area/host-management` | Leioy | 容器服务 J-88 / `_容器服务-主机管理` B6 | 容器服务-2026-12-10 |
+| [#8102](https://github.com/kubesphere/project/issues/8102) | 主机管理列表「连接状态」取值超出设计稿，没有「正常」状态 | low | `area/host-management` | Leioy | `_容器服务-主机管理` A3 | 容器服务-2026-12-10 |
+| [#8103](https://github.com/kubesphere/project/issues/8103) | 主机管理列表「连接状态」列头只提供排序，无法按状态筛选 | medium | `area/host-management` | Leioy | `_容器服务-主机管理` B6 | 容器服务-2026-12-10 |
+| [#8107](https://github.com/kubesphere/project/issues/8107) | 容器水平伸缩列表的「状态信息」浮层正文是黑字压在深色底上，长消息单行冲出浮层边界 | medium | `area/container-service` | donniean | 容器服务 J-96 / `_容器服务-弹性伸缩`「状态列区分正常与异常并查看状态信息」 | 容器服务-2026-12-11 |
+| [#8108](https://github.com/kubesphere/project/issues/8108) | 英文界面配置字典的创建 / 删除弹窗标题把 `ConfigMap` 写成 `Configmap` | low | `area/container-service` | donniean | 容器服务 J-57 | 容器服务-2026-12-07 |
+| [#8109](https://github.com/kubesphere/project/issues/8109) | 部署详情页创建容器水平伸缩时，基本信息未自动带出，向导样式与 KSE 不一致 | medium | `area/container-service` | donniean | 容器服务 J-97 / `_容器服务-弹性伸缩`「部署详情快捷入口打开当前工作负载的策略面板」 | 容器服务-2026-12-11 |
+| [#8110](https://github.com/kubesphere/project/issues/8110) | 英文界面容器水平伸缩列表里「当前」值的冒号是中文全角 | low | `area/container-service` | donniean | 容器服务 J-58 | 容器服务-2026-12-07 |
+| [#8111](https://github.com/kubesphere/project/issues/8111) | 项目管理员在项目内创建访问策略：服务名称显示英文，子资源类型选「命名空间」后资源树加载失败 | high | `area/nexus` | frezes | 平台管理 J-08 / `_租户-项目管理` tc-p1「配置策略规则后项目内创建策略成功」 | 平台管理-2026-12-11 |
+| [#8112](https://github.com/kubesphere/project/issues/8112) | 撤销主机投放不生效：从「配置资源范围」移除主机后，租户的主机管理列表仍显示该主机 | medium | `area/host-management` | redscholar | 容器服务 J-98 / `_容器服务-主机管理`「取消投放后该主机不再出现」 | 容器服务-2026-12-11 |
+| [#8113](https://github.com/kubesphere/project/issues/8113) | 项目详情页删除项目成功后，页面同时弹出「项目已删除」与 NotFound 404 错误提示 | medium | `area/nexus` | donniean | 平台管理 J-09 / `_租户-项目管理` tc-p2「详情页「操作」菜单删除项目」 | 平台管理-2026-12-12 |
 
-共 63 条：high 10、medium 32、low 21。
+共 69 条：high 11、medium 35、low 23。
 
 ## 维护方式
 
