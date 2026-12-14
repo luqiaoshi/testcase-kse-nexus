@@ -76,8 +76,11 @@
 | [#8111](https://github.com/kubesphere/project/issues/8111) | 项目管理员在项目内创建访问策略：服务名称显示英文，子资源类型选「命名空间」后资源树加载失败 | high | `area/nexus` | frezes | 平台管理 J-08 / `_租户-项目管理` tc-p1「配置策略规则后项目内创建策略成功」 | 平台管理-2026-12-11 |
 | [#8112](https://github.com/kubesphere/project/issues/8112) | 撤销主机投放不生效：从「配置资源范围」移除主机后，租户的主机管理列表仍显示该主机 | medium | `area/host-management` | redscholar | 容器服务 J-98 / `_容器服务-主机管理`「取消投放后该主机不再出现」 | 容器服务-2026-12-11 |
 | [#8113](https://github.com/kubesphere/project/issues/8113) | 项目详情页删除项目成功后，页面同时弹出「项目已删除」与 NotFound 404 错误提示 | medium | `area/nexus` | donniean | 平台管理 J-09 / `_租户-项目管理` tc-p2「详情页「操作」菜单删除项目」 | 平台管理-2026-12-12 |
+| [#8114](https://github.com/kubesphere/project/issues/8114) | 租户成员管理-用户组列表与详情不显示所属项目，租户级与项目用户组混排无法区分 | medium | `area/nexus` | donniean | 平台管理 J-10 / `_租户-成员管理` tc-p1「用户组列表渲染正确」 | 平台管理-2026-12-12 |
+| [#8115](https://github.com/kubesphere/project/issues/8115) | 登录态超时后在页面内切页不跳登录页，只显示「无法加载可选的地域。」 | medium | `area/nexus` | Leioy | 平台管理 J-13 / 无对应用例（建议补 1 条「登录态失效后继续操作应跳转登录页」） | 平台管理-2026-12-13 |
+| [#8116](https://github.com/kubesphere/project/issues/8116) | 登录态无法续期时接口返回 500（响应体 code 为 401），通用的重新登录处理无法生效 | medium | `area/nexus` | frezes | 平台管理 J-14 / 无对应用例（与 J-13 同源：J-13 前端不跳转，本条后端状态码给错） | 平台管理-2026-12-13 |
 
-共 69 条：high 11、medium 35、low 23。
+共 73 条：high 11、medium 39、low 23。
 
 ## 维护方式
 
