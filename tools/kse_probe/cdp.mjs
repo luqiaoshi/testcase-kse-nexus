@@ -1,10 +1,12 @@
 // Minimal CDP client using Node's built-in WebSocket
 let seq = 0;
 let ws;
+let lastPort = 9222;
 const pending = new Map();
 const handlers = new Map();
 
 export async function connect(port = 9222) {
+  lastPort = port;
   const list = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   let target = list.find(t => t.type === 'page');
   if (!target) throw new Error('no page target');
@@ -23,7 +25,13 @@ export async function connect(port = 9222) {
       if (list) list.forEach((cb) => { try { cb(m.params); } catch (e) {} });
     }
   };
+  ws.onclose = () => { /* 下次 send 时按需重连 */ };
   return target;
+}
+
+async function ensureWs() {
+  if (ws && ws.readyState === 1) return;
+  await connect(lastPort);
 }
 
 export function on(method, cb) {
@@ -32,7 +40,8 @@ export function on(method, cb) {
   handlers.set(method, list);
 }
 
-export function send(method, params = {}) {
+export async function send(method, params = {}) {
+  await ensureWs();
   const id = ++seq;
   return new Promise((res, rej) => {
     pending.set(id, { res, rej });

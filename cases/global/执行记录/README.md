@@ -51,7 +51,8 @@
 ## issue 清单（`issue清单/{模块}.md`）
 
 - **一个模块一个文件**，只放三类活口：`待推`（正文已就绪）/ `待裁决`（等口径）/ `待环境补齐`（环境依赖，不入 issue）。
-- 临时编号 `J-01` 起，**模块内单轮唯一、跨轮次不复用**（历史清单每轮各自从 J-01 起，同名不等于同一条），引用一律带模块名和轮次，如「容器服务 J-57（12-07）」「平台管理 J-01（12-07）」。编号一旦分配不复用、不重排。
+- 临时编号 `J-xx`，**模块内单调递增、跨轮次不复位**：下一轮从上一轮最大号 +1 继续，**不再从 `J-01` 重新起号**；文件头的「下一个可用编号」行记录当前值，分配一条就更新。引用一律带模块名和轮次，如「容器服务 J-57（12-07）」「平台管理 J-01（12-07）」。编号一旦分配不复用、不重排。
+  - 变更原因（2026-12-11）：旧规则「每轮从 J-01 起」＋活清单跨轮累积＋index 长期保留旧号，导致同模块撞号（12-08 的 J-71 与 12-10 的 J-71、12-10 的 J-87/J-88 被指标规则组复用）。存量编号**不改**（历史执行记录 / 待执行清单里全是旧引用），消歧靠「模块 + 轮次」。
 - 每条字段：编号 / 类型 / 严重度 / 关联用例 / 标签 / Assignee / 发现轮次 / 状态；正文四段式见下。
 - **要提 issue 的条目，四段式正文直接写在条目下**，不另存草稿——review 清单时一次改到位。
 - **已裁决不推**（`用例过期` / `环境限制` / 判为口径问题）在本文件「已裁决不推」表里留一行（轮次 + 编号 + 事项 + 裁决日期），防止下轮重复提，不写正文。
@@ -246,13 +247,17 @@ cwiki 分工表里 handle **尚未确认**的人：**涂路平**、**李坤**、
 - 「标题」→ issue 标题，正文 → issue body；标题不加 `【Bug】` 前缀，类型用 Type 字段表达（`PATCH /repos/kubesphere/project/issues/{n}` 带 `{"type":"Bug"}`）。
 - 标签和 Assignees 随创建一次性带上，用 PAT 通道（内置 GitHub 连接对该仓库 404，走 `github-pat` 系列）。
 - 账号密码不写进正文，只写账号名，需要时单独给研发。
-- **截图由我插入，用户不用手动传，且不碰浏览器。** GitHub API 没有附件上传接口，改走用户的**公众号图床代理**（微信 `media/uploadimg`，代理 IP 已在公众号白名单），一次 API 调用拿到图床地址，直接写进正文后创建 issue：
-  1. 取 token：`GET http://139.198.112.87:32069/cgi-bin/token?grant_type=client_credential&appid={appid}&secret={secret}`
-  2. 传图：`POST http://139.198.112.87:32069/cgi-bin/media/uploadimg?access_token={token}`，multipart 字段名 `media`，返回 `{"url":"http://mmbiz.qpic.cn/..."}`
-  3. 正文里写 `![](图床地址)`，位置在「实际结果」最后一段之后、`### 我们如何复现问题` 之前
-  4. 校验：GitHub 会把外链改写成 `camo.githubusercontent.com`，用 `POST /markdown` 取渲染后的 camo 地址再 `curl` 一次，返回 `200 image/png` 即说明研发那边能正常显示
-  - 上传用 curl 时图片路径必须给 Windows 形式（`cygpath -w`），Git Bash 的 `/tmp/...` 原生 curl 读不到。appid / appsecret 见用户私发，不写进文件。
-  - 备用方案（图床不可用时）：已登录 GitHub 的浏览器里开正文编辑器粘贴，生成 `user-attachments` 地址；只在草稿里粘贴的地址会作废（404）。
+- **截图由我插入，用户不用手动传，且不碰浏览器。** GitHub API 没有附件上传接口（`github.com/user-attachments/assets/{uuid}` 只能由网页编辑器生成，API 造不出来），所以走**青云对象存储**：`tools/oss_upload.py` 上传 → 拿公网地址写进正文 → 建 issue。
+  1. 上传：`py tools/oss_upload.py --put <本地图片> --key github-issue/{YYYY-MM}/{J-xx}/{文件名}.png`（不传 `--key` 时默认 `github-issue/{YYYY-MM}/{文件名}`）
+  2. 脚本自带校验：传完匿名 `HEAD` 一次公网地址，必须是 `200 image/png`；同时按原图宽高输出 `<img width height>` 片段
+  3. 正文里写 `<img width="N" height="N" alt="image" src="公网地址" />`（或 `![](地址)` 亦可），位置在「实际结果」最后一段之后、`### 我们如何复现问题` 之前；超长截图用 `--max-width 800` 限宽
+  4. 端到端已验（2026-12-12）：上传 → 公网 `200` → GitHub `POST /markdown` 渲染出 `camo.githubusercontent.com` 地址 → `curl` 该地址 `200 image/png` 且 MD5 与原图一致
+  - **为什么用这个解释器**：本机 `python` 是 3.13（有 Pillow、**无 boto3 且装不上**），`py` 是 3.9（**有 boto3**）。脚本已去掉 Pillow 依赖（纯 Python 读 PNG/JPEG/GIF 宽高），**统一用 `py` 跑**。
+  - **凭据**：`.probe/.oss_creds.json`（`.probe/` 已 gitignore，**不入库、不写进 issue 正文**）。青云 `zone=pek3b`、`endpoint=https://s3.pek3b.qingstor.com`、`bucket=kse-test`、前缀 `github-issue`。**桶允许匿名只读**（object 有 `public-read`），这是 GitHub 能抓图的必要条件。
+  - **图存哪里**：图片本体在青云 `kse-test/github-issue/` 下，公网地址形如 `https://s3.pek3b.qingstor.com/kse-test/github-issue/2026-12/xxx.png`；不再依赖公众号主体（**公众号注销也不影响**）。本地原图仅留 `attachments/{轮次}/`（不入库，推完可删）。
+  - **青云注意点**：桶名不允许 `/`，`kse-test/github-issue` 是「桶 `kse-test` + 前缀 `github-issue/`」；S3 兼容接口**不支持自定义域名**，公网读只能走 `s3.<zone>.qingstor.com/<bucket>/<key>`（path style）。单对象上限 50TB，无 1MB 限制。
+  - **旧链路（降级备用）**：公众号图床 `139.198.112.87:32069` + `media/uploadimg`，凭据在 `.probe/.mm_creds.json`；仅当对象存储不可用时回退，单图限 1MB、仅 jpg/png。
+  - 兜底方案（两者都不可用时）：已登录 GitHub 的浏览器里开正文编辑器粘贴图片，生成 `user-attachments` 地址；只在草稿里粘贴、未提交创建 issue 的地址会作废（404）。
 - 图片位置固定：**「实际结果」最后一段之后**，不放在版本小节后面。
 - Projects 看板走页面 `Edit Projects`，PAT 缺 project scope，不写进文件。
 - 版本按问题所在层贴镜像命令输出，global 层查 `kubesphere-nexus-system`；**每次推送前实拉一次，不沿用前一天的值**。
