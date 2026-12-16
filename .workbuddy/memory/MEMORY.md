@@ -1,85 +1,65 @@
 # KubeSphere nexus 测试用例项目 · 长期约定
 
-> 唯一产物是用例文件（`cases/global/功能用例/*/_*.md`、`接口用例/_*.md`、`执行环境参数.md`）。页面细节以用例文件头为准；逐日实测见 `memory/YYYY-MM-DD.md`；执行取值见 `执行环境参数.md`。
+> 产物只有用例文件（`cases/global/功能用例/*/_*.md`、`接口用例/_*.md`）与 `执行环境参数.md`。页面细节看用例文件头，逐日实测/模块细节看 `memory/YYYY-MM-DD.md`，执行取值看 `执行环境参数.md`。
 
-## 分类与命名
+## 命名与规范
 
-- 接口按 `swagger.yaml` tag 分 11 类、路径写全 `/kapis/...`；功能一菜单一文件 `_模块-功能用例.md`，H2 = `{主模块} · {子模块}`，页签/弹窗并入同文件独立 H2。
-- 术语：统一「租户」、界面「命名空间」（路由仍 `/projects`）、Fleet 叫「地域管理」、平台称 nexus。
-- 「租户空间管理」双义（12-10）：平台侧【平台管理】-【租户空间管理】与租户侧左栏同名，靠前缀区分；接口文件与 swagger tag 保留旧名。
-- 可观测按来源拆 3 文件；扩展菜单按扩展单开，例外 `storage-utils` 并入存储文件。
+- 接口按 swagger tag 11 类、路径写全 `/kapis/...`；功能一菜单一文件，H2 = `{主模块} · {子模块}`，用例 H3 `tc-p{0-3}-{类型}：标题`。
+- 术语：租户 / 命名空间（路由仍 `/projects`）/ 地域管理（禁「集群组」）/ 平台称 nexus。
+- 权威 `repo/testcase-guide/1.0.0/references/case-standard.md`；校验链 `lint_cases.py`（0 错 0 警）→ review → `gen_xmind.py --verify`（≤500 条/次，禁 `--dir`）。
+- 等级 P0 跨模块阻断（现 0）/ P1 主流程正向 / P2 分支结构 / P3 参数文案。步骤与预期 1:1、≤8 步、无前置写「无特殊前置条件」、预期不以动作词开头不写 URL、文案不逐字断言、每文件 1 条英文切换 P3。
+- 页面基准：容器服务以 KSE v4.3.0 console 为准；CICD/镜像/巡检无 KSE 基线（设计稿+契约+实机）；交互结论必须实机点一次。
+- 命名：助手 `qa-*`；禁 `test-`/`tmp-`/`demo-`；初始化数据只读。创建入口一律弹窗、无 `…/create` 路由；只读权限只看内容区。
+- 体量：容器服务 18 文件 1108 条；平台管理 324 / CICD 616 / 镜像 659 / 巡检 371 / 可观测 169 / 接口 161 / 主机管理 172。
 
 ## 角色与入口
 
-- 5 角色：集群级 `cluster-admin`/`cluster-viewer`；ns 级 `admin`/`operator`/`viewer`（admin 与 operator 界面无差异）。权限用例每模块 1 条只读。
-- 容器服务路径必带 tenants 段（缺段 404）；ns 级角色直达 `/overview` 被拒。
-- **可观测性服务仅 `admin` 可见（12-11 实测）**：`qs-tenant`/`qs-clusteradmin`/`qs-k8sviewer` 服务目录都只有【容器服务】，直达任一分页均「页面未找到」；与容器服务左栏【云原生可观测】（租户/集群角色可见）是两套入口，勿混。
-- CICD 三层视图（平台→租户→项目）；资源池租户侧只读、项目侧部署可建。
-
-## 规范与工具
-
-- 权威 `repo/testcase-guide/1.0.0/references/case-standard.md`；正文不写 Q 编号；编排计划落 `cases/global/{模块}-用例编排计划.md`。
-- 校验链 `lint_cases.py`（0 错 0 警）→ `review-checklist` → `gen_xmind.py --verify`（≤500 条/次，禁 `--dir`）。
-- 等级 P0 跨模块阻断（现 0）/ P1 主流程正向+安全拦截 / P2 分支与结构 / P3 参数与文案。
-- 步骤与预期 1:1、≤8 步、无前置写「无特殊前置条件」、预期不以动作词开头不写 URL、文案不逐字断言、每文件 1 条英文切换 P3。
-- 页面基准：容器服务以 KSE v4.3.0 console 为准；CICD/镜像/巡检无 KSE 基线（设计稿+契约+实机）；交互结论必须实机点一次。
-- 命名：助手建 `qa-*`；用户初始化 `qs-*` 或真实业务名；禁 `test-`/`tmp-`/`demo-`；初始化数据只读。
-
-## 执行记录与 issue
-
-- 三层：`issue清单/{模块}.md`（7 文件）+ `归档/{YYYY-MM}/`（只读）+ `attachments/`（截图**不入 git**，仅本地留存，提 issue 时上传 GitHub 换 user-attachments 地址；不做审计，防仓库膨胀）；已推只在 `issues/index.md` 一行（含「发现轮次」）。
-- J-xx **模块内单调递增、跨轮不复位**（下一轮沿用上一轮最大号 +1，不回到 J-01；2026-12-11 起；旧轮次已撞的 J-71/J-87/J-88 存量不改）；引用一律带「模块 + 轮次」；类型 缺陷/用例过期/环境限制/待确认；状态 `待推`/`待裁决`/`不推`/`已推 #80xx`；唯一提交触发词「推 issue-N」。
-- 上游失败 → 下游标阻塞（写原因 + 上游用例 ID/缺陷号），不改用例正文。
+- 5 角色：cluster-admin / cluster-viewer / admin / operator / viewer（admin 与 operator 界面无差异）。
+- 容器服务路径必带 tenants 段；ns 级角色直达 `/overview` 被拒；可观测性服务仅 admin 可见。左侧菜单不随权限裁剪（例外：存储类按角色整菜单消失）。
+- 资源组路由 `/tenants/{t}/resource-nodes`（`/resourcenodes` 无效）。
+- ns 角色执行账号：配置/服务与网络用 `{命名空间管理员账号}`（qs-k8sadmin）；存储仅 PVC 写路径用 ns 管理员，集群级只读条目用 `{管理员账号}`。
+- ns 角色存储侧：左栏只有「持久卷声明」（无存储类）、写路径向导存储类列表加载失败（#8140）。
 
 ## 协作与提交
 
-- 不自动 git 提交，攒批等用户 review；只有明确说「提交 / 开 PR」才动 git。
-- **PR 只建不合（12-14 用户定）**：助手只 `create_pull_request`，**绝不调用 merge/squash**，合并由用户 review 后自己点；「合入 test 分支」「生成 PR」都只代表建 PR，不代表授权合并。
-- **PR 一律从 `dev/{账号}` 直接开（12-14 用户定）**：不另建 `cases/*` 临时分支。用户合入后会删除远端 `dev/{账号}` 再重新拉取，所以 dev 上未合历史（memory、执行记录、tools 等）会随 PR 一并进 base——**提 PR 前必须先在回复里列出「相对 base 的全部差异文件」，由用户决定范围**，不得自行换分支绕过。
-- 分支：`main` 稳定线（owner 每 3–5 天 merge commit）/ `test/nexus-20261210` 集成分支（PR base、squash）/ `dev/{账号}`；都不直推。
-- 缺陷与用例解耦：缺陷只进 issue 清单与 index，不写进用例正文。
+- 默认不提交，攒批等用户 review；说「提交 / 开 PR」才动 git。**PR 只建不合**。
+- PR 一律从 `dev/{账号}` 开，base = `test/nexus-20261210`，squash 合入。三条线都不直推（`main` 由 owner 每 3–5 天 merge commit 收）。
+- 流程按 skill `kubesphere-nexus-pr-workflow`：校验 → 范围清单 → 精确 add → 中文单行提交（`类型: 描述`）→ push → 只建 PR → 停手。
+- git 同步：不裸 `git pull`。未开 PR：`stash → fetch --prune → reset --hard origin/test → stash pop`；PR 待 review：`fetch → merge origin/test → push`，禁 `reset --hard`/`reset --mixed`。判是否同步看 `git diff --stat origin/test HEAD` 是否空。
+- 缺陷与用例解耦：缺陷只进 issue 清单与 index，不写进用例正文；只有用例过期才改。不改 `repo/`、不改冻结文档。
 
-## 体量（12-10 实计）
+## 环境与 API
 
-- 3129 条 / 61 文件：容器服务 1076、平台管理 324、CICD 616、镜像 659、巡检 371、可观测 169；接口 161。（12-13 校验：容器服务 18 文件 / 41 模块 / **1095 条**，P0=0 P1=267 P2=683 P3=145，网络文件裁撤后 63 条。）
-- 主机管理模块 172 = 主机管理 95（含 A16–A18 投放边界）+ 生命周期 65 + 已纳管增补 12；出范围：导入已有集群/补录。
+- nexus `http://172.31.18.4:31880`；租户 `qs-tenant`；账号 `qs-*` 密码 `P@88w0rd`；全局管理员只有内置 `admin`（平台侧入口用 `--user admin`）。
+- 地域 wuhan/beijing/shanghai；KSE 对照 console：`.7:30880`(wuhan) / `.10:30880`(beijing) / `.4:30880`(global) / `139.198.112.87:20885`。
+- 版本（12-14）：`v4.5.0-nexus-20261202-7-g4647c3d25baa5`；region-wuhan 扩展只装 wuhan-member；巡检/CICD/镜像未安装。
+- profile 残留会跳 `172.31.19.18:31880` → 取证必须 `KSE_PROFILE=D:/tmp/<新目录>`。
+- 普通账号 Bearer token 调 kapis 一律 403（权限走浏览器会话；个别接口例外见执行记录）。
+- token `POST /oauth/token`（client_id/secret=kubesphere + grant_type=password）；集群原生资源走 `/proxy-api/...`。
+- 主机重置后初始态（12-15）：公钥只绑 root、ubuntu authorized_keys 空、sshd 首行 `PasswordAuthentication no`；paramiko 旧 ssh-rsa 被拒走 OpenSSH 子进程；不预装 kk 依赖（由平台建集群流程自动安装）。
+- 主机认证口径（12-15）：M1–M3 纯密码（ubuntu/Qcloud@123）、M4 密码+公钥双通、M5–M11 私钥/公钥；平台检查连接走 connector 认证（不试公钥）。
+- 建集群失败排查：Host connector 缺 password → 提权失败 → CreateFailed 且 Inventory 删不掉。
+- 取证：headless Chrome，`.probe/case_runner.mjs` 自包含（JSON 动作含 goto/clickExpr/clickAt/fill/eval/setFile/shot）；截图坐标 ≠ viewport（先 getBoundingClientRect 再 clickAt）；收尾 `stop-chrome.ps1`。
+- 路由要点：PVC `…/volumes`；存储类/持久卷 `…/clusters/{c}/storageclasses|persistentvolumes`；GA 路由 `…/gateway-api-routers/http`；GA 网关 `…/gateway-api/gateways`；HPA `…/horizontalpodautoscalers`；网络隔离/白名单已裁撤。
+- GitHub 私有库走 `mcp__github-pat__*`（内置 github 返回 404）。
 
-## 主机管理关键口径
+- 主机/生命周期（12-16）：qa-extra-1(.34)/qa-extra-2(.35)/qa-extra-3(.36) 投放 qs-tenant（pwd ubuntu/Qcloud@123），.37 留 key 模式未登记；.22/.23 机器改名 qa-host-c2/qa-host-d 未登记。qa-cli-b 重建后缩容至 2 节点 Ready（qa-extra-1 CP+etcd、qa-extra-2 worker；qa-extra-3 回未分配），建集群前机器零依赖可自动装（正常）。生命周期节点表无复选框/无缩容中状态/CP 缩容置灰无原因说明（J-118/J-127）；主机编辑 YAML 明文显示 credential（J-122）、保存不刷新更新时间（J-123）、认证切私钥回显 privateKey（J-124）、SSH 地址非法仅置灰无提示（J-125）、勾选跨翻页/切回筛选恢复（J-126）。12-16 累计：主机 95=通过60/失败20/阻塞1/未执行14；生命周期 65=通过17/失败16/阻塞2/未执行30。
+## 跨模块结论（硬规则，细节见 daily log）
 
-- 权限（12-10）：全局管理员全量；租户管理员可看本租户主机并编辑（别名/描述/连接信息/主机信息）；添加/导入/检查连接/更换区域/移除/批量/编辑 YAML/规格不可用。
-- 形态：只有列表页 + 行操作（无详情页）；编辑为居中弹窗；连接状态两态「正常/异常」；规格手动维护；新登记地域 `region-shanghai`。
-- 租户可见 = 「投放给该租户的主机」（逐台投放）；「已分配」= 已加入集群，≠ 投放。
-- 投放边界（12-11 用户口径）：投放即生效（加/减 → 租户列表 +1 / 消失，A16）；更换区域与投放是两个维度，可见性按「地域 × 投放」双重判断，换出租户范围外的地域后租户看不到该主机（A17）；已加入集群的主机**不得被移出投放范围**，与 F4 同源（A18）。
-- 缺口：投放链路 = J-95（12-11 资源池已注册、投放页签可选主机、投放后租户可见均修复；**撤销方向不生效 = J-98**）；租户可见「添加/导入」= J-94（**12-11 界面侧已修，但接口未拦 = J-99**）；检查弹窗缺三页签 = J-90；编辑 YAML 清空凭据 = J-100；已分配主机可移出投放 = J-101。
-- 租户维度 API / 页面路径（12-11 实测）：接口 `GET /kapis/hostmanagement.nexus.kubesphere.io/v1alpha1/tenants/{tenant}/services/host-management/fleets/{fleet}/hosts`；页面 `/tenants/{tenant}/services/container-service/fleets/{fleet}/hosts`（admin 全局无 tenants 段）。**集群筛选下拉 = 全部 / 未分配 / 本地域每个自建集群各一项**（不是只有前两项）。
-
-## 环境与 API（指针）
-
-- nexus `http://172.31.18.4:31880`；租户 `qs-tenant`；账号 `qs-*` 8 个，密码 `P@88w0rd`；地域 wuhan/beijing/shanghai；集群 `wuhan-host`/`wuhan-member`/`host`(shanghai)/`host`(beijing)/`beijing-member`（**shanghai 与 beijing 的 host 集群同显示名 `host`，引用带地域**）。取值全在 `执行环境参数.md` 2.25–2.27。
-- **初始化数据（2026-12-11 12:20 助手建，`region-shanghai`）**：主机 9 台 `qa-host-a` `.20`、`qa-host-b` `.21`、`qa-cli-a-1..4` `.30/.24/.25/.26`、`qa-cli-b-1..2` `.27/.28`、`qa-cli-expand-1` `.29`（M3 `.22`/M4 `.23` 留空给 C 块）；自建集群 `qa-cli-a`（4 节点，控制平面 `.30`）/ `qa-cli-b`（2 节点，控制平面 `.27`）均 `Ready`、K8s **`v1.34.0`**。**登记后不做「检查连接」规格为空**；**部署主机由向导自选**（`qa-cli-a` 落成 `qa-cli-a-2`），不固定 M5。
-- **建集群失败必查**：Host `connector` 只有私钥 → `ubuntu` 免密 sudo 不成立 → kk 写 `/opt/kubekey`/提权失败 → `CreateFailed` 且 Inventory 删不掉。修：上机建可写 `/opt/kubekey` + sshd 开 `PasswordAuthentication yes` + `chpasswd` + `kubectl patch hosts` 补 `password`，再删 Inventory 重试。**Inventory 删除会先做节点移除，节点连不通就删不动**。
-- **KSE 纳管导入地址**：原始 kubeconfig `server=https://lb.kubesphere.local:6443` 节点外不可解析；用 `.probe/import-kubeconfig-qa-cli-{a,b}.yaml`（换成 `.30`/`.27`）。worker 的 6443 不监听，只能填控制平面 IP。
-- **环境版本（12-11 重建）**：平台 `v1.0.0-beta.0-79-g2db7071a`（K8s v1.33.13）；`container-service 0.6.3`、`host-management 1.0.0-alpha.2`（资源池已注册）、`observability 0.1.2`；巡检/CICD/镜像未安装。3 地域 ready、5 预置集群全 Ready、**主机记录 0 条**（待按 M1–M11 登记到 `region-shanghai`）。
-- `{安装方式}` = 在线；离线另建 region（`192.168.100.0/24`）。
-- KSE 对照 console `.7:30880`（wuhan）/`.10`（beijing）/`.4`（global）；平台组件在 global `kubesphere-nexus-system`，只走 KSE console kapis（别用 proxy-api）。
-- token：`POST /oauth/token`（**不是** `/oauth/oauth/token`），`client_id/secret=kubesphere` 放 body + `grant_type=password`；账号密码统一 `P@88w0rd`（含 12-11 新建的 `qsproject-admin` 等）。集群原生资源走 `/proxy-api/...`（DELETE 可能 403 实为成功，以 re-list 为准）；组件镜像/版本也可用 global KSE console `30880` 的 `/kapis/resources.kubesphere.io/v1alpha3/namespaces/kubesphere-nexus-system/{deployments,pods}` 取（本机 ssh 不到 `.4`）。
-- 取证：headless Chrome（收尾 `stop-chrome.ps1`，用 PowerShell 工具直调，不要从 bash 起 pwsh）；shadow DOM 用 `__deep`；控件用 `labels.mjs`。**12-13 起用 `.probe/case_runner.mjs` 单进程自包含**（spawn 9335 → 登录 → JSON 动作 → 截图 → taskkill），跨工具调用保持 headless 会被环境清理。
-- 容器服务页面路由（12-13 实测，**别按资源复数猜**）：持久卷声明 = `…/namespaces/{ns}/volumes`（`/persistentvolumeclaims`、`/clusters/{c}/persistentvolumeclaims`、`/storage/…` 对 viewer/全局管理员/集群管理员**全是「页面未找到」**）；存储类 = `…/clusters/{c}/storageclasses`；持久卷 = `…/clusters/{c}/persistentvolumes`；GA 路由 = `…/namespaces/{ns}/gateway-api-routers/http`；GA 网关 = `…/namespaces/{ns}/gateway-api/gateways`；HPA = `…/namespaces/{ns}/horizontalpodautoscalers`（路由对，但命名空间级角色被前端判「拒绝访问」，J-102）。**网络隔离 / 白名单已裁撤**（12-13 #8031 关闭：nexus 本期不迁移 KSE 项目视角的网络隔离与白名单、新版本重新规划；原 30 条用例已删，网络文件 93 → 63 条，别再等入口或记阻塞）。
-- GitHub 私有库走 `mcp__github-pat__*`。
-
-## 跨模块结论（择要）
-
-- KubeConfig（12-10）：只有集群管理员、全局管理员、租户管理员能看集群内他人 kubeconfig 并见「创建者」列；项目 managers 不带此能力；`cluster-viewer` 只见本人（#8090）；按集群资源取数、不跟随租户切换；只读账号可下载他人 = J-86；过期后约 1 分钟内失效。
-- 容器服务告警四页：`qs-tenant`/集群角色左栏均有；CRD 仅全局管理员；形态与 KSE 系统性不同（J-71 倾向用例过期）；事件告警恒 0 = J-91；集群角色在事件规则组页恒空 = J-92；英文切换不生效 = J-93。
-- 概览「基本信息」三项（供应商/K8s/KubeSphere 版本）；分页全站 10/20/50/100；平台管理漏斗需回车。
-- 名称列：第一行「别名（名称）」，第二行描述（未配显示 `-`）；详情页头反序不算问题。
-- 「项目」≠「命名空间」：`Project` 与资源组 1:1、可挂 parentProject，建项目不自动生成 ns。
-- 深色操作条必须点右侧 ✓ 才提交。
-- 工作负载「编辑设置」左栏**按资源类型不同**（12-13 实测）：部署 6 项 = 更新策略/容器组/存储/容器组调度规则/容器组优雅终止/IP池；STS 同为 6 项但顺序 优雅终止 **在** 存储 之前；DSP 仅 5 项（**无调度规则页**）。**命名口径（12-13 用户定）：该页三类资源统一叫「容器组」**，界面实际部署/STS 写「容器」、DSP 写「容器组」= 命名不一致，已登记 J-106（待推），用例一律按「容器组」写。「容器组」页卡片有编辑 + 删除图标，删除**无二次确认**；「添加容器」走内嵌「容器设置」子页（深色条 ✕/✓ → 弹窗底部「确定」保存 → 按更新策略重建容器组）；「存储」页挂载卷子页三页签，未选持久卷声明点 ✓ 提示「请选择一个持久卷声明。」；**容器行保持「不挂载」允许提交，结果只生成 volumes、容器无 volumeMounts（12-13 用户 KSE 实测确认，别当缺陷；此前据 chunk 校验常量的推断作废）**。
-- 裁决顺序：11-23 会议 > 设计稿 > 项目约定 > 需求 > 实机 > KSE；用户明确裁决优先于全部。
+- 裁决顺序：11-23 会议 > 设计稿 > 项目约定 > 需求 > 实机 > KSE；用户明确裁决优先。
+- 名称列第一行「别名（名称）」+ 第二行描述；分页 10/20/50/100；深色操作条必须点右侧 ✓；枚举列筛选无「重置」（条件标签落搜索框条件区）；批量条按钮按所选资源状态动态出现（J-89）。
+- 项目内行菜单「移除/删除」无危险色、无分隔线（J-31 裁决不算问题）；危险操作由输入名称弹窗兜底。
+- 「项目」≠「命名空间」；项目管理员仅在详情页「操作」菜单分配（J-27 裁决）；租户管理员项目列表四列（J-28 裁决）；`{多租户普通用户账号}`=`qa-pm-none-multi`（qa-pm-none 仅 1 租户勿加）。
+- 用户组作授权对象在容器服务侧不生效 = J-107；禁复用 qs-clusterviewer/qs-k8sadmin/qs-k8soperator/qs-k8sviewer/qa-pm-group/qa-group-main 做组授权断言。
+- KubeConfig：只 cluster-admin/全局管理员/租户管理员见他人 kubeconfig 与创建者列；只读可下载他人 = J-86。
+- 告警：事件告警恒 0 为环境缺口（J-91）；集群角色事件规则组恒空 J-92；英文切换 J-93 已撤（改语言后须点深色条 ✓ 保存）。
+- 工作负载「编辑设置」统一叫「容器组」（J-106）；调度规则无「按节点」入口、已保存分散/集中回显成自定义 = J-112；节点调度「选择节点」无页签/节点组下拉 = J-115 待裁决。
+- 主机管理：投放即生效、可见性按 地域 × 投放；已入集群主机不得移出投放；租户接口 POST hosts 仍 201 真实创建（J-99/#8156 仍复现）；向导内检查通过不落库 lastProbeTime（J-119）；批量/单台更换区域报「地域与目标地域不符」（J-121 待裁决）；YAML `ssh.credential:''` 为空串=不改凭据（J-100 已撤）。
+- 生命周期管理（12-15 首轮）：状态「操作已完成」/创建中/扩容中；工具栏有「导入集群」（J-117）；行菜单仅「扩容/删除」（缺编辑信息/查看 kubeconfig = J-116）；详情缺容器运行时/控制平面地址、节点表无状态列（J-118）；默认 K8s v1.34.0、供应商小写 kubesphere；删除第二段通知未捕获 + 主机 state 残留 Pending（J-120）；集群删除后主机回未分配。
+- 非租户管理员（k8sviewer/clusterviewer/k8sadmin/clusteradmin）左栏无主机管理/生命周期、直达被拒、接口 403。
 
 ## issue 流水线
 
-- 目标库 `kubesphere/project`，只走 `mcp__github-pat__*`；`type` 用 PATCH 设 Bug；正文四段固定骨架（`发生了什么` = 前置条件 + 操作步骤编号 1/2/3；`您期望发生什么` = 期望结果 / 实际结果 + 截图；`我们如何复现问题` = 账号 + console/直达 URL；`KubeSphere版本` = 当日 global 镜像块），四个行内标注不可省、禁加粗小标题；不写账号密码、接口链、对照组；标签 `kind/bug` + `priority/*` + `area/*`。skill 口径 2026-12-13 已改为本骨架（`repo/issue-report/1.0.0` = 本地已装 skill）。
-- Assignees 全表见 `cases/global/执行记录/README.md`，取人以 cwiki《KubeSphere Nexus 进度跟踪》4.5.0 分工为准（主机管理 = `redscholar` + `Leioy`）。
-- **截图 = 青云对象存储（2026-12-12 起）**：`py tools/oss_upload.py --put <图> [--key github-issue/{YYYY-MM}/...]`，凭据 `.probe/.oss_creds.json`（gitignore）。桶 `kse-test` + 前缀 `github-issue/`，endpoint `https://s3.pek3b.qingstor.com`（zone pek3b，path style，**S3 兼容接口不支持自定义域名**），公开读，公网地址 `https://s3.pek3b.qingstor.com/kse-test/github-issue/...`；正文可用 `<img width height>` 或 `![]()`，GitHub 渲染走 camo。**用 `py`（3.9，有 boto3），不要用 `python`（3.13，装不上 boto3）**。公众号图床（`.probe/.mm_creds.json`，`139.198.112.87:32069`）降为兜底；旧 issue 的 mmbiz 图不迁移（用户定：关单不再跟踪）。本地原图只在 `attachments/{轮次}/`（不入库）。
+- 目标库 `kubesphere/project`，只走 `mcp__github-pat__*`；Type 用 PATCH `{"type":"Bug"}`；正文四段固定骨架（发生了什么=前置条件+操作步骤；您期望发生什么=期望/实际+截图；我们如何复现问题=账号+URL；KubeSphere版本=global 镜像块），禁加粗小标题、不写账号密码/接口链/根因；标签 `kind/bug` + `priority/*` + `area/*`。
+- 负责人映射只在 `cases/global/执行记录/README.md`「Assignees 约定」维护；告警按类型分后端（指标 junotx / 事件 Gentleelephant）。
+- 截图走青云对象存储：`py tools/oss_upload.py --put <图> --key github-issue/{YYYY-MM}/...`（凭据 `.probe/.oss_creds.json`）；用 `py`（3.9）不用 `python`。

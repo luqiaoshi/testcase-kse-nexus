@@ -73,6 +73,22 @@ node dump.mjs "/clusters/<集群>/deployments"
 
 `shot.mjs` / `dump.mjs` 的第一个参数接受 **完整 URL 或以 `/` 开头的站点路径**。Git Bash 在 Windows 上会把 `/clusters/...` 改写成 `D:/...`，`toUrl()` 已内置纠正。
 
+### 取证 runner 与多账号并行（`tools/kse_probe/case_runner.mjs`，入库）
+
+自包含取证脚本：起 headless Chrome → 登录 → 按 actions JSON 操作（goto / click / clickExpr / clickAt / fill / insertText / press / eval / dump / shot / setFile 等）→ 输出 JSON 结果 → 关浏览器。actions 与截图产物仍放 `.probe/`、`D:/tmp/`（不入库），这个引擎脚本随仓库走，换机器/云服务器 clone 后可直接用：
+
+```bash
+node tools/kse_probe/case_runner.mjs --actions .probe/hm_a1.json --user admin [--fresh]
+```
+
+依赖 Node 20+（内置 fetch / WebSocket）与 Chrome/Chromium。默认按账号隔离，可放心并行跑不同账号：
+
+- **Chrome 路径**：`KSE_CHROME` > 各平台常见安装路径 > PATH 命令名。
+- **profile 按账号派生**：`--user <账号>` → `<profile-root>/kse-acct-<账号>`（每账号独立 cookie/localStorage，互不踢登）；`KSE_PROFILE` 可覆盖。profile-root 取 `KSE_PROFILE_ROOT`，Windows 有 `D:/tmp` 用 `D:/tmp`，否则系统临时目录下 `kse-probe`。
+- **端口动态分配**：默认 `--remote-debugging-port=0`，读 `<profile>/DevToolsActivePort` 拿系统分配端口，不同账号不会撞端口；`KSE_CDP_PORT` 可固定。
+- **同账号并发排队**：按 profile 加锁（`<profile>.lock`），后到者打印「排队中…」等待前一个跑完，超过 `KSE_LOCK_TIMEOUT`（默认 15 分钟）退出；持有进程已死的陈旧锁自动回收。
+- **Linux/容器**：root 运行自动加 `--no-sandbox`，也可用 `KSE_NO_SANDBOX=1` 显式开启；`KSE_BASE` 指定被测站点，`--pass` 指定账号密码。
+
 ## 四、写一次性的探测脚本
 
 复杂操作（点菜单、读弹窗字段、展开下拉）照 `.probe/` 里的历史脚本写：`import { connect, evalJS, send, goto, shot, close } from './cdp.mjs'`，页面内的深度遍历用 `drv.mjs` 导出的 `HELPERS`（穿透 shadow root 取文本、按文本找元素、`clickRect` 坐标点击）。
