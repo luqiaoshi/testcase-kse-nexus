@@ -39,11 +39,11 @@
 - 主机重置后初始态（12-15）：公钥只绑 root、ubuntu authorized_keys 空、sshd 首行 `PasswordAuthentication no`；paramiko 旧 ssh-rsa 被拒走 OpenSSH 子进程；不预装 kk 依赖（由平台建集群流程自动安装）。
 - 主机认证口径（12-15）：M1–M3 纯密码（ubuntu/Qcloud@123）、M4 密码+公钥双通、M5–M11 私钥/公钥；平台检查连接走 connector 认证（不试公钥）。
 - 建集群失败排查：Host connector 缺 password → 提权失败 → CreateFailed 且 Inventory 删不掉。
-- 取证：headless Chrome，`.probe/case_runner.mjs` 自包含（JSON 动作含 goto/clickExpr/clickAt/fill/eval/setFile/shot）；截图坐标 ≠ viewport（先 getBoundingClientRect 再 clickAt）；收尾 `stop-chrome.ps1`。
+- 取证：headless Chrome，`tools/kse_probe/case_runner.mjs` 自包含（JSON 动作含 goto/clickExpr/clickAt/fill/eval/setFile/shot）；多账号并行按 `--user` 派生 profile（`D:/tmp/kse-acct-<账号>`）、动态端口、同账号锁排队；截图坐标 ≠ viewport（先 getBoundingClientRect 再 clickAt）；收尾 `stop-chrome.ps1`。
 - 路由要点：PVC `…/volumes`；存储类/持久卷 `…/clusters/{c}/storageclasses|persistentvolumes`；GA 路由 `…/gateway-api-routers/http`；GA 网关 `…/gateway-api/gateways`；HPA `…/horizontalpodautoscalers`；网络隔离/白名单已裁撤。
 - GitHub 私有库走 `mcp__github-pat__*`（内置 github 返回 404）。
 
-- 主机/生命周期（12-16）：qa-extra-1(.34)/qa-extra-2(.35)/qa-extra-3(.36) 投放 qs-tenant（pwd ubuntu/Qcloud@123），.37 留 key 模式未登记；.22/.23 机器改名 qa-host-c2/qa-host-d 未登记。qa-cli-b 重建后缩容至 2 节点 Ready（qa-extra-1 CP+etcd、qa-extra-2 worker；qa-extra-3 回未分配），建集群前机器零依赖可自动装（正常）。生命周期节点表无复选框/无缩容中状态/CP 缩容置灰无原因说明（J-118/J-127）；主机编辑 YAML 明文显示 credential（J-122）、保存不刷新更新时间（J-123）、认证切私钥回显 privateKey（J-124）、SSH 地址非法仅置灰无提示（J-125）、勾选跨翻页/切回筛选恢复（J-126）。12-16 累计：主机 95=通过60/失败20/阻塞1/未执行14；生命周期 65=通过17/失败16/阻塞2/未执行30。
+- 主机/生命周期（12-16）：qa-extra-1(.34)/qa-extra-2(.35)/qa-extra-3(.36) 投放 qs-tenant（pwd ubuntu/Qcloud@123），.37 留 key 模式未登记；.22/.23 机器改名 qa-host-c2/qa-host-d 未登记。qa-cli-b 重建后缩容至 2 节点 Ready（qa-extra-1 CP+etcd、qa-extra-2 worker；qa-extra-3 回未分配），建集群前机器零依赖可自动装（正常）。生命周期节点表无复选框/无缩容中状态/CP 缩容置灰无原因说明（J-118/J-127）；主机编辑 YAML 明文显示 credential（J-122）、保存不刷新更新时间（J-123）、认证切私钥回显 privateKey（J-124）、SSH 地址非法仅置灰无提示（J-125）、勾选跨翻页/切回筛选恢复（J-126）；YAML 校验错误统一通用文案且无行号（J-128）、批量检查失败图标深灰蓝非红（J-129）、批量检查进行中无停止检查入口（J-130）；F9/F6 通过（编辑 YAML 改 port 保存生效、密码留空不覆盖凭据）。12-16 累计：主机 95=通过62/失败23/阻塞1/未执行9；生命周期 65=通过17/失败16/阻塞2/未执行30。
 ## 跨模块结论（硬规则，细节见 daily log）
 
 - 裁决顺序：11-23 会议 > 设计稿 > 项目约定 > 需求 > 实机 > KSE；用户明确裁决优先。
@@ -63,3 +63,8 @@
 - 目标库 `kubesphere/project`，只走 `mcp__github-pat__*`；Type 用 PATCH `{"type":"Bug"}`；正文四段固定骨架（发生了什么=前置条件+操作步骤；您期望发生什么=期望/实际+截图；我们如何复现问题=账号+URL；KubeSphere版本=global 镜像块），禁加粗小标题、不写账号密码/接口链/根因；标签 `kind/bug` + `priority/*` + `area/*`。
 - 负责人映射只在 `cases/global/执行记录/README.md`「Assignees 约定」维护；告警按类型分后端（指标 junotx / 事件 Gentleelephant）。
 - 截图走青云对象存储：`py tools/oss_upload.py --put <图> --key github-issue/{YYYY-MM}/...`（凭据 `.probe/.oss_creds.json`）；用 `py`（3.9）不用 `python`。
+
+## 已作废口径（勿复用，详见 `memory/archive/`）
+
+- Q 编号 / 待确认台账 / 单独待确认文件（11-27 废，改用例内 `> 待确认` + 文件头复核清单）；规划类文档冻结只追溯。
+- 行菜单「删除」红色、术语「集群组」、「4.x」指平台、功能用例 URL 直达 / F5 刷新校验、网络隔离与白名单测试集（12-10 裁撤）。
