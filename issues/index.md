@@ -79,8 +79,44 @@
 | [#8114](https://github.com/kubesphere/project/issues/8114) | 租户成员管理-用户组列表与详情不显示所属项目，租户级与项目用户组混排无法区分 | medium | `area/nexus` | donniean | 平台管理 J-10 / `_租户-成员管理` tc-p1「用户组列表渲染正确」 | 平台管理-2026-12-12 |
 | [#8115](https://github.com/kubesphere/project/issues/8115) | 登录态超时后在页面内切页不跳登录页，只显示「无法加载可选的地域。」 | medium | `area/nexus` | Leioy | 平台管理 J-13 / 无对应用例（建议补 1 条「登录态失效后继续操作应跳转登录页」） | 平台管理-2026-12-13 |
 | [#8116](https://github.com/kubesphere/project/issues/8116) | 登录态无法续期时接口返回 500（响应体 code 为 401），通用的重新登录处理无法生效 | medium | `area/nexus` | frezes | 平台管理 J-14 / 无对应用例（与 J-13 同源：J-13 前端不跳转，本条后端状态码给错） | 平台管理-2026-12-13 |
+| [#8131](https://github.com/kubesphere/project/issues/8131) | 角色授予「用户组」后，组内成员在容器服务里仍被判无权限 | high | `area/container-service` | frezes | 容器服务 J-107 / `_容器服务-集群管理` H2「用户组授权继承」9 条（整批阻塞） | 容器服务-2026-12-14 |
+| [#8132](https://github.com/kubesphere/project/issues/8132) | 创建集群节点角色是互斥单选，同一台主机无法同时担任控制平面节点与工作节点 | medium | `area/container-service` | Leioy | 容器服务 J-108 / `_容器服务-生命周期管理` 3 条（样本准备、未分配控制平面节点拦截、角色分配与单数提示） | 容器服务-2026-12-14 |
+| [#8133](https://github.com/kubesphere/project/issues/8133) | 「编辑设置」左栏的容器页命名不一致：部署与有状态副本集叫「容器」，守护进程集叫「容器组」 | low | `area/container-service` | donniean | 容器服务 J-106 / `_容器服务-工作负载` 编辑设置左栏项断言（部署 6 条 + 有状态副本集 2 条 + 守护进程集 1 条，共 9 条） | 容器服务-2026-12-13 |
+| [#8141](https://github.com/kubesphere/project/issues/8141) | 主机管理列表「连接状态」「角色」列头只提供升序 / 降序排序，没有取值筛选面板 | medium | `area/host-management` | Leioy | 容器服务 J-109 / `_容器服务-主机管理` A3「连接状态列区分正常与异常」、B6「连接状态列头过滤生效」（2 条无法执行） | 容器服务-2026-12-14 |
+| [#8144](https://github.com/kubesphere/project/issues/8144) | 命名空间级角色（admin / viewer）完全进不去「容器水平伸缩」，接口却允许读 | medium | `area/container-service` | yazhouio | 容器服务 J-102 / `_容器服务-弹性伸缩`「命名空间观察员只读访问」（1 条失败） | 容器服务-2026-12-13 |
+| [#8140](https://github.com/kubesphere/project/issues/8140) | 命名空间管理员创建持久卷声明时存储类列表加载失败，向导无法继续 | medium | `area/container-service` | frezes | 容器服务 J-110 / `_容器服务-存储` `tc-p1-通过存储类创建持久卷声明`、`tc-p2-切换创建方式`（换命名空间管理员账号执行失败） | 容器服务-2026-12-14 |
+| [#8148](https://github.com/kubesphere/project/issues/8148) | 访问策略详情「依据规则」的资源名称列只有单行名称，缺「别名（名称）」与下方描述行 | low | `area/nexus` | donniean | 平台管理 J-24 / `_租户-访问策略`「访问策略详情页展示策略规则」（1 条失败） | 平台管理-2026-12-14 |
+| [#8150](https://github.com/kubesphere/project/issues/8150) | 用户详情抽屉缺「创建者」字段，设计稿有该字段 | low | `area/nexus` | donniean | 平台管理 J-17 / `_普通用户-总览与项目管理`「查看用户详情抽屉字段正确」 | 平台管理-2026-12-14 |
+| [#8147](https://github.com/kubesphere/project/issues/8147) | 访问策略详情的角色模板只能手输关键字搜索，没有可选值的筛选 | medium | `area/nexus` | Leioy | 平台管理 J-26 / `_租户-访问策略`「访问策略详情页展示策略规则」（用例暂未改，待裁决后补断言） | 平台管理-2026-12-14 |
+| [#8151](https://github.com/kubesphere/project/issues/8151) | 访问策略页签空态只显示表格里的「暂无数据」，缺标题、说明与创建按钮 | low | `area/nexus` | donniean | 平台管理 J-18 / `_普通用户-总览与项目管理`「访问策略页签空态展示」 | 平台管理-2026-12-14 |
+| [#8152](https://github.com/kubesphere/project/issues/8152) | 用已被引用的资源组创建项目，失败提示却是「项目已被其他操作更新」 | low | `area/nexus` | donniean | 平台管理 J-30 / `_租户-项目管理`「资源组下拉不过滤已引用项，选中后创建失败」 | 平台管理-2026-12-14-r2 |
+| [#8153](https://github.com/kubesphere/project/issues/8153) | 事件规则组均已启用、日志有数据且事件采集组件运行中，事件告警页始终没有任何告警 | medium | `area/container-service` | Gentleelephant | 容器服务 J-91 / `_容器服务-云原生可观测-告警` 事件告警 8 条阻塞（详情抽屉、详情标签页、详情 JSON、搜索、类型/级别筛选、告警时间排序、分页导航） | 容器服务-2026-12-10 |
+| [#8154](https://github.com/kubesphere/project/issues/8154) | 全局管理员服务目录缺少「可观测性」入口，该服务已启用且页面可直达 | high | `area/observability` `area/nexus` | donniean | 平台管理 J-32 / `_全局管理员-总览`「服务目录展示全部服务，未启用置灰不可点」「服务禁用后服务目录与计数同步」 | 平台管理-2026-12-15 |
+| [#8155](https://github.com/kubesphere/project/issues/8155) | 集群观察员打开事件告警规则组请求 403、列表恒为「暂无数据」，同集群管理员与租户管理员可见 | medium | `area/container-service` | Gentleelephant | 容器服务 J-92 / `_容器服务-云原生可观测-告警`「集群观察员查看事件规则组为只读」 | 容器服务-2026-12-10（12-15 复测改写） |
+| [#8156](https://github.com/kubesphere/project/issues/8156) | 租户管理员用租户维度接口能真实创建与删除主机 | high | `area/host-management` | redscholar | 容器服务 J-99 / `_容器服务-主机管理` G2「租户管理员可编辑本租户主机且其余写操作被拒」 | 容器服务-2026-12-11 |
+| [#8159](https://github.com/kubesphere/project/issues/8159) | 编辑设置「容器组调度规则」回显错误：分散 / 集中调度重开显示为「自定义规则」 | medium | `area/container-service` | donniean | 容器服务 J-112 / `_容器服务-工作负载`「编辑设置把调度规则改为分散调度后容器组按亲和性重建」 | 容器服务-2026-12-15 |
+| [#8160](https://github.com/kubesphere/project/issues/8160) | 已加入集群的主机可以被移出投放范围：取消勾选无任何拦截，保存后租户侧仍可见 | medium | `area/host-management` | redscholar | 容器服务 J-101 / `_容器服务-主机管理` A18「已加入集群的主机不能被移出投放范围」 | 容器服务-2026-12-11 |
+| [#8161](https://github.com/kubesphere/project/issues/8161) | 未配置 userKubeconfig.publicAPIServer 时创建 KubeConfig 的 Server 不默认填充集群内网地址，留空提交被后端拒绝 | medium | `area/container-service` | junotx | 容器服务 J-70 / `_容器服务-KubeConfig` C2「用默认值创建后由创建中转为正常」、C7「Server 地址格式校验与留空取默认值」 | 容器服务-2026-12-08（12-16 补充验证） |
+| [#8162](https://github.com/kubesphere/project/issues/8162) | KubeConfig 删除确认弹窗只要求输入名称，未说明删除会导致已签发凭证吊销 | low | `area/container-service` | Leioy | 容器服务 J-131 / `_容器服务-KubeConfig` tc-p1「输入名称确认后删除成功」 | 容器服务-2026-12-16 |
+| [#8163](https://github.com/kubesphere/project/issues/8163) | 主机编辑保存后「更新时间」列不刷新（仍为上次连接检查时间） | low | `area/host-management` | redscholar | 容器服务 J-123 / `_容器服务-主机管理` F14「编辑保存后更新时间刷新且其余列不变」 | 容器服务-2026-12-16 |
+| [#8165](https://github.com/kubesphere/project/issues/8165) | 批量检查连接进行中无「停止检查」入口，无法中断检查并得到「检查中断」结果 | medium | `area/host-management` | Leioy | 容器服务 J-130 / `_容器服务-主机管理` E6「停止检查后得到检查中断结果」 | 容器服务-2026-12-16 |
+| [#8166](https://github.com/kubesphere/project/issues/8166) | 配置字典「编辑设置 · 编辑数据」的「值」文本域只有约 2 行高，长内容只能在极小框内滚动 | medium | `area/container-service` | donniean | 容器服务 J-133 | 容器服务-2026-12-16 |
+| [#8167](https://github.com/kubesphere/project/issues/8167) | 批量检查连接「检查失败」结果区图标为深灰蓝色，非红色叉号 | low | `area/host-management` | Leioy | 容器服务 J-129 / `_容器服务-主机管理` E5「批量检查连接全部失败并可重试」 | 容器服务-2026-12-16 |
+| [#8168](https://github.com/kubesphere/project/issues/8168) | 生命周期控制平面节点「缩容」置灰时无原因说明，缺少「至少保留一个控制平面节点」提示 | low | `area/container-service` | Leioy | 容器服务 J-127 / `_容器服务-生命周期管理` E4「仅剩一个控制平面时缩容置灰」 | 容器服务-2026-12-16 |
+| [#8169](https://github.com/kubesphere/project/issues/8169) | 生命周期「缩容」确认弹窗正文区无内边距，提示文案与输入框紧贴弹窗边框并被裁切 | low | `area/container-service` | Leioy | 容器服务 J-134 / `_容器服务-生命周期管理`「单节点缩容确认与名称输入」 | 容器服务-2026-12-16 |
+| [#8170](https://github.com/kubesphere/project/issues/8170) | 生命周期节点清单无勾选列与批量缩容入口，不支持批量缩容 | medium | `area/container-service` | Leioy | 容器服务 J-135 / `_容器服务-生命周期管理`「节点清单分页与批量勾选条」「批量缩容排除控制平面并输入名称」 | 容器服务-2026-12-16 |
+| [#8171](https://github.com/kubesphere/project/issues/8171) | 批量 / 单台「更换区域」提交报「服务器返回的主机地域与目标地域不符。」 | medium | `area/host-management` | redscholar | 容器服务 J-121 / `_容器服务-主机管理` E10「批量更换区域成功且区域同步」、F8「更换区域与已分配主机的置灰提示」 | 容器服务-2026-12-11 |
+| [#8172](https://github.com/kubesphere/project/issues/8172) | 临时 SSH 认证填非法 SSH 地址仅置灰检查按钮，无格式校验提示 | low | `area/host-management` | Leioy | 容器服务 J-125 / `_容器服务-主机管理` C10「SSH 地址非法被拦截」 | 容器服务-2026-12-16 |
+| [#8173](https://github.com/kubesphere/project/issues/8173) | 添加主机向导内「检查连接」通过后连接状态未回写：列表暂显「本次检查通过」、刷新回「未检测」 | medium | `area/host-management` | redscholar | 容器服务 J-119 / `_容器服务-主机管理` setup、C2、C13、A3 | 容器服务-2026-12-15（12-16 复现） |
+| [#8174](https://github.com/kubesphere/project/issues/8174) | 生命周期管理状态文案与节点状态形态不同：「操作已完成」、节点表无「状态」列、详情缺容器运行时与控制平面访问地址 | medium | `area/container-service` | Leioy | 容器服务 J-118 / `_容器服务-生命周期管理` setup、A1、A2、B1、B2、B6、C22 | 容器服务-2026-12-15（12-16 复现，设计稿确认） |
+| [#8175](https://github.com/kubesphere/project/issues/8175) | 生命周期管理行菜单与详情「操作」菜单仅「扩容 / 删除」，缺「编辑信息」「查看 kubeconfig」 | medium | `area/container-service` | Leioy | 容器服务 J-116 / `_容器服务-生命周期管理` A4「行操作菜单包含四个操作项」、B1「实例详情页元信息与操作菜单齐全」 | 容器服务-2026-12-15（12-16 复测） |
+| [#8176](https://github.com/kubesphere/project/issues/8176) | 主机管理「查看节点详情」入口判断有误，点击弹出弹窗未跳转集群节点详情页 | medium | `area/host-management` | Leioy | 容器服务 J-132 / `_容器服务-主机管理` F12「查看节点详情的跳转落点」 | 容器服务-2026-12-16（12-17 用户确认合并提缺陷） |
+| [#8177](https://github.com/kubesphere/project/issues/8177) | nexus 删除用户后未同步清理 KSE 侧用户与 kubeconfig Secret | medium | `area/nexus` | frezes | 容器服务 J-136 / `_容器服务-KubeConfig-功能用例.md` G17「删除用户后其 KubeConfig 与服务端身份被清理且同名重建不恢复权限」 | 容器服务-2026-12-17 |
+| [#8178](https://github.com/kubesphere/project/issues/8178) | 应用路由详情页规则卡片标题显示「域名:undefined」，端口位为字面 undefined | low | `area/container-service` | XiaohuiSept | 容器服务 J-114 / `_容器服务-服务与网络-功能用例.md`「应用路由详情页加载」第 3 步 | 容器服务-2026-12-14（12-17 复测、产品裁决） |
+| [#8182](https://github.com/kubesphere/project/issues/8182) | 删除集群后节点上的集群组件与数据未被清理，复用节点新建集群仍沿用旧 kubeconfig 与证书 | high | `area/container-service` | redscholar | 容器服务 J-120 / `_容器服务-生命周期管理-功能用例.md` F2「删除过程两段通知与列表移除」、F4「删除后主机回到未分配」、F5「删除后同名集群可重建」 | 容器服务-2026-12-15（12-16、12-17 复验） |
+| [#8180](https://github.com/kubesphere/project/issues/8180) | 事件告警规则组内置规则组来源显示「自定义」、缺「重置」操作，来源筛选「内置」筛不出数据 | medium | `area/container-service` | Gentleelephant | 容器服务 J-137 / `_容器服务-云原生可观测-告警-功能用例.md` 事件告警规则组「列表加载与信息渲染」 | 容器服务-2026-12-10（12-17 复测拆条） |
 
-共 73 条：high 11、medium 39、low 23。
+共 108 条：high 15、medium 59、low 34。
 
 ## 维护方式
 
