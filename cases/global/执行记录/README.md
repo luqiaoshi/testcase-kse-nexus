@@ -155,7 +155,7 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 | 2-2 | CI/CD | `Gentleelephant` 张鹏 | 涂路平 / 李坤 |
 | 3-2 | 制品仓库（镜像服务） | `redscholar` 刘健 | 杨家磊 / `weijinjun` 尉进军 |
 | 3-4 | 主机管理 | `redscholar` 刘健 | `Leioy` 严琰 |
-| 4-2 | 可观测性：监控 / 日志 / 告警 | `junotx` 向军涛 | `yazhouio` 胡亚洲 / `donniean` 安冬奕 |
+| 4-2 | 可观测性：监控 / 日志 / 告警（告警按类型分后端，见下） | `junotx` 向军涛（指标告警）/ `Gentleelephant` 张鹏（事件告警） | `yazhouio` 胡亚洲 / `donniean` 安冬奕 |
 | 4-3 | 集群巡检 | `stoneshi-yunify` 石永红 | `yazhouio` 胡亚洲 |
 | 5-2 | 平台审计 | `Gentleelephant` 张鹏 | 待定（前端未排人） |
 | 6-1 | 平台公告与站内信 | `wanjunlei` 雷万钧 | 待定（前端未排人） |
@@ -166,6 +166,10 @@ root@global-host1:~# kubectl -n kubesphere-nexus-system get deploy -oyaml | grep
 KubeConfig 的实际取人（2026-12-09 用户确认）：**后端一律 `junotx` 向军涛**，前端尉进军 `weijinjun` / 严琰 `Leioy`；本轮 KubeConfig 前端三条（#8077 / #8079 / #8080）按用户指定挂 **`Leioy`**。CI/CD 的涂路平 / 李坤、制品仓库的杨家磊，handle 待确认，用到时先问用户。**向军涛本人 2026-12-09 已把 #8078 从 `frezes` 改挂到自己名下**，与这条口径一致。
 
 - 一个 issue 只挂一个人：先判断是前端问题还是后端问题，再取对应列的主责人；前端列为 `N/A` 表示该组件无专职前端，前后端问题都挂后端主责。
+- **弹性伸缩（容器水平伸缩 / HPA，2026-12-14 用户确认）**：`ks-autoscaling` = 后端 `frezes` / 前端 `yazhouio`。界面、菜单可见性、路由权限判定、弹窗与表格渲染 → `yazhouio`；控制器 / 后端接口 / 数据计算 → `frezes`。**autoscaling 有专职前端，不要套「容器服务通用前端 `donniean`」**（#8144 即按此由 `junotx` 改挂 `yazhouio`）。
+- **告警类 issue 按告警类型区分后端（2026-12-15 用户确认）**：**指标告警**（指标告警列表、指标规则组、监控告警数据查询）后端挂 `junotx` 向军涛；**事件告警**（事件告警、事件规则组、集群事件 / 审计告警）后端挂 `Gentleelephant` 张鹏；前端仍取 `yazhouio`。不要再把事件告警挂给 `junotx`（#8153 已按此由 `junotx` 改挂 `Gentleelephant`）。
+- **主机管理与生命周期管理前端都是严琰 `Leioy`（2026-12-16 用户确认）**：生命周期管理（自建集群创建 / 扩容 / 缩容的列表、详情、菜单、弹窗、表格渲染）前端挂 `Leioy`，不要套容器服务通用前端 `yazhouio`；主机管理同挂 `Leioy`。已按此把生命周期四条 `yazhouio` 改挂 `Leioy`：#8132、#8168、#8169、#8170；待推 J-116 / J-118 同步改 `Leioy`。
+- **前后端都有专职时按缺陷位置分（2026-12-14 用户确认）**：界面交互 / 渲染 / 列头菜单 / 文案布局挂前端主责，接口 / 权限门禁 / 数据计算挂后端主责，不再默认「先挂后端、判纯前端再转」。
 - 判断依据写在该 issue 元数据的 `Assignee` 行括号里，例如「（network 后端主责）」，方便核对。
 - 例外：同一条 issue 里前后端各有一处独立缺陷（如 J-18 网关禁用未拦截 + 触发重建端口漂移），可按用户指示同时挂前后端两人。
 
